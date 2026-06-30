@@ -275,7 +275,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans',
   .logo-icon{width:28px;height:28px}
   .logo-icon svg{width:16px;height:16px}
   .header-center .header-date{display:none}
-  .header-right{gap:.15rem}
+  .header-right{gap:.15rem;flex-wrap:wrap;justify-content:flex-end}
+  .project-btn{max-width:100px;font-size:.68rem}
+  #save-status{font-size:.55rem}
   .header-search{display:none}
   .nav-btn{padding:.4rem .5rem;gap:.2rem}
   .nav-icon{font-size:1.1rem}
@@ -308,6 +310,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans',
   .kpi-card{padding:.6rem .7rem}
   .finance-summary{grid-template-columns:1fr}
   .planning-grid{grid-template-columns:1fr}
+  .project-btn{max-width:90px;font-size:.62rem}
+  #save-status{display:none}
 }
 @media print{
   body{background:#fff!important;color:#111827!important}
@@ -439,6 +443,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans',
     </div>
   </div>
   <div class="header-center">
+    <div class="header-date" id="header-date-center"></div>
+  </div>
+  <div class="header-right">
     <div class="project-selector">
       <button class="project-btn" onclick="toggleProjectDropdown()" title="Changer de projet">
         <span id="current-project-name"></span>
@@ -452,9 +459,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans',
         </div>
       </div>
     </div>
-    <div class="header-date" id="header-date-center"></div>
-  </div>
-  <div class="header-right">
     <div id="save-status" class="save-status saved">Sauvegarde locale</div>
     <div class="header-search" role="search" aria-label="Recherche globale">
       <span class="header-search-icon">🔍</span>
@@ -778,7 +782,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans',
     <div class="form-group"><label>Nom du projet *</label><input type="text" id="proj-name" placeholder="Ex : Latrines Zone Nord"></div>
     <div style="display:flex;gap:.8rem">
       <div class="form-group" style="flex:1"><label>Total latrines</label><input type="number" id="proj-total" min="1" max="5000" value="100"></div>
-      <div class="form-group" style="flex:1"><label>Durée (mois)</label><input type="number" id="proj-months" min="1" max="36" value="8"></div>
+      <div class="form-group" style="flex:1"><label>Durée (mois)</label><input type="number" id="proj-months" min="1" max="36" value="7"></div>
     </div>
     <div class="form-group"><label>Responsable</label><input type="text" id="proj-owner" placeholder="Ex : M. Diallo"></div>
     <label class="import-zone">
@@ -811,7 +815,7 @@ function genId(){return Date.now().toString(36)+Math.random().toString(36).slice
 
 function createDefaultProject(){
   const id=genId();
-  saveProjectList([{id,name:'VISION NOBLE',owner:'',totalLatrines:100,months:8,createdAt:new Date().toISOString()}]);
+  saveProjectList([{id,name:'VISION NOBLE',owner:'',totalLatrines:100,months:7,createdAt:new Date().toISOString()}]);
   setCurrentProjId(id);
   saveData(getInitialData(),id);
   return id;
@@ -837,11 +841,11 @@ function deleteProjectData(id){localStorage.removeItem(projKey(id))}
 function getInitialData(){
   const meta=getActiveProjMeta();
   const total=meta?meta.totalLatrines:100;
-  const months=meta?meta.months:8;
+  const months=meta?meta.months:7;
   return{
     project:{
       name:meta?meta.name:'VISION NOBLE',
-      startDate:new Date().toISOString().slice(0,7),
+      startDate:"2026-07",
       totalLatrines:total,
       months:months,
       monthlyTarget:Math.ceil(total/months)
@@ -852,25 +856,43 @@ function getInitialData(){
     finances:{budget:0,entries:[]},
     logistics:[],
     materialsPerLatrine:[
-      {name:'Ciment',unit:'sacs',qty:10,category:'Maçonnerie'},
-      {name:'Sable',unit:'brouettes',qty:6,category:'Maçonnerie'},
-      {name:'Barres de fer N°8',unit:'barres',qty:3,category:'Structure'},
-      {name:'Chevrons',unit:'pièce',qty:3,category:'Structure'},
-      {name:'Feuilles de tôle',unit:'feuilles',qty:3,category:'Toiture'},
-      {name:'Briques 12 pleines',unit:'briques',qty:30,category:'Maçonnerie'},
-      {name:'Briques 12 creuses',unit:'briques',qty:120,category:'Maçonnerie'},
-      {name:'Tuyau PVC 110',unit:'pièce',qty:1,category:'Plomberie'},
-      {name:'Tuyau PVC 75',unit:'pièce',qty:1,category:'Plomberie'},
-      {name:'Coude PVC 110',unit:'pièce',qty:1,category:'Plomberie'},
-      {name:'Coude PVC 75',unit:'pièce',qty:1,category:'Plomberie'},
-      {name:'Té équerre PVC 75',unit:'pièce',qty:1,category:'Plomberie'},
-      {name:"Fil d'attache / goudron",unit:'rouleau',qty:1,category:'Divers'},
-      {name:'Fil de fer',unit:'rouleau',qty:1,category:'Divers'},
-      {name:'Pointes N°6',unit:'paquet',qty:1,category:'Divers'},
-      {name:'Pointes N°10',unit:'paquet',qty:1,category:'Divers'},
+      // Fondation
+      {name:'Sable (fondation)',unit:'brouette',qty:2,category:'Fondation'},
+      {name:'Ciment (fondation)',unit:'sac',qty:1,category:'Fondation'},
+      {name:'Parpaing 12 pleins (brique en ciment)',unit:'unité',qty:35,category:'Fondation'},
+      {name:'Gravier (béton de propreté)',unit:'brouette',qty:1.5,category:'Fondation'},
+      // Interface Satopan
+      {name:'Ciment (interface satopan)',unit:'Kg',qty:10,category:'Interface Satopan'},
+      {name:'Sable (interface satopan)',unit:'brouette',qty:1,category:'Interface Satopan'},
+      {name:'Satopan',unit:'u',qty:1,category:'Interface Satopan'},
+      {name:'Revêtement',unit:'u',qty:7,category:'Interface Satopan'},
+      // Plomberie
+      {name:'Coude 110 mm',unit:'unité',qty:1,category:'Plomberie'},
+      {name:'Coude 75 mm',unit:'unité',qty:1,category:'Plomberie'},
+      {name:'Tuyau 110mm (barre)',unit:'unité',qty:1,category:'Plomberie'},
+      {name:'Ciment blanc',unit:'sac',qty:0.5,category:'Plomberie'},
+      {name:'Té 75 mm',unit:'unité',qty:1,category:'Plomberie'},
+      {name:'Tuyau 75 mm (barre)',unit:'unité',qty:1,category:'Plomberie'},
+      {name:'Collier 75 mm',unit:'unité',qty:2,category:'Plomberie'},
+      {name:'Colle tangit (tube)',unit:'unité',qty:1,category:'Plomberie'},
+      // Superstructure
+      {name:'Ciment (superstructure)',unit:'sac',qty:5,category:'Superstructure'},
+      {name:'Sable (superstructure)',unit:'brouette',qty:22,category:'Superstructure'},
+      {name:'Parpaing 12 creux (brique en ciment)',unit:'unité',qty:125,category:'Superstructure'},
+      {name:'Claustras',unit:'unité',qty:2,category:'Superstructure'},
+      // Porte (Porte métallique inchangée)
+      {name:'Planche fond 12 épaisseur 4 - bois rouge',unit:'unité',qty:1,category:'Menuiserie'},
       {name:'Porte métallique',unit:'unité',qty:1,category:'Menuiserie'},
-      {name:'Colliers de fixation',unit:'pièce',qty:1,category:'Plomberie'},
-      {name:'Gravier',unit:'brouettes',qty:4,category:'Maçonnerie'}
+      {name:'Ens. Porte',unit:'u',qty:1,category:'Menuiserie'},
+      // Charpente et Couverture
+      {name:'Tôle ordinaire ondulée (feuille 2m*1m)',unit:'unité',qty:3,category:'Toiture'},
+      {name:'Fil de fer d\'attache galva',unit:'rouleau',qty:1,category:'Toiture'},
+      {name:'Chevrons 6*4 (4m)',unit:'unité',qty:3,category:'Toiture'},
+      {name:'Pointes n°12',unit:'paquet',qty:1,category:'Toiture'},
+      {name:'Pointe chapeau - galvanisé torsadé',unit:'paquet',qty:1,category:'Toiture'},
+      {name:'Étanchéité par pastillage sur tôle et tirefonds',unit:'m²',qty:3.5,category:'Toiture'},
+      // Double Fosses
+      {name:'Ciment (double fosses)',unit:'sac',qty:3,category:'Maçonnerie'}
     ]
   };
 }
@@ -999,7 +1021,7 @@ function openProjectModal(){
   document.getElementById('project-edit-id').value='';
   document.getElementById('proj-name').value='';
   document.getElementById('proj-total').value=100;
-  document.getElementById('proj-months').value=8;
+  document.getElementById('proj-months').value=7;
   document.getElementById('proj-owner').value='';
   document.getElementById('import-file-name').textContent='';
   const fi=document.getElementById('proj-import-file');
@@ -1019,7 +1041,7 @@ function handleImportFile(input){
       if(importFileData.project){
         document.getElementById('proj-name').value=importFileData.project.name||'';
         document.getElementById('proj-total').value=importFileData.project.totalLatrines||100;
-        document.getElementById('proj-months').value=importFileData.project.months||8;
+        document.getElementById('proj-months').value=importFileData.project.months||7;
       }
     }catch{showToast('Fichier JSON invalide.');importFileData=null;document.getElementById('import-file-name').textContent=''}
   };
@@ -1030,7 +1052,7 @@ function saveProject(){
   const name=document.getElementById('proj-name').value.trim();
   if(!name){showToast('Entrez un nom de projet.');return}
   const total=Math.max(1,parseInt(document.getElementById('proj-total').value)||100);
-  const months=Math.max(1,parseInt(document.getElementById('proj-months').value)||8);
+  const months=Math.max(1,parseInt(document.getElementById('proj-months').value)||7);
   const owner=document.getElementById('proj-owner').value.trim();
 
   const id=genId();
@@ -1474,7 +1496,7 @@ function renderMaterials(){
     if(!categories[mat.category])categories[mat.category]=[];
     categories[mat.category].push(mat);
   });
-  const catIcons={'Maçonnerie':'🧱','Structure':'🏗️','Toiture':'🏠','Plomberie':'🔧','Menuiserie':'🚪','Divers':'📎'};
+  const catIcons={'Maçonnerie':'🧱','Fondation':'🏗️','Interface Satopan':'🚽','Superstructure':'🧱','Toiture':'🏠','Plomberie':'🔧','Menuiserie':'🚪','Divers':'📎'};
   let html='<thead><tr><th style="width:14px"></th><th>Catégorie</th><th>Matériau</th><th style="text-align:right">Pour 1</th><th style="text-align:right">Pour '+calcCount+'</th></tr></thead><tbody>';
   Object.entries(categories).forEach(([cat,mats])=>{
     const icon=catIcons[cat]||'📦';
