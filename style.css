@@ -151,6 +151,7 @@ body {
   white-space: nowrap;
   border-bottom: 2px solid transparent;
   transition: all 0.2s;
+  position: relative;
 }
 
 .nav-btn:hover {
@@ -165,8 +166,67 @@ body {
   font-weight: 500;
 }
 
-.nav-icon { font-size: 1rem; }
-.nav-label { display: inline; }
+.nav-btn .nav-badge {
+  display: none;
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 7px;
+  height: 7px;
+  background: var(--red);
+  border-radius: 50%;
+  border: 1.5px solid var(--bg-nav);
+}
+.nav-btn .nav-badge.show { display: block; }
+
+/* ---- SUB-TAB CONTENT ---- */
+.sub-tab-content { display: none; animation: tabFadeIn .25s ease; }
+.sub-tab-content.active { display: block; }
+.sub-tab-content > .section-header:first-child { margin-top: 0; }
+
+/* ---- SOUS-NAVIGATION ---- */
+.sub-nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0.4rem 1rem;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border-light);
+  overflow-x: auto;
+  position: relative;
+  z-index: 50;
+}
+
+.sub-nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.85rem;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.77rem;
+  font-weight: 400;
+  white-space: nowrap;
+  border-radius: 20px;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.sub-nav-btn:hover {
+  background: var(--bg-input);
+  color: var(--text-body);
+}
+
+.sub-nav-btn.active {
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-weight: 500;
+}
+
+.sub-nav-btn .sub-nav-icon { font-size: 0.9rem; }
+.sub-nav-label { display: inline; }
 
 /* ---- TAB CONTENT ---- */
 .tab-content { display: none; padding: 1.2rem; }
@@ -1145,4 +1205,240 @@ body {
 
 @media (max-width: 400px) {
   .kpi-grid { grid-template-columns: 1fr; }
+}
+
+/* ========================================
+   MODERNISATIONS UI — Améliorations visuelles
+   ======================================== */
+
+/* Cards : ombre plus douce, hover lift */
+.dashboard-card,
+.site-card,
+.member-card,
+.report-card,
+.planning-month,
+.logistics-item,
+.chart-card {
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.dashboard-card:hover,
+.site-card:hover,
+.member-card:hover,
+.chart-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+/* Boutons : feedback tactile */
+.btn-primary,
+.btn-secondary,
+.btn-danger {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary:active,
+.btn-secondary:active,
+.btn-danger:active {
+  transform: scale(0.97);
+}
+
+/* Toast amélioré */
+.toast {
+  font-weight: 500;
+  padding: 0.8rem 1.5rem;
+  border-radius: 10px;
+  background: var(--text);
+  color: #fff;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.18);
+}
+
+/* KPI cards plus modernes */
+.kpi-card {
+  border-left: 3px solid transparent;
+}
+.kpi-card:nth-child(1) { border-left-color: var(--green); }
+.kpi-card:nth-child(2) { border-left-color: var(--blue); }
+.kpi-card:nth-child(3) { border-left-color: var(--amber); }
+.kpi-card:nth-child(4) { border-left-color: var(--purple); }
+
+/* Inputs : focus amélioré */
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  box-shadow: 0 0 0 3px var(--blue-soft);
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  font-size: 0.88rem;
+}
+
+/* Section headers plus modernes */
+.section-header h2 {
+  font-size: 1.1rem;
+  letter-spacing: -0.3px;
+}
+
+/* Loading shimmer pour les futurs états de chargement */
+@keyframes shimmer {
+  0% { background-position: -200px 0; }
+  100% { background-position: calc(200px + 100%) 0; }
+}
+
+/* Print adjustments */
+@media print {
+  .sub-nav { display: none !important; }
+}
+
+/* Sub-nav responsive */
+@media (max-width: 600px) {
+  .sub-nav { padding: 0.3rem 0.6rem; gap: 1px; }
+  .sub-nav-btn { padding: 0.35rem 0.6rem; font-size: 0.72rem; }
+  .sub-nav-label { display: none; }
+  .sub-nav-btn .sub-nav-icon { font-size: 1rem; }
+  .sub-tab-content { padding: 0; }
+}
+
+/* ========================================
+   CHANTIERS — Refonte complete
+   ======================================== */
+.subtab-summary {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.2rem;
+  flex-wrap: wrap;
+}
+.subtab-summary-item {
+  flex: 1;
+  min-width: 120px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  box-shadow: var(--shadow-sm);
+}
+.subtab-summary-icon {
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem; flex-shrink: 0;
+}
+.subtab-summary-icon.green { background: var(--green-soft); }
+.subtab-summary-icon.blue { background: var(--blue-soft); }
+.subtab-summary-icon.amber { background: var(--amber-soft); }
+.subtab-summary-icon.purple { background: var(--purple-soft); }
+.subtab-summary-icon.red { background: var(--red-soft); }
+.subtab-summary-num { font-size: 1.2rem; font-weight: 700; color: var(--text); line-height: 1.1; }
+.subtab-summary-label { font-size: 0.65rem; color: var(--text-muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.3px; }
+
+/* ---- SITES ---- */
+.sites-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1rem; }
+.site-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+  display: flex; flex-direction: column;
+}
+.site-card:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.1); transform: translateY(-2px); border-color: var(--blue); }
+.site-card-top { padding: 1rem 1.1rem 0.6rem; display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; }
+.site-card-name { font-size: 1rem; font-weight: 600; color: var(--text); line-height: 1.3; }
+.site-card-badge { font-size: 0.65rem; font-weight: 600; padding: 0.15rem 0.55rem; border-radius: 20px; white-space: nowrap; flex-shrink: 0; margin-top: 2px; }
+.site-card-badge.termine { background: var(--green-soft); color: var(--green); }
+.site-card-badge.en_cours { background: var(--amber-soft); color: var(--amber); }
+.site-card-badge.demarre { background: var(--purple-soft); color: var(--purple); }
+.site-card-badge.planifie { background: var(--blue-soft); color: var(--blue); }
+.site-card-body { padding: 0 1.1rem 0.6rem; }
+.site-card-addr { font-size: 0.74rem; color: var(--text-muted); margin-bottom: 0.5rem; line-height: 1.4; }
+.site-card-stats { display: flex; gap: 1rem; font-size: 0.72rem; color: var(--text-muted); margin-bottom: 0.6rem; flex-wrap: wrap; }
+.site-card-stat { display: flex; align-items: center; gap: 0.25rem; }
+.site-card-stat strong { color: var(--text-body); font-weight: 600; }
+.site-card-progress-wrap { padding: 0 1.1rem 0.6rem; }
+.site-card-progress { height: 6px; background: var(--border-light); border-radius: 4px; overflow: hidden; }
+.site-card-progress-fill { height: 100%; border-radius: 4px; transition: width 0.6s ease; }
+.site-card-progress-labels { display: flex; justify-content: space-between; font-size: 0.65rem; color: var(--text-muted); margin-top: 0.25rem; }
+.site-card-latrines { border-top: 1px solid var(--border-light); padding: 0.6rem 1.1rem; background: var(--bg-input); margin-top: auto; }
+.site-card-latrines-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem; }
+.site-card-latrines-header h4 { font-size: 0.7rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.4px; }
+.site-card-latrines-header button { background: none; border: none; color: var(--blue); font-size: 0.7rem; cursor: pointer; font-weight: 500; font-family: inherit; padding: 0.1rem 0.3rem; border-radius: 4px; transition: background 0.15s; }
+.site-card-latrines-header button:hover { background: var(--blue-soft); }
+.latrine-tags { display: flex; flex-wrap: wrap; gap: 3px; }
+.latrine-tag { display: inline-flex; align-items: center; gap: 0.2rem; padding: 0.15rem 0.45rem; border-radius: 6px; font-size: 0.68rem; font-weight: 500; cursor: pointer; transition: all 0.15s; font-family: inherit; border: 1px solid transparent; }
+.latrine-tag:hover { transform: scale(1.06); filter: brightness(1.08); }
+.latrine-tag.planifie { background: rgba(122,133,153,0.12); color: var(--text-muted); border-color: rgba(122,133,153,0.18); }
+.latrine-tag.demarre { background: var(--purple-soft); color: var(--purple); border-color: rgba(139,125,184,0.2); }
+.latrine-tag.en_cours { background: var(--amber-soft); color: var(--amber); border-color: rgba(212,160,85,0.2); }
+.latrine-tag.termine { background: var(--green-soft); color: var(--green); border-color: rgba(90,191,134,0.2); }
+.latrine-tag .lt-icon { font-size: 0.55rem; }
+.site-card-actions { display: flex; gap: 3px; flex-shrink: 0; }
+.site-card-actions button { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: 6px; border: none; cursor: pointer; font-size: 0.75rem; transition: all 0.15s; background: var(--bg-input); color: var(--text-muted); }
+.site-card-actions button:hover { transform: scale(1.1); }
+.site-card-actions .act-edit:hover { background: var(--blue-soft); color: var(--blue); }
+.site-card-actions .act-add:hover { background: var(--green-soft); color: var(--green); }
+.site-card-actions .act-del:hover { background: var(--red-soft); color: var(--red); }
+
+/* ---- PLANNING ---- */
+.planning-timeline { position: relative; padding-left: 2rem; }
+.planning-timeline::before { content: ''; position: absolute; left: 10px; top: 0; bottom: 0; width: 2px; background: var(--border-light); }
+.planning-month-card { position: relative; background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius); padding: 0.9rem 1rem 0.9rem 1.5rem; margin-bottom: 0.7rem; box-shadow: var(--shadow-sm); transition: all 0.2s; }
+.planning-month-card:hover { box-shadow: var(--shadow); border-color: var(--blue); }
+.planning-month-card::before { content: ''; position: absolute; left: -1.15rem; top: 1.1rem; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--border); background: var(--bg-card); }
+.planning-month-card.current::before { border-color: var(--blue); background: var(--blue); box-shadow: 0 0 0 3px var(--blue-soft); }
+.planning-month-card.done::before { border-color: var(--green); background: var(--green); }
+.planning-month-card.past::before { border-color: var(--border); background: var(--border); }
+.planning-month-card.current { border-color: var(--blue); background: linear-gradient(135deg, var(--blue-soft), transparent); }
+.planning-month-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 0.3rem; }
+.planning-month-name { font-size: 0.88rem; font-weight: 600; color: var(--text); }
+.planning-month-status { font-size: 0.68rem; font-weight: 600; padding: 0.15rem 0.55rem; border-radius: 20px; display: inline-block; }
+.planning-month-status.good { background: var(--green-soft); color: var(--green); }
+.planning-month-status.warn { background: var(--amber-soft); color: var(--amber); }
+.planning-month-status.waiting { background: var(--blue-soft); color: var(--blue); }
+.planning-month-status.late { background: var(--red-soft); color: var(--red); }
+.planning-month-bar-wrap { margin-bottom: 0.3rem; }
+.planning-month-bar { height: 8px; background: var(--border-light); border-radius: 6px; overflow: hidden; }
+.planning-month-fill { height: 100%; border-radius: 6px; transition: width 0.6s ease; }
+.planning-month-details { display: flex; gap: 1.2rem; font-size: 0.72rem; color: var(--text-muted); flex-wrap: wrap; }
+.planning-month-details span { display: flex; align-items: center; gap: 0.25rem; }
+
+/* ---- JOURNAL ---- */
+.report-list { display: flex; flex-direction: column; gap: 0.7rem; }
+.report-card { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); transition: all 0.2s; }
+.report-card:hover { box-shadow: var(--shadow); border-color: var(--blue); }
+.report-card-top { padding: 0.9rem 1rem; display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; }
+.report-card-left { flex: 1; min-width: 0; }
+.report-card-date { font-size: 0.9rem; font-weight: 600; color: var(--text); }
+.report-card-site { font-size: 0.76rem; color: var(--blue); font-weight: 500; margin-top: 0.1rem; }
+.report-card-actions { display: flex; gap: 3px; flex-shrink: 0; }
+.report-card-actions button { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: 6px; border: none; cursor: pointer; font-size: 0.75rem; transition: all 0.15s; background: var(--bg-input); color: var(--text-muted); }
+.report-card-actions button:hover { transform: scale(1.1); }
+.report-card-actions .act-pdf:hover { background: var(--red-soft); color: var(--red); }
+.report-card-actions .act-del:hover { background: var(--red-soft); color: var(--red); }
+.report-card-metrics { display: flex; gap: 0.6rem; padding: 0 1rem 0.6rem; flex-wrap: wrap; }
+.report-card-metrics .metric { display: flex; align-items: center; gap: 0.25rem; font-size: 0.72rem; font-weight: 500; color: var(--text-body); background: var(--bg-input); padding: 0.2rem 0.55rem; border-radius: 16px; }
+.report-card-metrics .metric.green { color: var(--green); background: var(--green-soft); }
+.report-card-metrics .metric.amber { color: var(--amber); background: var(--amber-soft); }
+.report-card-metrics .metric.purple { color: var(--purple); background: var(--purple-soft); }
+.report-card-metrics .metric.blue { color: var(--blue); background: var(--blue-soft); }
+.report-card-sections { border-top: 1px solid var(--border-light); padding: 0.6rem 1rem; }
+.report-section { margin-bottom: 0.4rem; }
+.report-section:last-child { margin-bottom: 0; }
+.report-section-label { font-size: 0.65rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 0.1rem; }
+.report-section-content { font-size: 0.78rem; color: var(--text-body); line-height: 1.5; white-space: pre-line; }
+
+@media (max-width: 600px) {
+  .subtab-summary { gap: 0.3rem; }
+  .subtab-summary-item { padding: 0.4rem 0.6rem; min-width: 80px; }
+  .subtab-summary-num { font-size: 1rem; }
+  .sites-grid { grid-template-columns: 1fr; }
+  .planning-timeline { padding-left: 1.5rem; }
+  .planning-month-card { padding: 0.7rem 0.8rem 0.7rem 1rem; }
+  .planning-month-card::before { left: -0.85rem; width: 8px; height: 8px; }
+  .report-card-top { flex-direction: column; }
+  .report-card-actions { align-self: flex-end; }
 }

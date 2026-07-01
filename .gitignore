@@ -1,0 +1,12 @@
+node_modules/
+dist/
+android/app/build/
+android/.gradle/
+android/build/
+android/local.properties
+*.apk
+VisionNoble.apk
+www/capacitor-plugins/
+.DS_Store
+*.log
+.env

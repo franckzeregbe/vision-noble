@@ -4,6 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VISION NOBLE</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2D8A56">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Vision Noble">
+<link rel="apple-touch-icon" href="icon-192.png">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 <style>
 :root{
@@ -129,7 +135,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans',
 .chart-container-sm{height:160px}
 .chart-container canvas{width:100%!important;height:100%!important}
 .dashboard-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-bottom:1.5rem}
-.dashboard-card{background:var(--bg-card);border:1px solid var(--border-light);border-radius:var(--radius);padding:1.2rem;margin-bottom:1rem;box-shadow:var(--shadow-sm);transition:all var(--transition)}
+.dashboard-card{position:relative;background:var(--bg-card);border:1px solid var(--border-light);border-radius:var(--radius);padding:1.2rem;margin-bottom:1rem;box-shadow:var(--shadow-sm);transition:all var(--transition)}
 .dashboard-card:hover{box-shadow:var(--shadow)}
 .dashboard-card h3{font-size:.85rem;margin-bottom:.8rem;color:var(--text);font-weight:500}
 .speed-display{display:flex;align-items:baseline;gap:.4rem;margin-bottom:.4rem}
@@ -287,6 +293,15 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans',
   .kpi-icon{width:34px;height:34px;font-size:1.2rem}
   .kpi-value{font-size:1.1rem}
   .sites-grid,.team-grid,.finance-cat-grid{grid-template-columns:1fr}
+  .devis-item-table{font-size:.75rem}
+  .devis-item-table th.th-unit{display:none}
+  .devis-item-table .td-unit{display:none}
+  .devis-item-table th.th-qty{display:none}
+  .devis-item-table .td-qty{display:none}
+  .devis-item-table th.th-price{font-size:.65rem}
+  .devis-item-table .td-name{font-size:.78rem;padding-left:.5rem}
+  .devis-item-table .td-total{min-width:70px;font-size:.78rem;padding-right:.5rem}
+  .devis-price-input{width:65px;font-size:.75rem}
   .planning-grid{grid-template-columns:repeat(2,1fr);gap:.5rem}
   .planning-month{padding:.6rem}
   .sb-bar{width:55px}
@@ -299,7 +314,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans',
   .finance-summary{grid-template-columns:1fr 1fr;gap:.5rem}
   .finance-card{padding:.6rem}
   .finance-card-value{font-size:1rem}
-  .finance-controls{flex-direction:column;align-items:stretch}
+  #tab-finances>div[style*="grid-template-columns:1fr 1fr"]{grid-template-columns:1fr!important}
   .logistics-item{padding:.7rem}
   .logistics-timeline{font-size:.65rem;gap:.3rem}
   .notif-panel{min-width:220px;right:-10px}
@@ -377,13 +392,36 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans',
 .logistics-filter-btn.active{background:var(--blue);color:var(--text-on-accent);border-color:var(--blue)}
 .logistics-filter-btn:hover:not(.active){border-color:var(--blue);color:var(--blue);background:var(--bg-card)}
 /* ── FINANCES ── */
-.finance-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.8rem;margin-bottom:1.2rem}
-.finance-card{background:var(--bg-card);border:1px solid var(--border-light);border-radius:var(--radius);padding:1rem;box-shadow:var(--shadow-sm)}
-.finance-card-label{font-size:.7rem;color:var(--text-muted);font-weight:400;text-transform:uppercase;letter-spacing:.3px}
-.finance-card-value{font-size:1.3rem;font-weight:600;margin-top:.2rem}
-.finance-card-value.positive{color:var(--green)}
-.finance-card-value.negative{color:var(--red)}
-.finance-card-value.neutral{color:var(--blue)}
+.finance-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.8rem;margin-bottom:1.2rem}
+.finance-card{position:relative;border-radius:var(--radius);padding:1rem;box-shadow:var(--shadow-sm);overflow:hidden;transition:all var(--transition);border:none}
+.finance-card:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,0,0,.15)}
+.finance-card .card-bg{position:absolute;top:0;left:0;width:100%;height:100%;z-index:0;border-radius:var(--radius)}
+.finance-card>*:not(.card-bg){position:relative;z-index:1}
+.finance-card-label{font-size:.65rem;font-weight:500;text-transform:uppercase;letter-spacing:.5px;opacity:.85;margin-bottom:.1rem}
+.finance-card-value{font-size:1.25rem;font-weight:700;margin-top:.15rem}
+.finance-card-value.positive{color:#27AE60}
+.finance-card-value.negative{color:#E74C3C}
+.finance-card-value.neutral{color:#2980B9}
+/* Gradient card themes */
+.gradient-blue .card-bg{background:linear-gradient(135deg,#4A7FB5 0%,#2D6A9E 100%)}
+.gradient-blue .finance-card-label,.gradient-blue .finance-card-value{color:#fff}
+.gradient-green .card-bg{background:linear-gradient(135deg,#27AE60 0%,#1E8449 100%)}
+.gradient-green .finance-card-label,.gradient-green .finance-card-value{color:#fff}
+.gradient-red .card-bg{background:linear-gradient(135deg,#E74C3C 0%,#C0392B 100%)}
+.gradient-red .finance-card-label,.gradient-red .finance-card-value{color:#fff}
+.gradient-amber .card-bg{background:linear-gradient(135deg,#F39C12 0%,#D68910 100%)}
+.gradient-amber .finance-card-label,.gradient-amber .finance-card-value{color:#fff}
+.gradient-purple .card-bg{background:linear-gradient(135deg,#8E44AD 0%,#6C3483 100%)}
+.gradient-purple .finance-card-label,.gradient-purple .finance-card-value{color:#fff}
+.gradient-teal .card-bg{background:linear-gradient(135deg,#1ABC9C 0%,#16A085 100%)}
+.gradient-teal .finance-card-label,.gradient-teal .finance-card-value{color:#fff}
+/* Dark mode gradients */
+[data-theme=dark] .gradient-blue .card-bg{background:linear-gradient(135deg,#3A6A9A 0%,#1D5080 100%)}
+[data-theme=dark] .gradient-green .card-bg{background:linear-gradient(135deg,#1E8B4A 0%,#156B36 100%)}
+[data-theme=dark] .gradient-red .card-bg{background:linear-gradient(135deg,#C0392B 0%,#96281B 100%)}
+[data-theme=dark] .gradient-amber .card-bg{background:linear-gradient(135deg,#D68910 0%,#A06A0A 100%)}
+[data-theme=dark] .gradient-purple .card-bg{background:linear-gradient(135deg,#6C3483 0%,#4A235A 100%)}
+[data-theme=dark] .gradient-teal .card-bg{background:linear-gradient(135deg,#16A085 0%,#0E6655 100%)}
 .finance-controls{display:flex;gap:.6rem;margin-bottom:1rem;flex-wrap:wrap;align-items:center}
 .finance-filter{display:flex;gap:.3rem}
 .finance-filter button{padding:.35rem .7rem;font-size:.74rem;border-radius:var(--radius-sm);background:var(--bg-input);border:1px solid var(--border);color:var(--text-body);cursor:pointer;font-family:inherit;transition:all .2s;font-weight:500}
@@ -410,6 +448,36 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans',
 .finance-cat-card .cat-amount.expense{color:var(--red)}
 .finance-cat-bar{height:5px;background:var(--border-light);border-radius:3px;margin-top:.4rem;overflow:hidden}
 .finance-cat-bar-fill{height:100%;border-radius:3px;transition:width .4s}
+/* Devis accordéon */
+.devis-accordion{font-size:.88rem}
+.devis-section-header{display:flex;justify-content:space-between;align-items:center;padding:.55rem .8rem;background:rgba(180,60,60,.2);border-radius:var(--radius-sm);margin-bottom:.6rem;font-weight:700;font-size:.95rem;color:var(--red)}
+.devis-section-total{font-size:1rem}
+.devis-cat{border:1px solid var(--border-light);border-radius:var(--radius-sm);overflow:hidden;background:var(--bg-card);margin-bottom:.4rem}
+.devis-cat-header{display:flex;justify-content:space-between;align-items:center;padding:.55rem .8rem;cursor:pointer;background:var(--bg-input);list-style:none;font-weight:600;font-size:.9rem}
+.devis-cat-header::-webkit-details-marker{display:none}
+.devis-cat-header::after{content:'▸';font-size:.8rem;transition:transform .2s;color:var(--text-muted);margin-left:auto;padding-left:.6rem}
+.devis-cat[open]>.devis-cat-header::after{transform:rotate(90deg)}
+.devis-cat-total{font-weight:700;font-size:.9rem;margin-right:1rem}
+.devis-item-table{width:100%;border-collapse:collapse;font-size:.82rem}
+.devis-item-table th{font-size:.7rem;font-weight:500;color:var(--text-muted);text-align:right;padding:.35rem .4rem;border-bottom:1px solid var(--border-light);text-transform:uppercase;letter-spacing:.3px}
+.devis-item-table th.th-name{text-align:left;padding-left:.8rem}
+.devis-item-table td{padding:.3rem .4rem;border-bottom:1px solid var(--border-light);vertical-align:middle}
+.devis-item-table tr:last-child td{border-bottom:none}
+.devis-item-table .td-name{text-align:left;padding-left:.8rem;font-size:.85rem;color:var(--text-body)}
+.devis-item-table .td-unit{text-align:center;font-size:.78rem;color:var(--text-muted)}
+.devis-item-table .td-qty{text-align:right;font-size:.82rem;color:var(--text);min-width:50px}
+.devis-item-table .td-price{text-align:right}
+.devis-item-table .td-total{text-align:right;font-size:.85rem;font-weight:600;color:var(--red);min-width:90px;padding-right:.8rem}
+.devis-price-input{width:80px;padding:.2rem .35rem;border-radius:5px;border:1px solid var(--border);background:var(--bg-input);color:var(--text);font-size:.82rem;text-align:right;font-family:inherit}
+.devis-cat-subtotal{text-align:right;padding:.4rem .8rem;font-size:.82rem;color:var(--text-muted);background:var(--red-soft);border-top:1px solid var(--border-light)}
+.devis-cat-subtotal strong{color:var(--red);font-size:.88rem}
+.devis-summary{border-top:2px solid var(--border-light);margin-top:.6rem;padding-top:.5rem}
+.devis-summary-row{display:flex;justify-content:space-between;align-items:center;padding:.3rem .8rem;font-size:.9rem;font-weight:600}
+.devis-summary-row .muted{font-weight:400;font-size:.75rem;color:var(--text-muted)}
+.devis-summary-row .green{color:var(--green)}
+.devis-summary-row .red{color:var(--red)}
+.devis-summary-row .blue{color:var(--blue)}
+.devis-summary-total{border-top:2px solid var(--green);margin-top:.4rem;padding-top:.5rem;font-size:1.05rem}
 @media(max-width:500px){
   .finance-summary{grid-template-columns:1fr 1fr}
   .finance-controls{flex-direction:column;align-items:stretch}
@@ -574,26 +642,61 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans',
 
   <!-- ============ FINANCES ============ -->
   <section id="tab-finances" class="tab-content">
-    <div class="section-header">
-      <h2>💰 Gestion financière</h2>
-      <button class="btn-primary" onclick="openTransactionModal()">+ Nouvelle transaction</button>
+
+    <!-- Budget -->
+    <div class="section-header" style="margin-bottom:0">
+      <h2>💰 Budget</h2>
+      <div style="display:flex;gap:.4rem;flex-wrap:wrap;align-items:center">
+        <button class="btn-primary" onclick="openTransactionModal()">+ Nouvelle transaction</button>
+      </div>
     </div>
     <div class="finance-summary" id="finance-summary"></div>
-    <div class="dashboard-card">
-      <h3>📊 Répartition par catégorie</h3>
-      <div id="finance-categories"></div>
-    </div>
-    <div class="dashboard-card">
-      <h3>📋 Transactions</h3>
-      <div class="finance-controls">
-        <div class="finance-filter" id="finance-filter">
-          <button class="active" data-filter="all" onclick="setFinanceFilter('all',this)">Toutes</button>
-          <button data-filter="income" onclick="setFinanceFilter('income',this)">Revenus</button>
-          <button data-filter="expense" onclick="setFinanceFilter('expense',this)">Dépenses</button>
+
+    <!-- Partenaires / Financement -->
+    <div class="dashboard-card" id="partners-card" style="margin-bottom:1rem">
+      <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--purple),#5A8FC4);border-radius:var(--radius) var(--radius) 0 0"></div>
+      <div class="section-header" style="margin-bottom:.6rem">
+        <h3>🤝 Partenaires & Financements</h3>
+        <div style="display:flex;gap:.4rem;flex-wrap:wrap;align-items:center">
+          <button class="btn-primary" onclick="openPartnerModal()">+ Ajouter partenaire</button>
         </div>
-        <input type="text" id="finance-search" placeholder="🔍 Rechercher..." style="padding:.35rem .6rem;font-size:.78rem;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--bg-input);color:var(--text);font-family:inherit;flex:1;min-width:140px" oninput="renderFinanceList()">
       </div>
-      <div class="finance-list" id="finance-list"></div>
+      <div id="partners-list"></div>
+    </div>
+
+    <!-- Devis -->
+    <div class="dashboard-card" id="devis-card">
+      <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--amber),#E8B84E);border-radius:var(--radius) var(--radius) 0 0"></div>
+      <div class="section-header" style="margin-bottom:.4rem">
+        <h3>📋 Détail dépenses par latrine</h3>
+        <div style="display:flex;gap:.3rem;flex-wrap:wrap;align-items:center">
+          <span style="font-size:.7rem;color:var(--text-muted);background:var(--bg-input);padding:.2rem .5rem;border-radius:20px" id="devis-cost-label"></span>
+          <button class="btn-sm btn-secondary" onclick="generateExpensesFromDevis()" title="Générer les écritures">📥 Générer</button>
+        </div>
+      </div>
+      <div id="devis-content"></div>
+    </div>
+
+    <!-- Revenus & Dépenses -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem">
+      <div class="dashboard-card">
+        <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--green),#1ABC9C);border-radius:var(--radius) var(--radius) 0 0"></div>
+        <h3>📊 Catégories</h3>
+        <div id="finance-categories"></div>
+      </div>
+      <div class="dashboard-card">
+        <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--green));border-radius:var(--radius) var(--radius) 0 0"></div>
+        <div class="section-header" style="margin-bottom:.6rem">
+          <h3>📋 Transactions</h3>
+          <div class="finance-filter" id="finance-filter">
+            <button class="active" data-filter="all" onclick="setFinanceFilter('all',this)">Toutes</button>
+            <button data-filter="income" onclick="setFinanceFilter('income',this)">Revenus</button>
+            <button data-filter="expense" onclick="setFinanceFilter('expense',this)">Dépenses</button>
+          </div>
+        </div>
+        <input type="text" id="finance-search" placeholder="🔍 Rechercher..." style="width:100%;padding:.35rem .6rem;font-size:.75rem;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--bg-input);color:var(--text);font-family:inherit;margin-bottom:.5rem" oninput="renderFinanceList()">
+        <div class="finance-list" id="finance-list"></div>
+      </div>
     </div>
   </section>
 
@@ -711,6 +814,47 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans',
   <div class="modal-footer"><button class="btn-secondary" onclick="closeModal('modal-latrine')">Annuler</button><button class="btn-primary" onclick="saveLatrine()">Enregistrer</button></div></div>
 </div>
 
+<div class="modal-overlay" id="modal-partner" style="display:none">
+  <div class="modal"><div class="modal-header"><h3 id="partner-modal-title">🤝 Nouveau partenaire</h3><button class="modal-close" onclick="closeModal('modal-partner')">&times;</button></div>
+  <div class="modal-body">
+    <input type="hidden" id="partner-id">
+    <div class="form-group"><label>Nom du partenaire / organisation *</label><input type="text" id="partner-name" placeholder="Ex : UNICEF, État PASEA..."></div>
+    <div class="form-group"><label>Nombre de latrines financées</label><input type="number" id="partner-latrines" min="1" value="3"></div>
+    <div class="form-group"><label>Coût unitaire (FCFA)</label><input type="number" id="partner-unit-price" min="0" step="100" value="325000"></div>
+    <div class="form-group">
+      <label>Montant total (FCFA)</label>
+      <input type="text" id="partner-total-display" readonly style="background:var(--bg-card);color:var(--green);font-weight:600;font-size:1rem">
+    </div>
+    <hr style="border:none;border-top:1px dashed var(--border-light);margin:.8rem 0">
+    <div class="form-group"><label>Pourcentage d'avance</label>
+      <select id="partner-advance-pct">
+        <option value="50">50 %</option>
+        <option value="40">40 %</option>
+        <option value="30">30 %</option>
+        <option value="25">25 %</option>
+        <option value="100">100 %</option>
+      </select>
+    </div>
+    <div style="display:flex;gap:.8rem;flex-wrap:wrap">
+      <div class="form-group" style="flex:1">
+        <label>Avance (FCFA)</label>
+        <input type="text" id="partner-advance-display" readonly style="background:var(--green-soft);color:var(--green);font-weight:700;font-size:1.1rem">
+      </div>
+      <div class="form-group" style="flex:1">
+        <label>Solde restant (FCFA)</label>
+        <input type="text" id="partner-balance-display" readonly style="background:var(--amber-soft);color:var(--amber);font-weight:700;font-size:1.1rem">
+      </div>
+    </div>
+    <div class="form-group" style="margin-top:.5rem">
+      <label><input type="checkbox" id="partner-auto-tx" checked> Ajouter automatiquement l'avance aux revenus</label>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button class="btn-secondary" onclick="closeModal('modal-partner')">Fermer</button>
+    <button class="btn-primary" onclick="savePartner()">Enregistrer</button>
+  </div></div>
+</div>
+
 <div class="modal-overlay" id="modal-transaction" style="display:none">
   <div class="modal"><div class="modal-header"><h3 id="tx-modal-title">Nouvelle transaction</h3><button class="modal-close" onclick="closeModal('modal-transaction')">&times;</button></div>
   <div class="modal-body">
@@ -781,7 +925,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans',
     <input type="hidden" id="project-edit-id">
     <div class="form-group"><label>Nom du projet *</label><input type="text" id="proj-name" placeholder="Ex : Latrines Zone Nord"></div>
     <div style="display:flex;gap:.8rem">
-      <div class="form-group" style="flex:1"><label>Total latrines</label><input type="number" id="proj-total" min="1" max="5000" value="100"></div>
+      <div class="form-group" style="flex:1"><label>Total latrines</label><input type="number" id="proj-total" min="1" max="5000" value="102"></div>
       <div class="form-group" style="flex:1"><label>Durée (mois)</label><input type="number" id="proj-months" min="1" max="36" value="7"></div>
     </div>
     <div class="form-group"><label>Responsable</label><input type="text" id="proj-owner" placeholder="Ex : M. Diallo"></div>
@@ -815,7 +959,7 @@ function genId(){return Date.now().toString(36)+Math.random().toString(36).slice
 
 function createDefaultProject(){
   const id=genId();
-  saveProjectList([{id,name:'VISION NOBLE',owner:'',totalLatrines:100,months:7,createdAt:new Date().toISOString()}]);
+  saveProjectList([{id,name:'VISION NOBLE',owner:'',totalLatrines:102,months:7,createdAt:new Date().toISOString()}]);
   setCurrentProjId(id);
   saveData(getInitialData(),id);
   return id;
@@ -840,7 +984,7 @@ function deleteProjectData(id){localStorage.removeItem(projKey(id))}
 
 function getInitialData(){
   const meta=getActiveProjMeta();
-  const total=meta?meta.totalLatrines:100;
+  const total=meta?meta.totalLatrines:102;
   const months=meta?meta.months:7;
   return{
     project:{
@@ -855,6 +999,7 @@ function getInitialData(){
     reports:[],
     finances:{budget:0,entries:[]},
     logistics:[],
+    partners:[],
     materialsPerLatrine:[
       // Fondation
       {name:'Sable (fondation)',unit:'brouette',qty:2,category:'Fondation'},
@@ -893,7 +1038,62 @@ function getInitialData(){
       {name:'Étanchéité par pastillage sur tôle et tirefonds',unit:'m²',qty:3.5,category:'Toiture'},
       // Double Fosses
       {name:'Ciment (double fosses)',unit:'sac',qty:3,category:'Maçonnerie'}
-    ]
+    ],
+    devisPerLatrine:{
+      depenses:[
+        {category:'Fondation',items:[
+          {name:'Sable',unit:'m³',qty:3,price:1000},
+          {name:'Ciment',unit:'sacs',qty:1,price:6000},
+          {name:'Parpaing 12 pleins (brique en ciment)',unit:'u',qty:30,price:350},
+          {name:'Gravier (béton de propreté)',unit:'m³',qty:1,price:2500}
+        ]},
+        {category:'WC',items:[
+          {name:'WC à Satopan',unit:'u',qty:1,price:25000}
+        ]},
+        {category:'Plomberie',items:[
+          {name:'Coude 110 mm',unit:'u',qty:1,price:2000},
+          {name:'Tuyau 110mm (barre)',unit:'u',qty:1,price:6500},
+          {name:'Ciment blanc',unit:'sacs',qty:2,price:0},
+          {name:'Té 75 mm',unit:'u',qty:1,price:1500},
+          {name:'Tuyau 75 mm (barre)',unit:'u',qty:1,price:5000},
+          {name:'Coude 75 mm',unit:'u',qty:1,price:2000},
+          {name:'Colle tangite (tube)',unit:'u',qty:1,price:2000}
+        ]},
+        {category:'Superstructure',items:[
+          {name:'Ciment',unit:'sacs',qty:5,price:6000},
+          {name:'Sable',unit:'m³',qty:5,price:1000},
+          {name:'Parpaing 12 creux (brique en ciment)',unit:'u',qty:120,price:300}
+        ]},
+        {category:'Porte Métallique',items:[
+          {name:'Ens. Porte',unit:'u',qty:1,price:29000}
+        ]},
+        {category:'Charpente & Toiture',items:[
+          {name:"Tôle ordinaire ondulée (feuille 2m*1m)",unit:'feuilles',qty:2,price:3000},
+          {name:"Fil de fer d'attache galva (rouleau)",unit:'rouleau',qty:1,price:2000},
+          {name:'Chevrons 6/8 (4m)',unit:'u',qty:3,price:2500},
+          {name:'Produit de traitement du bois',unit:'bidon',qty:1,price:2500},
+          {name:'Pointes (paquet)',unit:'paquet',qty:2,price:1000}
+        ]},
+        {category:'Double Fosses',items:[
+          {name:'Buse en Béton non armé',unit:'u',qty:2,price:6000},
+          {name:'Dalle de couverture',unit:'u',qty:2,price:7500},
+          {name:'Ciment (paquet)',unit:'sacs',qty:0.5,price:6000},
+          {name:'Sable seau',unit:'seau',qty:6,price:300},
+          {name:'Gravier',unit:'seau',qty:4,price:500}
+        ]},
+        {category:'Transport',items:[
+          {name:'Transport des matériaux',unit:'forfait',qty:1,price:2000}
+        ]},
+        {category:'Main d\'œuvre',items:[
+          {name:'Maçon',unit:'jour',qty:1,price:25000},
+          {name:'Plombier',unit:'jour',qty:1,price:5000},
+          {name:'Menuisier',unit:'jour',qty:1,price:3500},
+          {name:'Puisars',unit:'jour',qty:1,price:16000}
+        ]}
+      ],
+      prixLatrine:325000,
+      marge1Base:null
+    }
   };
 }
 
@@ -1020,7 +1220,7 @@ function openProjectModal(){
   document.getElementById('proj-save-btn').textContent='Créer le projet';
   document.getElementById('project-edit-id').value='';
   document.getElementById('proj-name').value='';
-  document.getElementById('proj-total').value=100;
+  document.getElementById('proj-total').value=102;
   document.getElementById('proj-months').value=7;
   document.getElementById('proj-owner').value='';
   document.getElementById('import-file-name').textContent='';
@@ -1040,7 +1240,7 @@ function handleImportFile(input){
       importFileData=JSON.parse(e.target.result);
       if(importFileData.project){
         document.getElementById('proj-name').value=importFileData.project.name||'';
-        document.getElementById('proj-total').value=importFileData.project.totalLatrines||100;
+        document.getElementById('proj-total').value=importFileData.project.totalLatrines||102;
         document.getElementById('proj-months').value=importFileData.project.months||7;
       }
     }catch{showToast('Fichier JSON invalide.');importFileData=null;document.getElementById('import-file-name').textContent=''}
@@ -1051,7 +1251,7 @@ function handleImportFile(input){
 function saveProject(){
   const name=document.getElementById('proj-name').value.trim();
   if(!name){showToast('Entrez un nom de projet.');return}
-  const total=Math.max(1,parseInt(document.getElementById('proj-total').value)||100);
+  const total=Math.max(1,parseInt(document.getElementById('proj-total').value)||102);
   const months=Math.max(1,parseInt(document.getElementById('proj-months').value)||7);
   const owner=document.getElementById('proj-owner').value.trim();
 
@@ -2118,10 +2318,349 @@ function getFinanceTotals(){
   return{totalIncome,totalExpense,balance,count:entries.length};
 }
 
+// ── Partenaires / Financement ──
+function renderPartners(){
+  const el=document.getElementById('partners-list');
+  if(!el)return;
+  const partners=APP.partners||[];
+  if(!partners.length){
+    el.innerHTML='<div style="padding:1rem 0;text-align:center;color:var(--text-muted);font-size:.78rem">'+
+      'Aucun partenaire enregistré. Ajoutez un financement partenaire pour suivre les avances et soldes.</div>';
+    return;
+  }
+  let grandTotal=0,grandAvance=0,grandSolde=0,grandLatrines=0;
+  let html='';
+  partners.forEach((p,i)=>{
+    const total=p.latrines*p.unitPrice;
+    const avance=Math.round(total*p.advancePct/100);
+    const solde=total-avance;
+    grandTotal+=total;grandAvance+=avance;grandSolde+=solde;grandLatrines+=p.latrines;
+
+    const txLink=p.transactionId?'<span style="font-size:.68rem;color:var(--green)">✅ Revenu enregistré</span>':
+      '<button class="btn-sm btn-secondary" onclick="createPartnerIncome(\''+escapeAttr(p.id)+'\')" style="font-size:.65rem">💰 Générer revenu</button>';
+
+    html+='<div class="finance-item" style="border-left:3px solid var(--purple);margin-bottom:.4rem">'+
+      '<div class="finance-item-icon" style="background:var(--purple-soft)">🤝</div>'+
+      '<div class="finance-item-info">'+
+        '<div class="finance-item-desc">'+escapeHtml(p.name)+'</div>'+
+        '<div class="finance-item-meta">'+p.latrines+' latrines × '+formatCurrency(p.unitPrice)+'</div>'+
+      '</div>'+
+      '<div style="text-align:right;min-width:100px">'+
+        '<div style="font-size:.75rem;color:var(--text-muted)">Total</div>'+
+        '<div style="font-weight:600;font-size:.9rem;color:var(--blue)">'+formatCurrency(total)+'</div>'+
+      '</div>'+
+      '<div style="text-align:right;min-width:80px">'+
+        '<div style="font-size:.75rem;color:var(--text-muted)">Avance ('+p.advancePct+'%)</div>'+
+        '<div style="font-weight:600;font-size:.9rem;color:var(--green)">'+formatCurrency(avance)+'</div>'+
+      '</div>'+
+      '<div style="text-align:right;min-width:80px">'+
+        '<div style="font-size:.75rem;color:var(--text-muted)">Solde</div>'+
+        '<div style="font-weight:600;font-size:.9rem;color:var(--amber)">'+formatCurrency(solde)+'</div>'+
+      '</div>'+
+      '<div class="finance-item-actions" style="flex-direction:column;gap:3px">'+
+        txLink+
+        '<div style="display:flex;gap:2px">'+
+          '<button class="btn-sm btn-secondary" onclick="editPartner(\''+escapeAttr(p.id)+'\')" title="Modifier" style="font-size:.65rem">✎</button>'+
+          '<button class="btn-sm btn-danger" onclick="deletePartner(\''+escapeAttr(p.id)+'\')" title="Supprimer" style="font-size:.65rem">✕</button>'+
+        '</div>'+
+      '</div>'+
+    '</div>';
+  });
+  // Total footer
+  html+='<div class="devis-summary-total" style="margin-top:.5rem;padding:.5rem .8rem;background:var(--purple-soft);border-radius:var(--radius-sm);border:1px solid rgba(125,111,168,.2)">'+
+    '<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem">'+
+      '<span>🤝 <strong>'+grandLatrines+' latrines</strong> financées</span>'+
+      '<span>Total : <strong>'+formatCurrency(grandTotal)+'</strong></span>'+
+      '<span style="color:var(--green)">Avance : <strong>'+formatCurrency(grandAvance)+'</strong></span>'+
+      '<span style="color:var(--amber)">Solde : <strong>'+formatCurrency(grandSolde)+'</strong></span>'+
+    '</div></div>';
+  el.innerHTML=html;
+}
+
+function openPartnerModal(partnerId){
+  const title=document.getElementById('partner-modal-title');
+  if(partnerId){
+    const p=(APP.partners||[]).find(x=>x.id===partnerId);
+    if(!p)return;
+    title.textContent='Modifier le partenaire';
+    document.getElementById('partner-id').value=p.id;
+    document.getElementById('partner-name').value=p.name;
+    document.getElementById('partner-latrines').value=p.latrines;
+    document.getElementById('partner-unit-price').value=p.unitPrice;
+    document.getElementById('partner-advance-pct').value=p.advancePct;
+    document.getElementById('partner-auto-tx').checked=false;
+    updatePartnerCalculs();
+  }else{
+    title.textContent='🤝 Nouveau financement partenaire';
+    document.getElementById('partner-id').value='';
+    document.getElementById('partner-name').value='';
+    document.getElementById('partner-latrines').value=3;
+    document.getElementById('partner-unit-price').value=325000;
+    document.getElementById('partner-advance-pct').value='50';
+    document.getElementById('partner-auto-tx').checked=true;
+    updatePartnerCalculs();
+  }
+  openModal('modal-partner');
+}
+
+function updatePartnerCalculs(){
+  const latrines=parseInt(document.getElementById('partner-latrines').value)||0;
+  const unitPrice=parseFloat(document.getElementById('partner-unit-price').value)||0;
+  const advancePct=parseFloat(document.getElementById('partner-advance-pct').value)||0;
+  const total=latrines*unitPrice;
+  const advance=Math.round(total*advancePct/100);
+  const balance=total-advance;
+  document.getElementById('partner-total-display').value=formatCurrency(total);
+  document.getElementById('partner-advance-display').value=formatCurrency(advance);
+  document.getElementById('partner-balance-display').value=formatCurrency(balance);
+}
+
+// Attach events
+document.addEventListener('input',function(e){
+  if(['partner-latrines','partner-unit-price','partner-advance-pct'].includes(e.target.id)){
+    updatePartnerCalculs();
+  }
+});
+
+function savePartner(){
+  const id=document.getElementById('partner-id').value;
+  const name=document.getElementById('partner-name').value.trim();
+  const latrines=parseInt(document.getElementById('partner-latrines').value)||0;
+  const unitPrice=parseFloat(document.getElementById('partner-unit-price').value)||0;
+  const advancePct=parseFloat(document.getElementById('partner-advance-pct').value)||0;
+  const autoTx=document.getElementById('partner-auto-tx').checked;
+
+  if(!name){showToast('Entrez le nom du partenaire.');return}
+  if(latrines<1){showToast('Nombre de latrines invalide.');return}
+  if(unitPrice<=0){showToast('Coût unitaire invalide.');return}
+
+  const total=latrines*unitPrice;
+  const advance=Math.round(total*advancePct/100);
+
+  if(!APP.partners)APP.partners=[];
+
+  if(id){
+    const p=APP.partners.find(x=>x.id===id);
+    if(p){
+      p.name=name;p.latrines=latrines;p.unitPrice=unitPrice;
+      p.advancePct=advancePct;
+      // Recalculate total/advance
+      const newTotal=p.latrines*p.unitPrice;
+      const newAdvance=Math.round(newTotal*p.advancePct/100);
+      // Update linked transaction if exists
+      if(p.transactionId){
+        const tx=(APP.finances.entries||[]).find(e=>e.id===p.transactionId);
+        if(tx){
+          tx.amount=newAdvance;
+          tx.description='Avance partenaire — '+p.name+' ('+p.latrines+' latrines × '+formatCurrency(p.unitPrice)+')';
+        }
+      }
+    }
+    showToast('Partenaire modifié.');
+  }else{
+    const entry={id:genId(),name,latrines,unitPrice,advancePct,transactionId:null,createdAt:new Date().toISOString()};
+    // Auto-create transaction for advance
+    if(autoTx){
+      const txId=genId();
+      const txDescription='Avance partenaire — '+name+' ('+latrines+' latrines × '+formatCurrency(unitPrice)+')';
+      if(!APP.finances)APP.finances={budget:0,entries:[]};
+      if(!APP.finances.entries)APP.finances.entries=[];
+      APP.finances.entries.push({
+        id:txId,type:'income',category:'Financement partenaire',
+        amount:advance,description:txDescription,
+        date:new Date().toISOString().slice(0,10),
+        siteName:'',notes:'Avance '+advancePct+'% — '+formatCurrency(total)+' total',_fromPartner:true
+      });
+      entry.transactionId=txId;
+    }
+    APP.partners.push(entry);
+    showToast(name+' ajouté comme partenaire !');
+  }
+  saveData(APP);
+  closeModal('modal-partner');
+  renderAll();
+}
+
+function editPartner(pid){openPartnerModal(pid)}
+
+function createPartnerIncome(pid){
+  const p=(APP.partners||[]).find(x=>x.id===pid);
+  if(!p)return;
+  if(p.transactionId){showToast('Revenu déjà généré.');return}
+  if(!confirm('Créer une écriture de revenu pour l\'avance de '+formatCurrency(Math.round(p.latrines*p.unitPrice*p.advancePct/100))+' ?'))return;
+  const total=p.latrines*p.unitPrice;
+  const advance=Math.round(total*p.advancePct/100);
+  const txId=genId();
+  if(!APP.finances)APP.finances={budget:0,entries:[]};
+  if(!APP.finances.entries)APP.finances.entries=[];
+  APP.finances.entries.push({
+    id:txId,type:'income',category:'Financement partenaire',
+    amount:advance,
+    description:'Avance partenaire — '+p.name+' ('+p.latrines+' latrines × '+formatCurrency(p.unitPrice)+')',
+    date:new Date().toISOString().slice(0,10),
+    siteName:'',notes:'Avance '+p.advancePct+'%',_fromPartner:true
+  });
+  p.transactionId=txId;
+  saveData(APP);
+  renderAll();
+  showToast('✅ Revenu généré : '+formatCurrency(advance));
+}
+
+function deletePartner(pid){
+  if(!confirm('Supprimer ce partenaire ?'))return;
+  const p=(APP.partners||[]).find(x=>x.id===pid);
+  if(!p)return;
+  // Remove linked transaction
+  if(p.transactionId){
+    if(confirm('Supprimer aussi la transaction de revenu liée ?')){
+      APP.finances.entries=(APP.finances.entries||[]).filter(e=>e.id!==p.transactionId);
+    }
+  }
+  APP.partners=APP.partners.filter(x=>x.id!==pid);
+  saveData(APP);
+  renderAll();
+  showToast('Partenaire supprimé.');
+}
+
 function renderFinances(){
+  renderPartners();
   renderFinanceSummary();
+  renderDevis();
   renderFinanceCategories();
   renderFinanceList();
+}
+
+function getDepensesTotal(){
+  return (APP.devisPerLatrine?.depenses||[]).reduce((sum,cat)=>{
+    return sum + (cat.items||[]).reduce((s,it)=>s + it.qty*it.price, 0);
+  }, 0);
+}
+
+function getDevisTotal(){
+  const d=APP.devisPerLatrine||{};
+  const depenses=getDepensesTotal();
+  const marge1=(d.prixLatrine||325000)-depenses;
+  const marge2=marge1-getMarge1Base();
+  return depenses+marge1+marge2;
+}
+
+function getMarge1Base(){
+  const d=APP.devisPerLatrine||{};
+  if(d.marge1Base===null||d.marge1Base===undefined){
+    const depenses=getDepensesTotal();
+    d.marge1Base=(d.prixLatrine||325000)-depenses;
+  }
+  return d.marge1Base;
+}
+
+function updateDevisPrice(catIdx,itemIdx,val){
+  const price=parseFloat(val)||0;
+  if(APP.devisPerLatrine?.depenses?.[catIdx]?.items?.[itemIdx]){
+    APP.devisPerLatrine.depenses[catIdx].items[itemIdx].price=price;
+    saveData(APP);
+    renderDevis();
+    renderFinanceSummary();
+  }
+}
+
+function renderDevis(){
+  const el=document.getElementById('devis-content');
+  const label=document.getElementById('devis-cost-label');
+  if(!el)return;
+  const d=APP.devisPerLatrine||{};
+  const depenses=d.depenses||[];
+  if(!depenses.length){
+    el.innerHTML='<p style="color:var(--text-muted);font-size:.8rem;padding:.5rem 0">Aucun devis défini.</p>';
+    if(label)label.textContent='';
+    return;
+  }
+  const totalDepenses=getDepensesTotal();
+  const prixLatrine=d.prixLatrine||325000;
+  const marge1=prixLatrine-totalDepenses;
+  const marge2=marge1-getMarge1Base();
+  const total=totalDepenses+marge1+marge2;
+  if(label)label.textContent='Prix de vente : '+formatCurrency(prixLatrine)+' / latrine';
+  const icons={'Fondation':'🏗️','WC':'🚽','Plomberie':'🔧','Superstructure':'🧱','Porte Métallique':'🚪','Charpente & Toiture':'🏠','Double Fosses':'🕳️','Transport':'🚚','Main d\'œuvre':'👷'};
+
+  // Accordéon : en-tête DÉPENSES
+  let html='<div class="devis-accordion">';
+  html+='<div class="devis-section-header"><span>💸 DÉPENSES (matériaux + main d\'œuvre)</span><span class="devis-section-total">'+formatCurrency(totalDepenses)+'</span></div>';
+
+  // Chaque catégorie = accordéon
+  depenses.forEach((cat,ci)=>{
+    const icon=icons[cat.category]||'📋';
+    const catTotal=(cat.items||[]).reduce((s,it)=>s + it.qty*it.price, 0);
+    const openAttr=ci===0?' open':'';
+    html+='<details class="devis-cat"'+openAttr+' style="margin-bottom:.3rem">'+
+      '<summary class="devis-cat-header">'+
+        '<span class="devis-cat-title">'+icon+' '+escapeHtml(cat.category)+'</span>'+
+      '</summary>';
+    // Items en tableau
+    html+='<table class="devis-item-table"><thead><tr>'+
+      '<th class="th-name">Désignation</th>'+
+      '<th class="th-unit">Unité</th>'+
+      '<th class="th-qty">Qté</th>'+
+      '<th class="th-price">P.U. (FCFA)</th>'+
+      '<th class="th-total">Montant</th></tr></thead><tbody>';
+    (cat.items||[]).forEach((it,ii)=>{
+      const lineTotal=it.qty*it.price;
+      html+='<tr>'+
+        '<td class="td-name">'+escapeHtml(it.name)+'</td>'+
+        '<td class="td-unit">'+escapeHtml(it.unit||'u')+'</td>'+
+        '<td class="td-qty">'+formatNumber(it.qty)+'</td>'+
+        '<td class="td-price"><input type="number" value="'+it.price+'" min="0" step="100" '+
+          'onchange="updateDevisPrice('+ci+','+ii+',this.value)" '+
+          'title="Modifiable" class="devis-price-input"></td>'+
+        '<td class="td-total">'+formatCurrency(lineTotal)+'</td></tr>';
+    });
+    html+='</tbody></table>';
+    html+='<div class="devis-cat-subtotal">Sous-total : <strong>'+formatCurrency(catTotal)+'</strong></div></details>';
+  });
+
+  // Résumé
+  const signe=marge2>=0?'+':'';
+  const marge1Class=marge1>=0?'green':'red';
+  const marge2Class=marge2>=0?'green':'red';
+  html+='<div class="devis-summary">'+
+    '<div class="devis-summary-row"><span>🏷️ PRIX DE VENTE</span><span class="blue">'+formatCurrency(prixLatrine)+'</span></div>'+
+    '<div class="devis-summary-row"><span>💰 MARGE 1 <span class="muted">(325k − dépenses)</span></span><span class="'+marge1Class+'">'+formatCurrency(marge1)+'</span></div>'+
+    '<div class="devis-summary-row"><span>📊 MARGE 2 <span class="muted">(Δ Marge 1)</span></span><span class="'+marge2Class+'">'+signe+formatCurrency(marge2)+'</span></div>'+
+    '<div class="devis-summary-row devis-summary-total"><span>🎯 TOTAL LATRINE</span><span class="green">'+formatCurrency(total)+'</span></div>'+
+  '</div></div>';
+  el.innerHTML=html;
+}
+
+function generateExpensesFromDevis(){
+  const d=APP.devisPerLatrine||{};
+  const depenses=d.depenses||[];
+  if(!depenses.length){showToast('Aucune dépense à générer.');return}
+  if(!confirm('Générer les écritures de dépenses à partir du devis ?'))return;
+  const entries=APP.finances.entries||[];
+  const existing=entries.filter(e=>e._fromDevis);
+  if(existing.length){
+    if(!confirm(existing.length+' écritures existent déjà. Les recréer ? Les anciennes seront supprimées.'))return;
+    APP.finances.entries=entries.filter(e=>!e._fromDevis);
+  }
+  const today=new Date().toISOString().slice(0,10);
+  depenses.forEach(cat=>{
+    const catTotal=(cat.items||[]).reduce((s,it)=>s + it.qty*it.price, 0);
+    if(catTotal<=0)return;
+    APP.finances.entries.push({
+      id:genId(),
+      type:'expense',
+      category:cat.category,
+      amount:catTotal,
+      description:'Devis : '+cat.category+' (1 latrine)',
+      date:today,
+      siteName:'',
+      notes:'Généré depuis le devis',
+      _fromDevis:true
+    });
+  });
+  APP.devisPerLatrine.marge1Base=(APP.devisPerLatrine.prixLatrine||325000)-getDepensesTotal();
+  saveData(APP);
+  renderAll();
+  showToast('Dépenses générées depuis le devis !');
 }
 
 function editBudget(){
@@ -2136,15 +2675,31 @@ function editBudget(){
   showToast('Budget mis à jour : '+formatCurrency(val));
 }
 
+function editTotalLatrines(){
+  const current=APP.project?.totalLatrines||102;
+  const input=prompt('Nombre total de latrines :',current);
+  if(input===null)return;
+  const val=parseInt(input.replace(/\s/g,''),10);
+  if(isNaN(val)||val<1){showToast('Nombre invalide.');return}
+  APP.project.totalLatrines=val;
+  APP.project.monthlyTarget=Math.ceil(val/APP.project.months);
+  saveData(APP);
+  renderFinanceSummary();
+  showToast('Total mis à jour : '+val+' latrines');
+}
+
 function renderFinanceSummary(){
   const el=document.getElementById('finance-summary');
   if(!el)return;
   const {totalIncome,totalExpense,balance}=getFinanceTotals();
+  const totalLatrines=APP.project?.totalLatrines||0;
   el.innerHTML=
-    '<div class="finance-card" style="cursor:pointer" onclick="editBudget()" title="Cliquer pour modifier le budget"><div class="finance-card-label">Budget total ✏️</div><div class="finance-card-value neutral">'+formatCurrency(APP.finances.budget||0)+'</div></div>'+
-    '<div class="finance-card"><div class="finance-card-label">Revenus totaux</div><div class="finance-card-value positive">'+formatCurrency(totalIncome)+'</div></div>'+
-    '<div class="finance-card"><div class="finance-card-label">Dépenses totales</div><div class="finance-card-value negative">'+formatCurrency(totalExpense)+'</div></div>'+
-    '<div class="finance-card"><div class="finance-card-label">Solde</div><div class="finance-card-value '+(balance>=0?'positive':'negative')+'">'+formatCurrency(balance)+'</div></div>';
+    '<div class="finance-card gradient-blue" style="cursor:pointer" onclick="editBudget()" title="Cliquer pour modifier"><div class="card-bg"></div><div class="finance-card-label">Budget</div><div class="finance-card-value">'+formatCurrency(APP.finances.budget||0)+'</div></div>'+
+    '<div class="finance-card gradient-green" style="cursor:pointer" onclick="openTransactionModal(null,\'income\')" title="Ajouter un revenu"><div class="card-bg"></div><div class="finance-card-label">Revenus</div><div class="finance-card-value">'+formatCurrency(totalIncome)+'</div></div>'+
+    '<div class="finance-card gradient-red" style="cursor:pointer" onclick="openTransactionModal(null,\'expense\')" title="Ajouter une dépense"><div class="card-bg"></div><div class="finance-card-label">Dépenses</div><div class="finance-card-value">'+formatCurrency(totalExpense)+'</div></div>'+
+    '<div class="finance-card gradient-purple"><div class="card-bg"></div><div class="finance-card-label">Solde</div><div class="finance-card-value">'+formatCurrency(balance)+'</div></div>'+
+    '<div class="finance-card gradient-teal" style="cursor:pointer" onclick="openPartnerModal()" title="Ajouter un partenaire"><div class="card-bg"></div><div class="finance-card-label">Partenaires 🤝</div><div class="finance-card-value">'+(APP.partners||[]).length+'</div></div>'+
+    '<div class="finance-card gradient-teal" style="cursor:pointer" onclick="editTotalLatrines()" title="Cliquer pour modifier"><div class="card-bg"></div><div class="finance-card-label">Latrines ✏️</div><div class="finance-card-value">'+totalLatrines+'</div></div>';
 }
 
 function renderFinanceCategories(){
@@ -2213,11 +2768,11 @@ function setFinanceFilter(filter,btn){
   renderFinanceList();
 }
 
-function openTransactionModal(txId){
+function openTransactionModal(txId,presetType){
   document.getElementById('tx-modal-title').textContent=txId?'Modifier la transaction':'Nouvelle transaction';
   document.getElementById('tx-id').value=txId||'';
   document.getElementById('tx-date').value=new Date().toISOString().slice(0,10);
-  document.getElementById('tx-type').value='income';
+  document.getElementById('tx-type').value=presetType||'income';
   document.getElementById('tx-category').value='';
   document.getElementById('tx-amount').value='';
   document.getElementById('tx-desc').value='';
@@ -2420,6 +2975,11 @@ function handleGlobalSearch(val){
   (APP.finances?.entries||[]).forEach(t=>{
     if((t.description||'').toLowerCase().includes(q)||(t.category||'').toLowerCase().includes(q))
       hits.push({icon:t.type==='income'?'💰':'💸',text:t.description,meta:formatCurrency(t.amount),tab:'finances',action:'switchTab(\'finances\',document.querySelector(\'[data-tab=finances]\'))'});
+  });
+  // Partners
+  (APP.partners||[]).forEach(p=>{
+    if(p.name.toLowerCase().includes(q))
+      hits.push({icon:'🤝',text:p.name,meta:p.latrines+' latrines · '+formatCurrency(p.latrines*p.unitPrice),tab:'finances',action:'switchTab(\'finances\',document.querySelector(\'[data-tab=finances]\'))'});
   });
   if(!hits.length){
     results.innerHTML='<div class="search-no-result">Aucun résultat pour « '+escapeHtml(q)+' »</div>';
@@ -2675,8 +3235,14 @@ function seedDemoData(){
     {fournisseur:'Matériaux Côte Ouest',materiel:'Tôles',quantite:20,unite:'feuilles',siteId:APP.sites[6].id,siteName:APP.sites[6].name,dateDepart:'2026-06-18',dateReceptionTpe:'2026-06-19',dateReceptionFinale:'2026-06-19',quantiteRecue:18,photo:'',statut:'reception',notes:'2 tôles endommagées',createdAt:'2026-06-18T07:30:00.000Z'},
     {fournisseur:'Quincaillerie Centrale',materiel:'Tuyaux PVC 110',quantite:50,unite:'mètres',siteId:APP.sites[8].id,siteName:APP.sites[8].name,dateDepart:'2026-06-26',dateReceptionTpe:'',dateReceptionFinale:'',quantiteRecue:0,photo:'',statut:'annonce',notes:'',createdAt:'2026-06-26T11:00:00.000Z'},
   ].map(e=>({id:genId(),...e}));
+  // Demo partner
+  APP.partners=[{
+    id:genId(),name:'UNICEF — Programme Eau & Assainissement',
+    latrines:3,unitPrice:325000,advancePct:50,
+    transactionId:null,createdAt:new Date().toISOString()
+  }];
   saveData(APP);
-  console.log('✅ Données de démonstration chargées — 11 sites, 100 latrines');
+  console.log('✅ Données de démonstration chargées — 11 sites, 102 latrines');
 }
 
 // ── Init ──
@@ -2689,6 +3255,8 @@ function init(){
   if(!APP.finances)APP.finances={budget:0,entries:[]};
   if(!APP.finances.entries)APP.finances.entries=[];
   if(!APP.logistics)APP.logistics=[];
+  if(!APP.partners)APP.partners=[];
+  if(!APP.devisPerLatrine||Array.isArray(APP.devisPerLatrine))APP.devisPerLatrine=getInitialData().devisPerLatrine;
   updateHeaderDate();
   updateProjectHeader();
   setInterval(updateHeaderDate,60000);
@@ -2698,6 +3266,7 @@ function init(){
   renderAll();
   checkNotifications();
   setInterval(checkNotifications,30000);
+  if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').catch(()=>{})}
 }
 
 document.addEventListener('DOMContentLoaded',init);
