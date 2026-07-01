@@ -1,10 +1,11 @@
-const CACHE_NAME = 'vision-noble-v1';
+const CACHE_NAME = 'vision-noble-v2';
 const ASSETS = [
   '/',
-  '/Latrines.html',
+  '/index.html',
   '/style.css',
   '/server.js',
-  '/manifest.json'
+  '/manifest.json',
+  '/icon-192.png'
 ];
 
 self.addEventListener('install', e => {

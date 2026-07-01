@@ -103,7 +103,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans',
 [data-tooltip]{position:relative}
 [data-tooltip]:hover::after{content:attr(data-tooltip);position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);font-size:.62rem;padding:.2rem .5rem;border-radius:4px;white-space:nowrap;z-index:100;pointer-events:none;font-weight:400}
 #main-nav{display:flex;overflow-x:auto;background:var(--bg-nav);padding:0 .3rem;gap:2px;box-shadow:0 2px 8px rgba(47,90,130,.25);position:relative}
-.nav-btn{display:flex;align-items:center;gap:.35rem;padding:.55rem .85rem;background:none;border:none;color:rgba(255,255,255,.7);cursor:pointer;font-size:.8rem;font-weight:400;white-space:nowrap;border-bottom:2px solid transparent;transition:all var(--transition);position:relative;letter-spacing:.1px}
+.nav-btn{display:flex;align-items:center;gap:.35rem;padding:.55rem .85rem;background:none;border:none;color:rgba(255,255,255,.7);cursor:pointer;font-size:.85rem;font-weight:400;white-space:nowrap;border-bottom:2px solid transparent;transition:all var(--transition);position:relative;letter-spacing:.1px}
 .nav-btn:hover{color:#fff;background:var(--bg-nav-active)}
 .nav-btn.active{color:#fff;border-bottom-color:#fff;background:var(--bg-nav-active);font-weight:500}
 .nav-icon{font-size:1rem}.nav-label{display:inline}
@@ -122,7 +122,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans',
 .kpi-icon{font-size:1.5rem;width:42px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:var(--green-soft);flex-shrink:0;transition:transform var(--transition)}
 .kpi-card:hover .kpi-icon{transform:scale(1.1)}
 .kpi-info{flex:1}.kpi-value{font-size:1.5rem;font-weight:700;line-height:1.1;color:var(--text);letter-spacing:-.3px}
-.kpi-label{font-size:.7rem;color:var(--text-muted);margin-top:.1rem;font-weight:500}
+.kpi-label{font-size:.75rem;color:var(--text-muted);margin-top:.1rem;font-weight:500}
 .kpi-bar{position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--border-light)}
 .kpi-bar-fill{height:100%;transition:width .8s ease}
 
@@ -152,20 +152,20 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans',
 .recent-dot{width:7px;height:7px;border-radius:50%;background:var(--blue);flex-shrink:0}
 .recent-date{color:var(--text-muted);font-size:.72rem;min-width:65px;font-weight:400}
 .section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:.5rem}
-.section-header h2{font-size:1.05rem;font-weight:600;color:var(--text);letter-spacing:-.1px}
-.btn-primary{background:var(--blue);color:var(--text-on-accent);border:none;border-radius:var(--radius-sm);padding:.55rem 1.1rem;font-size:.8rem;font-weight:500;cursor:pointer;transition:background .2s,transform .15s;display:inline-flex;align-items:center;gap:.3rem}
+.section-header h2{font-size:1.1rem;font-weight:600;color:var(--text);letter-spacing:-.1px}
+.btn-primary{background:var(--blue);color:var(--text-on-accent);border:none;border-radius:var(--radius-sm);padding:.55rem 1.1rem;font-size:.85rem;font-weight:500;cursor:pointer;transition:background .2s,transform .15s;display:inline-flex;align-items:center;gap:.3rem}
 .btn-primary:hover{background:var(--blue-hover);transform:translateY(-1px)}
 .btn-primary:active{transform:translateY(0)}
-.btn-secondary{background:var(--surface-muted);color:var(--text-body);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.5rem 1rem;font-size:.78rem;font-weight:400;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:.3rem}
+.btn-secondary{background:var(--surface-muted);color:var(--text-body);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.5rem 1rem;font-size:.82rem;font-weight:400;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:.3rem}
 .btn-secondary:hover{border-color:var(--blue);color:var(--blue);background:var(--bg-card)}
-.btn-danger{background:var(--red-soft);color:var(--red);border:1px solid rgba(217,107,107,.2);border-radius:var(--radius-sm);padding:.35rem .7rem;font-size:.74rem;cursor:pointer;font-weight:500;transition:all .2s;display:inline-flex;align-items:center;gap:.2rem}
+.btn-danger{background:var(--red-soft);color:var(--red);border:1px solid rgba(217,107,107,.2);border-radius:var(--radius-sm);padding:.35rem .7rem;font-size:.78rem;cursor:pointer;font-weight:500;transition:all .2s;display:inline-flex;align-items:center;gap:.2rem}
 .btn-danger:hover{background:var(--red);color:var(--text-on-accent);border-color:var(--red)}
-.btn-sm{padding:.28rem .55rem;font-size:.7rem}
+.btn-sm{padding:.28rem .55rem;font-size:.75rem}
 .kpi-card,.chart-card,.dashboard-card,.site-card,.member-card,.report-card,.finance-card,.planning-month,.logistics-item,.modal,.project-dropdown,.notif-panel,.search-results-panel,.materials-table,.project-btn,.header-btn,.header-search,.import-zone,.form-group input,.form-group select,.form-group textarea{color:var(--text-body)}
 .sites-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1rem}
 .site-card{background:var(--bg-card);border:1px solid var(--border-light);border-radius:var(--radius);padding:1.2rem;transition:all .2s;box-shadow:var(--shadow-sm)}
 .site-card-header{display:flex;justify-content:space-between;align-items:start;margin-bottom:.7rem}
-.site-card-name{font-size:.95rem;font-weight:600;color:var(--text)}
+.site-card-name{font-size:1rem;font-weight:600;color:var(--text)}
 .site-card-actions{display:flex;gap:.3rem}
 .site-card-meta{font-size:.76rem;color:var(--text-muted);margin-bottom:.8rem;line-height:1.6;font-weight:400}
 .site-card-meta span{display:block}
@@ -183,12 +183,12 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans',
 .member-card{background:var(--bg-card);border:1px solid var(--border-light);border-radius:var(--radius);padding:1.2rem;display:flex;align-items:start;gap:1rem;box-shadow:var(--shadow-sm)}
 .member-avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--purple));display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:500;color:var(--text-on-accent);flex-shrink:0}
 .member-info{flex:1}
-.member-name{font-weight:500;font-size:.9rem;color:var(--text)}
-.member-role{font-size:.72rem;color:var(--blue);margin-top:.1rem;font-weight:400}
-.member-phone{font-size:.72rem;color:var(--text-muted);margin-top:.15rem;font-weight:400}
-.member-notes{font-size:.7rem;color:var(--text-muted);margin-top:.25rem;font-style:italic;font-weight:400}
+.member-name{font-weight:500;font-size:.95rem;color:var(--text)}
+.member-role{font-size:.78rem;color:var(--blue);margin-top:.1rem;font-weight:400}
+.member-phone{font-size:.78rem;color:var(--text-muted);margin-top:.15rem;font-weight:400}
+.member-notes{font-size:.75rem;color:var(--text-muted);margin-top:.25rem;font-style:italic;font-weight:400}
 .member-actions{display:flex;gap:.3rem;margin-top:.5rem}
-.materials-intro{font-size:.8rem;color:var(--text-body);margin-bottom:1.1rem;line-height:1.5;font-weight:400;background:var(--bg-card);border:1px solid var(--border-light);border-radius:var(--radius-sm);padding:.7rem .9rem;display:flex;align-items:center;gap:.5rem}
+.materials-intro{font-size:.85rem;color:var(--text-body);margin-bottom:1.1rem;line-height:1.5;font-weight:400;background:var(--bg-card);border:1px solid var(--border-light);border-radius:var(--radius-sm);padding:.7rem .9rem;display:flex;align-items:center;gap:.5rem}
 .materials-intro strong{color:var(--text)}
 .materials-controls{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;flex-wrap:wrap}
 .materials-controls label{font-size:.82rem;font-weight:500;color:var(--text-body);display:flex;align-items:center;gap:.4rem}
@@ -196,12 +196,12 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans',
 .materials-controls input[type="number"]:focus{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
 .mat-calc-result{font-size:.82rem;font-weight:600;color:var(--green);background:var(--green-soft);padding:.35rem .75rem;border-radius:20px;display:inline-flex;align-items:center;gap:.35rem;border:1px solid rgba(90,191,134,.2)}
 .materials-table-wrap{overflow-x:auto;border-radius:var(--radius);box-shadow:var(--shadow-sm)}
-.materials-table{width:100%;border-collapse:separate;border-spacing:0;background:var(--bg-card);font-size:.82rem;border:1px solid var(--border-light);overflow:hidden}
+.materials-table{width:100%;border-collapse:separate;border-spacing:0;background:var(--bg-card);font-size:.85rem;border:1px solid var(--border-light);overflow:hidden}
 .materials-table th{background:var(--bg-input);padding:.7rem .85rem;text-align:left;font-weight:600;color:var(--text-muted);font-size:.7rem;text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid var(--border);position:sticky;top:0}
 .materials-table td{padding:.6rem .85rem;border-bottom:1px solid var(--border-light);font-weight:400;transition:background .15s}
 .materials-table tbody tr:last-child td{border-bottom:none}
 .materials-table tbody tr:hover td{background:var(--bg-card-hover)}
-.mat-cat-row td{background:var(--bg-input)!important;font-weight:600;color:var(--blue);font-size:.72rem;text-transform:uppercase;letter-spacing:.4px;padding:.45rem .85rem!important;border-bottom:1px solid var(--border-light)}
+.mat-cat-row td{background:var(--bg-input)!important;font-weight:600;color:var(--blue);font-size:.78rem;text-transform:uppercase;letter-spacing:.4px;padding:.45rem .85rem!important;border-bottom:1px solid var(--border-light)}
 .mat-cat-row td:first-child{border-radius:0}
 .mat-name{font-weight:500;color:var(--text);display:flex;align-items:center;gap:.4rem}
 .mat-qty{font-weight:500;color:var(--text-body);font-variant-numeric:tabular-nums}
@@ -213,10 +213,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans',
 .planning-controls label{font-size:.82rem;font-weight:400;color:var(--text-body)}
 .planning-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:.7rem}
 .planning-month{background:var(--bg-card);border:1px solid var(--border-light);border-radius:var(--radius);padding:.9rem;text-align:center;box-shadow:var(--shadow-sm)}
-.planning-month-name{font-size:.78rem;font-weight:500;margin-bottom:.5rem;text-transform:capitalize;color:var(--text)}
+.planning-month-name{font-size:.88rem;font-weight:500;margin-bottom:.5rem;text-transform:capitalize;color:var(--text)}
 .planning-month-bar{height:22px;background:var(--border-light);border-radius:11px;overflow:hidden;margin-bottom:.35rem}
 .planning-month-fill{height:100%;border-radius:11px;transition:width .5s}
-.planning-month-info{font-size:.68rem;color:var(--text-muted);line-height:1.4;font-weight:400}
+.planning-month-info{font-size:.75rem;color:var(--text-muted);line-height:1.4;font-weight:400}
 .journal-row{display:flex;gap:.8rem;flex-wrap:wrap}
 .journal-row .form-group{flex:1;min-width:120px}
 .journal-section-label{font-size:.7rem;font-weight:500;color:var(--text-muted);text-transform:uppercase;letter-spacing:.4px;margin-bottom:.5rem;padding-top:.2rem;border-top:1px dashed var(--border-light)}
@@ -235,26 +235,26 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans',
 .subtab-summary-icon.amber{background:var(--amber-soft)}
 .subtab-summary-icon.blue{background:var(--blue-soft)}
 .subtab-summary-icon.purple{background:var(--purple-soft)}
-.subtab-summary-num{font-size:1.1rem;font-weight:700;line-height:1.1;color:var(--text)}
-.subtab-summary-label{font-size:.65rem;color:var(--text-muted);font-weight:400}
+.subtab-summary-num{font-size:1.2rem;font-weight:700;line-height:1.1;color:var(--text)}
+.subtab-summary-label{font-size:.7rem;color:var(--text-muted);font-weight:400}
 
 /* Filter bars for sites & reports */
 .filter-bar{display:flex;align-items:center;gap:.5rem;margin-bottom:1rem;flex-wrap:wrap}
 .filter-bar .filter-group{display:flex;align-items:center;gap:.3rem;flex-wrap:wrap}
-.filter-btn{padding:.28rem .6rem;font-size:.7rem;border-radius:20px;background:var(--bg-input);border:1px solid var(--border);color:var(--text-body);cursor:pointer;font-family:inherit;transition:all .2s;font-weight:500}
+.filter-btn{padding:.28rem .6rem;font-size:.75rem;border-radius:20px;background:var(--bg-input);border:1px solid var(--border);color:var(--text-body);cursor:pointer;font-family:inherit;transition:all .2s;font-weight:500}
 .filter-btn.active{background:var(--blue);color:var(--text-on-accent);border-color:var(--blue)}
 .filter-btn:hover:not(.active){border-color:var(--blue);color:var(--blue)}
-.site-search-input{padding:.32rem .55rem;font-size:.74rem;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--bg-input);color:var(--text);font-family:inherit;max-width:170px;outline:none;transition:border-color .2s}
+.site-search-input{padding:.32rem .55rem;font-size:.78rem;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--bg-input);color:var(--text);font-family:inherit;max-width:170px;outline:none;transition:border-color .2s}
 .site-search-input:focus{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue-soft)}
 .site-search-input::placeholder{color:var(--text-muted);opacity:.7}
 
 /* Site card refinements */
 .site-card-top{display:flex;justify-content:space-between;align-items:start;margin-bottom:.5rem;gap:.4rem}
 .site-card-body{margin-bottom:.5rem}
-.site-card-addr{font-size:.75rem;color:var(--text-muted);margin-bottom:.4rem;font-weight:400}
-.site-card-stats{display:flex;flex-wrap:wrap;gap:.3rem .8rem;font-size:.75rem;color:var(--text-muted)}
+.site-card-addr{font-size:.78rem;color:var(--text-muted);margin-bottom:.4rem;font-weight:400}
+.site-card-stats{display:flex;flex-wrap:wrap;gap:.3rem .8rem;font-size:.78rem;color:var(--text-muted)}
 .site-card-stats span{display:flex;align-items:center;gap:.2rem}
-.site-card-badge{font-size:.66rem;font-weight:500;padding:.15rem .5rem;border-radius:20px;white-space:nowrap;flex-shrink:0}
+.site-card-badge{font-size:.7rem;font-weight:500;padding:.15rem .5rem;border-radius:20px;white-space:nowrap;flex-shrink:0}
 .site-card-badge.termine{background:var(--green-soft);color:var(--green)}
 .site-card-badge.en_cours{background:var(--amber-soft);color:var(--amber)}
 .site-card-badge.planifie{background:var(--blue-soft);color:var(--blue)}
@@ -267,15 +267,15 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans',
 .site-card-latrines-header button{background:none;border:none;color:var(--blue);font-size:.72rem;cursor:pointer;padding:.1rem .3rem;font-weight:500;transition:color .2s}
 .site-card-latrines-header button:hover{color:var(--blue-hover);text-decoration:underline}
 .site-card-actions-row{display:flex;justify-content:flex-end;gap:4px;padding:.3rem 0 0}
-.act-edit,.act-add,.act-del{background:var(--bg-input);border:1px solid var(--border);border-radius:6px;width:28px;height:28px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.72rem;transition:all .15s;color:var(--text-muted)}
+.act-edit,.act-add,.act-del{background:var(--bg-input);border:1px solid var(--border);border-radius:6px;width:28px;height:28px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.75rem;transition:all .15s;color:var(--text-muted)}
 .act-edit:hover{background:var(--blue-soft);border-color:var(--blue);color:var(--blue)}
 .act-add:hover{background:var(--green-soft);border-color:var(--green);color:var(--green)}
 .act-del:hover{background:var(--red-soft);border-color:var(--red);color:var(--red)}
 .report-card{background:var(--bg-card);border:1px solid var(--border-light);border-radius:var(--radius);padding:1.2rem;margin-bottom:1rem;box-shadow:var(--shadow-sm)}
 .report-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem;flex-wrap:wrap;gap:.5rem}
-.report-date{font-size:.85rem;font-weight:500;color:var(--text)}
-.report-site-name{font-size:.78rem;color:var(--blue);font-weight:400}
-.report-stats{display:flex;gap:1.5rem;margin-bottom:.5rem;font-size:.78rem;font-weight:400}
+.report-date{font-size:.9rem;font-weight:500;color:var(--text)}
+.report-site-name{font-size:.82rem;color:var(--blue);font-weight:400}
+.report-stats{display:flex;gap:1.5rem;margin-bottom:.5rem;font-size:.82rem;font-weight:400}
 .report-stats span{display:flex;align-items:center;gap:.25rem}
 .report-section{margin-top:.4rem}
 .report-section h4{font-size:.75rem;color:var(--text-muted);margin-bottom:.25rem;font-weight:400}
@@ -415,14 +415,14 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans',
 .logistics-item.statut-reception{border-left-color:var(--green)}
 .logistics-item.statut-annule{border-left-color:var(--red);opacity:.6}
 .logistics-header{display:flex;justify-content:space-between;align-items:start;flex-wrap:wrap;gap:.4rem;margin-bottom:.4rem}
-.logistics-fournisseur{font-weight:500;font-size:.88rem;color:var(--text)}
+.logistics-fournisseur{font-weight:500;font-size:.92rem;color:var(--text)}
 .logistics-site{font-size:.74rem;color:var(--blue);font-weight:400}
-.logistics-badge{font-size:.68rem;font-weight:500;padding:.2rem .5rem;border-radius:20px;white-space:nowrap}
+.logistics-badge{font-size:.72rem;font-weight:500;padding:.2rem .5rem;border-radius:20px;white-space:nowrap}
 .logistics-badge-annonce{background:var(--blue-soft);color:var(--blue)}
 .logistics-badge-tpe_confirme{background:var(--amber-soft);color:var(--amber)}
 .logistics-badge-reception{background:var(--green-soft);color:var(--green)}
 .logistics-badge-annule{background:var(--red-soft);color:var(--red)}
-.logistics-details{display:flex;gap:1rem;flex-wrap:wrap;font-size:.78rem;color:var(--text-muted);margin-bottom:.4rem}
+.logistics-details{display:flex;gap:1rem;flex-wrap:wrap;font-size:.82rem;color:var(--text-muted);margin-bottom:.4rem}
 .logistics-details span{display:flex;align-items:center;gap:.2rem}
 .logistics-timeline{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;font-size:.72rem;color:var(--text-muted);margin-top:.4rem;padding-top:.4rem;border-top:1px solid var(--border-light)}
 .logistics-timeline-step{display:flex;align-items:center;gap:.25rem}
@@ -433,9 +433,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans',
 .logistics-photo-thumb{width:64px;height:64px;border-radius:6px;object-fit:cover;border:1px solid var(--border-light);cursor:pointer;transition:transform .2s;margin-top:.3rem}
 .logistics-photo-thumb:hover{transform:scale(2);z-index:10;position:relative}
 .logistics-actions{display:flex;gap:.3rem;margin-top:.4rem;flex-wrap:wrap}
-.logistics-empty{padding:2rem;text-align:center;color:var(--text-muted);font-size:.82rem}
+.logistics-empty{padding:2rem;text-align:center;color:var(--text-muted);font-size:.88rem}
 .logistics-filter-bar{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.8rem}
-.logistics-filter-btn{padding:.25rem .65rem;font-size:.72rem;border-radius:20px;background:var(--bg-input);border:1px solid var(--border);color:var(--text-body);cursor:pointer;font-family:inherit;transition:all .2s;font-weight:500}
+.logistics-filter-btn{padding:.25rem .65rem;font-size:.76rem;border-radius:20px;background:var(--bg-input);border:1px solid var(--border);color:var(--text-body);cursor:pointer;font-family:inherit;transition:all .2s;font-weight:500}
 .logistics-filter-btn.active{background:var(--blue);color:var(--text-on-accent);border-color:var(--blue)}
 .logistics-filter-btn:hover:not(.active){border-color:var(--blue);color:var(--blue);background:var(--bg-card)}
 /* ── FINANCES ── */
@@ -460,8 +460,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans',
 .gradient-amber .finance-card-label,.gradient-amber .finance-card-value{color:#fff}
 .gradient-purple .card-bg{background:linear-gradient(135deg,#8E44AD 0%,#6C3483 100%)}
 .gradient-purple .finance-card-label,.gradient-purple .finance-card-value{color:#fff}
-.gradient-teal .card-bg{background:linear-gradient(135deg,#1ABC9C 0%,#16A085 100%)}
-.gradient-teal .finance-card-label,.gradient-teal .finance-card-value{color:#fff}
+.gradient-partner .card-bg{background:linear-gradient(135deg,#e67e22 0%,#d35400 100%)}
+.gradient-partner .finance-card-label,.gradient-partner .finance-card-value{color:#fff}
+[data-theme=dark] .gradient-partner .card-bg{background:linear-gradient(135deg,#d35400 0%,#a04000 100%)}
 /* Dark mode gradients */
 [data-theme=dark] .gradient-blue .card-bg{background:linear-gradient(135deg,#3A6A9A 0%,#1D5080 100%)}
 [data-theme=dark] .gradient-green .card-bg{background:linear-gradient(135deg,#1E8B4A 0%,#156B36 100%)}
@@ -471,7 +472,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans',
 [data-theme=dark] .gradient-teal .card-bg{background:linear-gradient(135deg,#16A085 0%,#0E6655 100%)}
 .finance-controls{display:flex;gap:.6rem;margin-bottom:1rem;flex-wrap:wrap;align-items:center}
 .finance-filter{display:flex;gap:.3rem}
-.finance-filter button{padding:.35rem .7rem;font-size:.74rem;border-radius:var(--radius-sm);background:var(--bg-input);border:1px solid var(--border);color:var(--text-body);cursor:pointer;font-family:inherit;transition:all .2s;font-weight:500}
+.finance-filter button{padding:.35rem .7rem;font-size:.78rem;border-radius:var(--radius-sm);background:var(--bg-input);border:1px solid var(--border);color:var(--text-body);cursor:pointer;font-family:inherit;transition:all .2s;font-weight:500}
 .finance-filter button.active{background:var(--blue);color:var(--text-on-accent);border-color:var(--blue)}
 .finance-filter button:hover:not(.active){border-color:var(--blue);color:var(--blue);background:var(--bg-card)}
 .finance-list{display:flex;flex-direction:column;gap:.5rem}
@@ -481,16 +482,16 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans',
 .finance-item-icon.income{background:var(--green-soft)}
 .finance-item-icon.expense{background:var(--red-soft)}
 .finance-item-info{flex:1;min-width:0}
-.finance-item-desc{font-size:.82rem;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.finance-item-meta{font-size:.7rem;color:var(--text-muted);font-weight:400}
-.finance-item-amount{font-size:.9rem;font-weight:600;white-space:nowrap}
+.finance-item-desc{font-size:.85rem;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.finance-item-meta{font-size:.74rem;color:var(--text-muted);font-weight:400}
+.finance-item-amount{font-size:.95rem;font-weight:600;white-space:nowrap}
 .finance-item-amount.income{color:var(--green)}
 .finance-item-amount.expense{color:var(--red)}
 .finance-item-actions{display:flex;gap:.25rem}
 .finance-cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.7rem;margin-top:1rem}
 .finance-cat-card{background:var(--bg-card);border:1px solid var(--border-light);border-radius:var(--radius-sm);padding:.8rem 1rem;box-shadow:var(--shadow-sm)}
-.finance-cat-card h4{font-size:.75rem;color:var(--text-muted);font-weight:400;margin-bottom:.3rem}
-.finance-cat-card .cat-amount{font-size:1rem;font-weight:600}
+.finance-cat-card h4{font-size:.8rem;color:var(--text-muted);font-weight:400;margin-bottom:.3rem}
+.finance-cat-card .cat-amount{font-size:1.05rem;font-weight:600}
 .finance-cat-card .cat-amount.income{color:var(--green)}
 .finance-cat-card .cat-amount.expense{color:var(--red)}
 .finance-cat-bar{height:5px;background:var(--border-light);border-radius:3px;margin-top:.4rem;overflow:hidden}
@@ -499,13 +500,13 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans',
 .partner-card{background:var(--bg-card);border:1px solid var(--border-light);border-radius:var(--radius-sm);padding:.9rem 1rem;margin-bottom:.6rem;border-left:4px solid var(--purple);box-shadow:var(--shadow-sm);transition:all .2s}
 .partner-card:hover{box-shadow:var(--shadow);border-color:var(--border)}
 .partner-header{display:flex;justify-content:space-between;align-items:start;gap:.5rem;margin-bottom:.4rem;flex-wrap:wrap}
-.partner-name{font-size:.88rem;font-weight:600;color:var(--text)}
+.partner-name{font-size:.92rem;font-weight:600;color:var(--text)}
 .partner-contact{font-size:.7rem;color:var(--text-muted)}
 .partner-badge{font-size:.66rem;font-weight:500;padding:.15rem .5rem;border-radius:20px;white-space:nowrap}
 .partner-badge.ok{background:var(--green-soft);color:var(--green)}
 .partner-badge.pending{background:var(--amber-soft);color:var(--amber)}
 .partner-badge.done{background:var(--blue-soft);color:var(--blue)}
-.partner-details{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.3rem;font-size:.75rem;color:var(--text-muted);margin-bottom:.35rem}
+.partner-details{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.3rem;font-size:.78rem;color:var(--text-muted);margin-bottom:.35rem}
 .partner-details span{display:flex;align-items:center;gap:.2rem}
 .partner-details strong{color:var(--text-body);font-weight:600}
 .partner-progress{margin:.35rem 0 .2rem}
@@ -513,11 +514,35 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans',
 .partner-progress-fill{height:100%;border-radius:3px;background:var(--purple);transition:width .4s}
 .partner-progress-label{font-size:.65rem;color:var(--text-muted);margin-top:.1rem}
 .partner-sites-list{font-size:.7rem;color:var(--blue);margin-top:.15rem}
+.partner-payments{display:flex;flex-wrap:wrap;gap:.25rem .6rem;margin:.25rem 0 .2rem;font-size:.72rem}
+.partner-pay-item{display:inline-flex;align-items:center;gap:.2rem;background:var(--green-soft);padding:.12rem .5rem;border-radius:12px;color:var(--green)}
+.partner-pay-item .partner-pay-date{font-size:.65rem;color:var(--text-muted);font-weight:400}
 .partner-actions{display:flex;gap:3px;justify-content:flex-end;margin-top:.35rem;padding-top:.35rem;border-top:1px solid var(--border-light)}
 .partner-empty{padding:1.5rem;text-align:center;color:var(--text-muted);font-size:.78rem}
 .partner-summary{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:.7rem;font-size:.75rem}
 .partner-summary-item{display:flex;align-items:center;gap:.35rem;color:var(--text-muted)}
 .partner-summary-item strong{color:var(--text-body);font-weight:600}
+
+/* Marges */
+.marges-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:.6rem;margin-bottom:.8rem}
+.marges-item{border-radius:var(--radius-sm);padding:.7rem .9rem;text-align:center;border:1px solid var(--border-light);background:var(--bg-card);box-shadow:var(--shadow-sm);transition:all .15s}
+.marges-item:hover{box-shadow:var(--shadow);transform:translateY(-1px)}
+.marges-item .m-val{font-size:1.15rem;font-weight:700;line-height:1.2}
+.marges-item .m-val.positive{color:var(--green)}
+.marges-item .m-val.negative{color:var(--red)}
+.marges-item .m-label{font-size:.65rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.4px;font-weight:500;margin-top:.05rem}
+.marges-item.highlight{background:var(--bg-card);border:2px solid var(--blue);position:relative}
+.marges-item.highlight .m-val{color:var(--blue)}
+.marges-chart-wrap{height:200px;margin-bottom:.8rem;position:relative}
+.marges-weekly{overflow-x:auto;border-radius:var(--radius-sm);border:1px solid var(--border-light)}
+.marges-weekly table{width:100%;border-collapse:collapse;font-size:.76rem;min-width:600px}
+.marges-weekly th{background:var(--bg-input);padding:.35rem .5rem;text-align:left;font-weight:600;color:var(--text-muted);font-size:.65rem;text-transform:uppercase;letter-spacing:.4px;border-bottom:1px solid var(--border);white-space:nowrap}
+.marges-weekly td{padding:.3rem .5rem;border-bottom:1px solid var(--border-light);font-weight:400}
+.marges-weekly tr:last-child td{border-bottom:none}
+.marges-weekly .num{text-align:right;font-variant-numeric:tabular-nums}
+.marges-weekly .green{color:var(--green);font-weight:600}
+.marges-weekly .red{color:var(--red);font-weight:600}
+.marges-empty{padding:1.5rem;text-align:center;color:var(--text-muted);font-size:.8rem}
 
 /* Devis accordéon */
 .devis-accordion{font-size:.88rem}
@@ -809,6 +834,18 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans',
         </div>
       </div>
       <div id="partners-list"></div>
+    </div>
+
+    <!-- Analyse des marges -->
+    <div class="dashboard-card" id="marges-card">
+      <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--green),var(--blue));border-radius:var(--radius) var(--radius) 0 0"></div>
+      <div class="section-header" style="margin-bottom:.6rem">
+        <h3>📈 Analyse des marges</h3>
+        <div style="display:flex;gap:.3rem;flex-wrap:wrap;align-items:center">
+          <span style="font-size:.7rem;color:var(--text-muted);background:var(--bg-input);padding:.2rem .55rem;border-radius:20px" id="marges-target-label"></span>
+        </div>
+      </div>
+      <div id="marges-content"></div>
     </div>
   </section>
 
@@ -1306,6 +1343,7 @@ function renderAll(){
   renderReports();
   renderFinances();
   renderPartners();
+  renderMargins();
   renderLogistics();
   renderSubNav();
 }
@@ -2908,8 +2946,12 @@ function renderFinanceSummary(){
   if(!el)return;
   const {totalIncome,totalExpense,balance}=getFinanceTotals();
   const totalLatrines=APP.project?.totalLatrines||0;
+  const prixLatrine=APP.devisPerLatrine?.prixLatrine||325000;
+  const budgetTotalProjet=totalLatrines*prixLatrine;
+  const budgetFinance=(APP.partners||[]).reduce((s,p)=>s+(p.totalAmount||0),0);
   el.innerHTML=
-    '<div class="finance-card gradient-blue" style="cursor:pointer" onclick="editBudget()" title="Cliquer pour modifier"><div class="card-bg"></div><div class="finance-card-label">Budget</div><div class="finance-card-value">'+formatCurrency(APP.finances.budget||0)+'</div></div>'+
+    '<div class="finance-card gradient-blue"><div class="card-bg"></div><div class="finance-card-label">Budget total projet</div><div class="finance-card-value">'+formatCurrency(budgetTotalProjet)+'</div></div>'+
+    '<div class="finance-card gradient-partner"><div class="card-bg"></div><div class="finance-card-label">Budget financé (partenaires)</div><div class="finance-card-value">'+formatCurrency(budgetFinance)+'</div></div>'+
     '<div class="finance-card gradient-green" style="cursor:pointer" onclick="openTransactionModal(null,\'income\')" title="Ajouter un revenu"><div class="card-bg"></div><div class="finance-card-label">Revenus</div><div class="finance-card-value">'+formatCurrency(totalIncome)+'</div></div>'+
     '<div class="finance-card gradient-red" style="cursor:pointer" onclick="openTransactionModal(null,\'expense\')" title="Ajouter une dépense"><div class="card-bg"></div><div class="finance-card-label">Dépenses</div><div class="finance-card-value">'+formatCurrency(totalExpense)+'</div></div>'+
     '<div class="finance-card gradient-purple"><div class="card-bg"></div><div class="finance-card-label">Solde</div><div class="finance-card-value">'+formatCurrency(balance)+'</div></div>'+
@@ -3121,6 +3163,7 @@ function renderPartners(){
         '<div class="partner-progress-label">'+pct+'% du financement reçu</div>'+
       '</div>'+
       (siteLinks?'<div class="partner-sites-list">📍 Sites : '+siteLinks+'</div>':'')+
+      (p.payments&&p.payments.length?'<div class="partner-payments">'+p.payments.map(pay=>'<span class="partner-pay-item">📤 <strong>'+formatCurrency(pay.amount)+'</strong> <span class="partner-pay-date">'+formatDate(pay.date)+'</span></span>').join('')+'</div>':'')+
       '<div class="partner-actions">'+
         '<button class="act-edit" onclick="openPartnerModal(\''+escapeAttr(p.id)+'\')" title="Modifier">✎</button>'+
         '<button class="act-add" onclick="recordPartnerPayment(\''+escapeAttr(p.id)+'\')" title="Enregistrer un paiement">📤</button>'+
@@ -3212,6 +3255,7 @@ function savePartner(){
   closeModal('modal-partner');
   renderPartners();
   renderFinances();
+  renderMargins();
 }
 
 function deletePartner(id){
@@ -3222,6 +3266,7 @@ function deletePartner(id){
   saveData(APP);
   renderPartners();
   renderFinances();
+  renderMargins();
   showToast('Partenaire supprimé.');
 }
 
@@ -3238,10 +3283,217 @@ function recordPartnerPayment(id){
   const num=parseFloat(amount.replace(/\s/g,''));
   if(isNaN(num)||num<=0){showToast('Montant invalide.');return}
 
+  const defaultDate=new Date().toISOString().split('T')[0];
+  const dateInput=prompt('Date de réception du paiement (AAAA-MM-JJ) ?',defaultDate);
+  if(!dateInput)return;
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(dateInput)){showToast('Format de date invalide. Utilisez AAAA-MM-JJ.');return}
+
   p.advanceReceived=(p.advanceReceived||0)+num;
+  if(!p.payments)p.payments=[];
+  p.payments.push({amount:num,date:dateInput});
   saveData(APP);
   renderPartners();
+  renderMargins();
   showToast('Paiement de '+num.toLocaleString('fr-FR')+' FCFA enregistré.');
+}
+
+// ── Analyse des marges ──
+function getWeeklyTarget(){
+  const prix=APP.devisPerLatrine?.prixLatrine||325000;
+  return Math.round(3*prix*0.5);
+}
+
+function getMarginData(){
+  const partners=APP.partners||[];
+  const revenue=partners.reduce((s,p)=>s+(p.advanceReceived||0),0);
+  const entries=APP.finances.entries||[];
+  const expenses=entries.filter(e=>e.type==='expense').reduce((s,e)=>s+parseFloat(e.amount||0),0);
+  const margin=revenue-expenses;
+  const marginPct=revenue>0?(margin/revenue)*100:0;
+  const weeklyTarget=getWeeklyTarget();
+  const weeksSinceStart=Math.max(1,Math.ceil((Date.now()-new Date(APP.project.startDate+'T00:00:00').getTime())/(7*86400000)));
+  const expectedRevenue=weeklyTarget*weeksSinceStart;
+  const revenueGap=expectedRevenue-revenue;
+  return{revenue,expenses,margin,marginPct,weeklyTarget,expectedRevenue,revenueGap,weeksSinceStart};
+}
+
+function getWeeklyMarginData(){
+  const entries=APP.finances.entries||[];
+  const partners=APP.partners||[];
+
+  // Collect all payments with dates
+  const payments=[];
+  partners.forEach(p=>(p.payments||[]).forEach(pay=>{
+    payments.push({amount:pay.amount,date:pay.date,week:getWeekNumber(pay.date)});
+  }));
+
+  // Collect expenses with dates
+  const expenses=entries.filter(e=>e.type==='expense').map(e=>({
+    amount:parseFloat(e.amount||0),
+    date:e.date,
+    week:getWeekNumber(e.date)
+  }));
+
+  // Build week map
+  const weekMap={};
+  payments.forEach(pay=>{
+    if(!weekMap[pay.week])weekMap[pay.week]={week:pay.week,revenue:0,expenses:0};
+    weekMap[pay.week].revenue+=pay.amount;
+  });
+  expenses.forEach(exp=>{
+    if(!weekMap[exp.week])weekMap[exp.week]={week:exp.week,revenue:0,expenses:0};
+    weekMap[exp.week].expenses+=exp.amount;
+  });
+
+  return Object.values(weekMap).sort((a,b)=>a.week-b.week);
+}
+
+function getWeekNumber(dateStr){
+  if(!dateStr)return 0;
+  const d=new Date(dateStr+'T00:00:00');
+  if(isNaN(d.getTime()))return 0;
+  d.setHours(0,0,0,0);
+  d.setDate(d.getDate()+3-(d.getDay()+6)%7);
+  const yearStart=new Date(d.getFullYear(),0,1);
+  return Math.ceil(((d-yearStart)/86400000+yearStart.getDay()+1)/7);
+}
+
+function renderMargins(){
+  const el=document.getElementById('marges-content');
+  if(!el)return;
+  const data=getMarginData();
+  const weekly=getWeeklyMarginData();
+
+  const targetLabel=document.getElementById('marges-target-label');
+  if(targetLabel)targetLabel.textContent='🎯 Cible hebdo : '+formatCurrency(data.weeklyTarget);
+
+  let html='';
+
+  // Summary cards
+  html+='<div class="marges-summary">'+
+    '<div class="marges-item"><div class="m-val positive">'+formatCurrency(data.revenue)+'</div><div class="m-label">💰 Revenu total</div></div>'+
+    '<div class="marges-item"><div class="m-val'+(data.expenses>data.revenue?' negative':'')+'">'+formatCurrency(data.expenses)+'</div><div class="m-label">📦 Dépenses totales</div></div>'+
+    '<div class="marges-item highlight"><div class="m-val '+(data.margin>=0?'positive':'negative')+'">'+formatCurrency(data.margin)+'</div><div class="m-label">📈 Marge nette</div></div>'+
+    '<div class="marges-item highlight"><div class="m-val '+(data.marginPct>=0?'positive':'negative')+'">'+data.marginPct.toFixed(1)+'%</div><div class="m-label">📊 Marge (%)</div></div>'+
+    '<div class="marges-item"><div class="m-val '+(data.revenueGap>0?'negative':'positive')+'">'+formatCurrency(Math.abs(data.revenueGap))+'</div><div class="m-label">'+(data.revenueGap>0?'⚠️ Écart recettes attendues':'✅ Avance recettes')+'</div></div>'+
+  '</div>';
+
+  // Bottom stats row
+  html+='<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.6rem;font-size:.72rem;color:var(--text-muted);align-items:center">'+
+    '<span>📅 Semaine '+(data.weeksSinceStart)+' du projet</span>'+
+    '<span>🎯 Revenu attendu : <strong style="color:var(--text-body)">'+formatCurrency(data.expectedRevenue)+'</strong></span>'+
+    '</div>';
+
+  // Chart
+  html+='<div class="marges-chart-wrap"><canvas id="marges-chart"></canvas></div>';
+
+  // Weekly table
+  if(weekly.length>0){
+    html+='<div class="marges-weekly"><table><thead><tr>'+
+      '<th>Semaine</th><th class="num">Revenu</th><th class="num">Dépenses</th><th class="num">Marge</th><th class="num">%</th>'+
+      '</tr></thead><tbody>';
+    weekly.forEach(w=>{
+      const wMargin=w.revenue-w.expenses;
+      const wPct=w.revenue>0?(wMargin/w.revenue)*100:0;
+      const wTarget=data.weeklyTarget;
+      const pctOfTarget=wTarget>0?Math.round((w.revenue/wTarget)*100):0;
+      html+='<tr>'+
+        '<td>Sem. '+w.week+'</td>'+
+        '<td class="num">'+formatCurrency(w.revenue)+'</td>'+
+        '<td class="num">'+formatCurrency(w.expenses)+'</td>'+
+        '<td class="num '+(wMargin>=0?'green':'red')+'">'+formatCurrency(wMargin)+'</td>'+
+        '<td class="num '+(wPct>=0?'green':'red')+'">'+wPct.toFixed(1)+'%</td>'+
+        '</tr>';
+    });
+    html+='</tbody></table></div>';
+  }else{
+    html+='<div class="marges-empty">📊 Aucune donnée hebdomadaire. Enregistrez des paiements partenaires et des dépenses pour voir l\'évolution.</div>';
+  }
+
+  el.innerHTML=html;
+
+  // Render chart after DOM update
+  requestAnimationFrame(()=>renderMarginChart(weekly,data.weeklyTarget,data.marginPct));
+}
+
+function renderMarginChart(weekly,target,marginPct){
+  const canvas=document.getElementById('marges-chart');
+  if(!canvas)return;
+  const ctx=canvas.getContext('2d');
+  if(!ctx)return;
+
+  // Destroy existing chart
+  if(window.__margesChart){window.__margesChart.destroy();window.__margesChart=null}
+
+  if(!weekly||weekly.length===0){
+    canvas.style.display='none';
+    return;
+  }
+  canvas.style.display='block';
+
+  const labels=weekly.map(w=>'S'+w.week);
+  const revData=weekly.map(w=>w.revenue);
+  const expData=weekly.map(w=>w.expenses);
+  const marginData=weekly.map(w=>w.revenue-w.expenses);
+
+  window.__margesChart=new Chart(ctx,{
+    type:'bar',
+    data:{
+      labels,
+      datasets:[
+        {
+          label:'Revenu',
+          data:revData,
+          backgroundColor:'rgba(45,138,86,.5)',
+          borderColor:'rgba(45,138,86,1)',
+          borderWidth:1,
+          borderRadius:3
+        },
+        {
+          label:'Dépenses',
+          data:expData,
+          backgroundColor:'rgba(184,78,78,.5)',
+          borderColor:'rgba(184,78,78,1)',
+          borderWidth:1,
+          borderRadius:3
+        },
+        {
+          label:'Marge',
+          data:marginData,
+          type:'line',
+          borderColor:'rgba(90,143,196,1)',
+          backgroundColor:'rgba(90,143,196,.1)',
+          pointBackgroundColor:'rgba(90,143,196,1)',
+          pointRadius:4,
+          borderWidth:2,
+          fill:false,
+          tension:.3
+        }
+      ]
+    },
+    options:{
+      responsive:true,
+      maintainAspectRatio:false,
+      plugins:{
+        legend:{
+          display:true,
+          position:'top',
+          labels:{boxWidth:12,boxHeight:12,padding:10,font:{size:10}}
+        },
+        tooltip:{
+          callbacks:{
+            label:function(ctx){
+              return ctx.dataset.label+': '+parseInt(ctx.raw).toLocaleString('fr-FR')+' FCFA';
+            }
+          }
+        }
+      },
+      scales:{
+        x:{grid:{display:false},ticks:{font:{size:9}}},
+        y:{grid:{color:'rgba(0,0,0,.06)'},ticks:{callback:v=>v>=1000?(v/1000).toFixed(0)+'k':v,font:{size:9}}}
+      }
+    }
+  });
 }
 
 // ─ Security: escape HTML ──

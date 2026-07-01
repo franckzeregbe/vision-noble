@@ -14,7 +14,7 @@ const MIME_TYPES = {
 };
 
 http.createServer((req, res) => {
-  let filePath = req.url === '/' ? '/Latrines.html' : req.url;
+  let filePath = req.url === '/' ? '/index.html' : req.url;
   filePath = path.join(__dirname, filePath);
 
   const ext = path.extname(filePath).toLowerCase();
