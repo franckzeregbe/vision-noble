@@ -11,6 +11,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Vision Noble">
 <link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 <style>
 :root{
@@ -27,6 +30,8 @@
   --shadow:0 2px 12px rgba(0,0,0,.1);--shadow-sm:0 1px 6px rgba(0,0,0,.07);
   --transition:0.2s ease;
   --surface-muted:var(--bg-input);--text-on-accent:#fff;
+  --font-sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  --font-display:'Plus Jakarta Sans','Inter',-apple-system,BlinkMacSystemFont,sans-serif;
 }
 [data-theme=dark]{
   --blue:#6DAFDE;--blue-hover:#7FBEE8;--blue-soft:rgba(109,175,222,.15);
@@ -41,14 +46,15 @@
   --shadow:0 2px 12px rgba(0,0,0,.25);--shadow-sm:0 1px 6px rgba(0,0,0,.18);
   --surface-muted:var(--bg-input);--text-on-accent:#fff;
 }
+[data-theme=dark] #app-header{background:rgba(36,40,51,.88)}
 *{margin:0;padding:0;box-sizing:border-box}
 *::-webkit-scrollbar{width:6px;height:6px}
 *::-webkit-scrollbar-track{background:transparent}
 *::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
 *::-webkit-scrollbar-thumb:hover{background:var(--text-muted)}
 *:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:4px}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.5;font-weight:400;font-size:15px;transition:background var(--transition),color var(--transition);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
-#app-header{display:flex;align-items:center;justify-content:space-between;padding:.55rem 1rem;background:var(--bg-card);border-bottom:1px solid var(--border-light);position:sticky;top:0;z-index:100;box-shadow:var(--shadow-sm);gap:.5rem;flex-wrap:wrap}
+body{font-family:var(--font-sans);background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6;font-weight:400;font-size:15px;transition:background var(--transition),color var(--transition);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+#app-header{display:flex;align-items:center;justify-content:space-between;padding:.6rem 1rem;background:rgba(222,226,232,.88);border-bottom:1px solid var(--border-light);position:sticky;top:0;z-index:100;box-shadow:var(--shadow-sm);gap:.5rem;flex-wrap:wrap;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .header-left{flex:0 0 auto;display:flex;align-items:center;gap:.4rem}
 .header-center{flex:1;display:flex;align-items:center;justify-content:center;gap:.4rem;min-width:0}
 .header-center .header-date{font-size:.65rem;color:var(--text-muted);font-weight:400;white-space:nowrap}
@@ -106,14 +112,30 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans',
 .nav-btn{display:flex;align-items:center;gap:.35rem;padding:.55rem .85rem;background:none;border:none;color:rgba(255,255,255,.7);cursor:pointer;font-size:.85rem;font-weight:400;white-space:nowrap;border-bottom:2px solid transparent;transition:all var(--transition);position:relative;letter-spacing:.1px}
 .nav-btn:hover{color:#fff;background:var(--bg-nav-active)}
 .nav-btn.active{color:#fff;border-bottom-color:#fff;background:var(--bg-nav-active);font-weight:500}
+.nav-btn .nav-badge{display:none;position:absolute;top:3px;right:3px;width:7px;height:7px;background:var(--red);border-radius:50%;border:1.5px solid var(--bg-nav)}
+.nav-btn .nav-badge.show{display:block}
 .nav-icon{font-size:1rem}.nav-label{display:inline}
-.tab-content{display:none;padding:1.2rem;animation:tabFadeIn .25s ease}
+.tab-content{display:none;padding:1.5rem;max-width:1280px;margin:0 auto;animation:tabFadeIn .3s ease}
 .tab-content.active{display:block}
+.sub-tab-content{display:none;animation:tabFadeIn .25s ease}
+.sub-tab-content.active{display:block}
+.sub-tab-content>.section-header:first-child{margin-top:0}
+.sub-nav{display:flex;align-items:center;gap:2px;padding:.4rem 1rem;background:var(--bg-card);border-bottom:1px solid var(--border-light);overflow-x:auto;position:relative;z-index:50}
+.sub-nav-btn{display:flex;align-items:center;gap:.35rem;padding:.45rem .85rem;background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:.77rem;font-weight:400;white-space:nowrap;border-radius:20px;transition:all .2s ease;font-family:inherit}
+.sub-nav-btn:hover{background:var(--bg-input);color:var(--text-body)}
+.sub-nav-btn.active{background:var(--blue-soft);color:var(--blue);font-weight:500}
+.sub-nav-btn .sub-nav-icon{font-size:.9rem}
+.sub-nav-label{display:inline}
 @keyframes tabFadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 @keyframes slideUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.9rem;margin-bottom:1.5rem}
-.kpi-card{background:var(--bg-card);border:1px solid var(--border-light);border-radius:var(--radius);padding:1.1rem 1.2rem;display:flex;align-items:center;gap:.9rem;position:relative;overflow:hidden;box-shadow:var(--shadow-sm);transition:all var(--transition);animation:slideUp .3s ease both}
+.kpi-card{background:var(--bg-card);border:1px solid var(--border-light);border-radius:var(--radius);padding:1.2rem 1.3rem;display:flex;align-items:center;gap:1rem;position:relative;overflow:hidden;box-shadow:var(--shadow-sm);transition:all var(--transition);animation:slideUp .3s ease both}
+.kpi-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:var(--radius) var(--radius) 0 0;opacity:.7}
+.kpi-card:nth-child(1)::before{background:linear-gradient(90deg,var(--green),#6DCF96)}
+.kpi-card:nth-child(2)::before{background:linear-gradient(90deg,var(--blue),#6DAFDE)}
+.kpi-card:nth-child(3)::before{background:linear-gradient(90deg,var(--amber),#E0B66A)}
+.kpi-card:nth-child(4)::before{background:linear-gradient(90deg,var(--purple),#A898D0)}
 .kpi-card:nth-child(1){animation-delay:0s}
 .kpi-card:nth-child(2){animation-delay:.05s}
 .kpi-card:nth-child(3){animation-delay:.1s}
@@ -355,6 +377,11 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans',
   .report-stats span{font-size:.72rem}
   .journal-row{flex-direction:column}
   .journal-row .form-group{min-width:unset}
+  .sub-nav{padding:.3rem .6rem;gap:1px}
+  .sub-nav-btn{padding:.35rem .6rem;font-size:.72rem}
+  .sub-nav-label{display:none}
+  .sub-nav-btn .sub-nav-icon{font-size:1rem}
+  .sub-tab-content{padding:0}
   .modal{padding:0}
   .finance-summary{grid-template-columns:1fr 1fr;gap:.5rem}
   .finance-card{padding:.6rem}
@@ -2928,6 +2955,12 @@ function editBudget(){
   showToast('Budget mis à jour : '+formatCurrency(val));
 }
 
+function getCoutRevientTotal(){
+  const depensesUnitaire=getDepensesTotal();
+  const totalLatrines=APP.project?.totalLatrines||1;
+  return depensesUnitaire*totalLatrines;
+}
+
 function editTotalLatrines(){
   const current=APP.project?.totalLatrines||102;
   const input=prompt('Nombre total de latrines :',current);
@@ -2949,9 +2982,11 @@ function renderFinanceSummary(){
   const prixLatrine=APP.devisPerLatrine?.prixLatrine||325000;
   const budgetTotalProjet=totalLatrines*prixLatrine;
   const budgetFinance=(APP.partners||[]).reduce((s,p)=>s+(p.totalAmount||0),0);
+  const coutRevient=getCoutRevientTotal();
   el.innerHTML=
     '<div class="finance-card gradient-blue"><div class="card-bg"></div><div class="finance-card-label">Budget total projet</div><div class="finance-card-value">'+formatCurrency(budgetTotalProjet)+'</div></div>'+
     '<div class="finance-card gradient-partner"><div class="card-bg"></div><div class="finance-card-label">Budget financé (partenaires)</div><div class="finance-card-value">'+formatCurrency(budgetFinance)+'</div></div>'+
+    '<div class="finance-card" style="background:var(--bg-card);border:1px solid var(--border-light)"><div class="finance-card-label">Coût de revient total</div><div class="finance-card-value neutral">'+formatCurrency(coutRevient)+'</div></div>'+
     '<div class="finance-card gradient-green" style="cursor:pointer" onclick="openTransactionModal(null,\'income\')" title="Ajouter un revenu"><div class="card-bg"></div><div class="finance-card-label">Revenus</div><div class="finance-card-value">'+formatCurrency(totalIncome)+'</div></div>'+
     '<div class="finance-card gradient-red" style="cursor:pointer" onclick="openTransactionModal(null,\'expense\')" title="Ajouter une dépense"><div class="card-bg"></div><div class="finance-card-label">Dépenses</div><div class="finance-card-value">'+formatCurrency(totalExpense)+'</div></div>'+
     '<div class="finance-card gradient-purple"><div class="card-bg"></div><div class="finance-card-label">Solde</div><div class="finance-card-value">'+formatCurrency(balance)+'</div></div>'+
@@ -3269,6 +3304,8 @@ function deletePartner(id){
   renderMargins();
   showToast('Partenaire supprimé.');
 }
+
+function editPartner(pid){openPartnerModal(pid)}
 
 function recordPartnerPayment(id){
   const p=(APP.partners||[]).find(x=>x.id===id);
@@ -3621,6 +3658,11 @@ function handleGlobalSearch(val){
   (APP.finances?.entries||[]).forEach(t=>{
     if((t.description||'').toLowerCase().includes(q)||(t.category||'').toLowerCase().includes(q))
       hits.push({icon:t.type==='income'?'💰':'💸',text:t.description,meta:formatCurrency(t.amount),action:'switchTab(\'finances\',document.querySelector(\'[data-tab=finances]\'))'});
+  });
+  // Partners
+  (APP.partners||[]).forEach(p=>{
+    if(p.name.toLowerCase().includes(q))
+      hits.push({icon:'🤝',text:p.name,meta:p.latrineCount+' latrines',action:'switchTab(\'finances\',document.querySelector(\'[data-tab=finances]\'))'});
   });
   if(!hits.length){
     results.innerHTML='<div class="search-no-result">Aucun résultat pour « '+escapeHtml(q)+' »</div>';
