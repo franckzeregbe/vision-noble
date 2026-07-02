@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#8BB8E0</color>
+    <color name="colorPrimaryDark">#5A8FC4</color>
+    <color name="colorPrimaryLight">#B1D4F0</color>
+    <color name="colorOnPrimary">#1C1B1F</color>
+
+    <color name="colorSecondary">#4CAF7A</color>
+    <color name="colorSecondaryDark">#2D8A56</color>
+    <color name="colorSecondaryLight">#6FC99A</color>
+    <color name="colorOnSecondary">#1C1B1F</color>
+
+    <color name="colorAccent">#8BB8E0</color>
+
+    <color name="colorSurface">#2C2C2E</color>
+    <color name="colorOnSurface">#E6E1E5</color>
+    <color name="colorBackground">#1C1B1F</color>
+    <color name="colorOnBackground">#E6E1E5</color>
+
+    <color name="statusBarColor">#1C1B1F</color>
+    <color name="navigationBarColor">#2C2C2E</color>
+
+    <color name="splashBackground">#1C1B1F</color>
+</resources>
