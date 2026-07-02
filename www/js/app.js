@@ -471,32 +471,48 @@ function renderMaterials(){
     if(!categories[mat.category])categories[mat.category]=[];
     categories[mat.category].push(mat);
   });
-  const catIcons={'Maçonnerie':'🧱','Fondation':'🏗️','Interface Satopan':'🚽','Superstructure':'🧱','Toiture':'🏠','Plomberie':'🔧','Menuiserie':'🚪','Divers':'📎'};
-  let html='<table class="materials-table"><thead><tr>'+
-    '<th>Catégorie</th>'+
-    '<th>Matériau</th>'+
-    '<th style="text-align:right">Qté / 1</th>'+
-    '<th style="text-align:right">Qté × '+calcCount+'</th>'+
-    '<th style="text-align:right">Unité</th></tr></thead><tbody>';
+  const catIcons={'Maçonnerie':'🧱','Fondation':'🏗️','Interface Satopan':'🚽','Superstructure':'🧱','Toiture':'🏠','Plomberie':'🔧','Menuiserie':'🚪','Divers':'📎','Charpente & Toiture':'🏠','Double Fosses':'🕳️','WC':'🚽','Transport':'🚚',"Main d'œuvre":'👷','Sable':'🪨','Ciment':'🧱'};
+  let html='<div class="materials-accordion">';
   Object.entries(categories).forEach(([cat,mats])=>{
     const icon=catIcons[cat]||'📦';
-    mats.forEach((mat,i)=>{
+    const catTotal=mats.reduce((sum,m)=>sum+(m.price*m.qty*calcCount),0);
+    html+='<details class="mat-cat">'+
+      '<summary class="mat-cat-header">'+
+        '<span class="mat-cat-title"><span class="mat-cat-icon">'+icon+'</span>'+escapeHtml(cat)+'</span>'+
+        '<span class="mat-cat-meta">'+mats.length+' article(s) · '+formatCurrency(catTotal)+'</span>'+
+      '</summary>'+
+      '<div class="mat-cat-body">'+
+      '<table class="materials-table"><thead><tr>'+
+        '<th>Matériau</th>'+
+        '<th style="text-align:right">Qté / 1</th>'+
+        '<th style="text-align:right">Qté × '+calcCount+'</th>'+
+        '<th style="text-align:right">Unité</th>'+
+        '<th style="text-align:right"> Prix</th></tr></thead><tbody>';
+    mats.forEach(mat=>{
       const totalQty=mat.qty*calcCount;
-      if(i===0){
-        html+='<tr class="mat-category-header"><td colspan="5"><span class="mat-cat-icon">'+icon+'</span>'+escapeHtml(cat)+'</td></tr>';
-      }
       html+='<tr>'+
-        '<td></td>'+
         '<td class="mat-item-name">'+escapeHtml(mat.name)+'</td>'+
         '<td class="mat-item-qty">'+formatNumber(mat.qty)+'</td>'+
         '<td class="mat-item-qty">'+formatNumber(totalQty)+'</td>'+
-        '<td class="mat-item-unit">'+mat.unit+'</td></tr>';
+        '<td class="mat-item-unit">'+mat.unit+'</td>'+
+        '<td class="mat-item-price">'+formatCurrency(mat.price)+'</td></tr>';
     });
+    html+='</tbody></table></div></details>';
   });
-  html+='</tbody></table>';
+  html+='</div>';
   wrap.innerHTML=html;
   const el=document.getElementById('mat-calc-total');
   if(el)el.innerHTML='<span>✓</span> '+calcCount+' latrine(s) · '+(APP.materialsPerLatrine||[]).length+' matériaux';
+  const toggleBtn=document.getElementById('mat-toggle-all');
+  if(toggleBtn)toggleBtn.textContent='📂 Tout ouvrir';
+}
+
+function toggleAllMaterials(){
+  const details=document.querySelectorAll('.mat-cat');
+  const allOpen=Array.from(details).every(d=>d.open);
+  details.forEach(d=>{d.open=!allOpen});
+  const btn=document.getElementById('mat-toggle-all');
+  if(btn)btn.textContent=allOpen?'📂 Tout ouvrir':'📂 Tout fermer';
 }
 
 

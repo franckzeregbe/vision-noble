@@ -191,7 +191,10 @@
 
   <section id="tab-appro" class="tab-content">
     <div class="sub-tab-content active" id="subtab-appro-materials">
-      <div class="section-header"><h2>📦 Matériaux</h2></div>
+      <div class="section-header">
+        <h2>📦 Matériaux</h2>
+        <button class="mat-cat-open-all" onclick="toggleAllMaterials()" id="mat-toggle-all">📂 Tout ouvrir</button>
+      </div>
       <div class="materials-intro"><span>📋</span> <span>Quantités estimées pour <strong>1 latrine standard</strong>. Ajustez le nombre pour calculer le total.</span></div>
       <div class="materials-controls">
         <label>🧮 Nombre de latrines : <input type="number" id="mat-calc-count" value="1" min="1" max="1000" onchange="renderMaterials()"></label>
