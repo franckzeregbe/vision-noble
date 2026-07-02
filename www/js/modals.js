@@ -111,6 +111,8 @@ function deletePartner(id){
   const p=(APP.partners||[]).find(x=>x.id===id);
   if(!p)return;
   if(!confirm('Supprimer le partenaire « '+p.name+' » ?'))return;
+  // Retirer la transaction revenu liée
+  removePartnerIncomeTransactions(id);
   APP.partners=APP.partners.filter(x=>x.id!==id);
   saveData(APP);
   renderPartners();
@@ -187,8 +189,8 @@ function handleImportFile(input){
       importFileData=parsed;
       if(importFileData.project){
         document.getElementById('proj-name').value=importFileData.project.name||'';
-        document.getElementById('proj-total').value=importFileData.project.totalLatrines||102;
-        document.getElementById('proj-months').value=importFileData.project.months||7;
+        document.getElementById('proj-total').value=importFileData.project.totalLatrines||0;
+        document.getElementById('proj-months').value=importFileData.project.months||0;
       }
     }catch{showToast('Fichier JSON invalide.');importFileData=null;document.getElementById('import-file-name').textContent=''}
   };
@@ -294,9 +296,9 @@ function openPartnerModal(id){
   document.getElementById('partner-id').value=id||'';
   document.getElementById('partner-name').value='';
   document.getElementById('partner-contact').value='';
-  document.getElementById('partner-latrines').value=3;
-  document.getElementById('partner-price').value=325000;
-  document.getElementById('partner-advance-pct').value=50;
+  document.getElementById('partner-latrines').value=1;
+  document.getElementById('partner-price').value='';
+  document.getElementById('partner-advance-pct').value=0;
   document.getElementById('partner-advance-received').value=0;
   document.getElementById('partner-notes').value='';
   Array.from(siteSelect.options).forEach(o=>o.selected=false);
@@ -329,8 +331,8 @@ function openProjectModal(){
   document.getElementById('proj-save-btn').textContent='Créer le projet';
   document.getElementById('project-edit-id').value='';
   document.getElementById('proj-name').value='';
-  document.getElementById('proj-total').value=102;
-  document.getElementById('proj-months').value=7;
+  document.getElementById('proj-total').value=1;
+  document.getElementById('proj-months').value=1;
   document.getElementById('proj-owner').value='';
   document.getElementById('import-file-name').textContent='';
   const fi=document.getElementById('proj-import-file');
@@ -519,6 +521,35 @@ function saveMember(){
   renderAll();
 }
 
+function addPartnerIncomeTransaction(partnerName,amount,partnerId){
+  if(!amount||amount<=0)return;
+  if(!APP.finances)APP.finances={budget:0,entries:[]};
+  if(!APP.finances.entries)APP.finances.entries=[];
+  // Éviter les doublons : si une transaction revenu existe déjà avec ce montant et ce partenaire, ne pas recréer
+  const exists=APP.finances.entries.some(e=>
+    e.type==='income'&&
+    e.amount===amount&&
+    e.description&&e.description.includes(partnerName)&&
+    e.partnerId===partnerId
+  );
+  if(exists)return;
+  APP.finances.entries.push({
+    id:genId(),
+    type:'income',
+    category:'Financement partenaire',
+    amount:amount,
+    description:'Avance partenaire — '+partnerName,
+    partnerId:partnerId,
+    date:new Date().toISOString().slice(0,10),
+    createdAt:new Date().toISOString()
+  });
+}
+
+function removePartnerIncomeTransactions(partnerId){
+  if(!APP.finances||!APP.finances.entries)return;
+  APP.finances.entries=APP.finances.entries.filter(e=>e.partnerId!==partnerId);
+}
+
 function savePartner(){
   const name=sanitizeStr(document.getElementById('partner-name').value,150);
   if(!name){showToast('Entrez un nom de partenaire.');return}
@@ -539,10 +570,19 @@ function savePartner(){
 
   if(id){
     const idx=APP.partners.findIndex(x=>x.id===id);
-    if(idx>=0)APP.partners[idx]={...APP.partners[idx],...data};
-    showToast('Partenaire modifié.');
+    if(idx>=0){
+      // Retirer l'ancienne transaction revenu du partenaire
+      removePartnerIncomeTransactions(id);
+      APP.partners[idx]={...APP.partners[idx],...data};
+      // Ajouter la nouvelle transaction revenu
+      addPartnerIncomeTransaction(name,advanceReceived,id);
+      showToast('Partenaire modifié.');
+    }
   }else{
-    APP.partners.push({id:genId(),...data,createdAt:new Date().toISOString()});
+    const partnerId=genId();
+    APP.partners.push({id:partnerId,...data,createdAt:new Date().toISOString()});
+    // Ajouter automatiquement l'avance comme revenu
+    addPartnerIncomeTransaction(name,advanceReceived,partnerId);
     showToast('Partenaire « '+name+' » ajouté.');
   }
   saveData(APP);
@@ -555,8 +595,8 @@ function savePartner(){
 function saveProject(){
   const name=sanitizeStr(document.getElementById('proj-name').value,100);
   if(!name){showToast('Entrez un nom de projet.');return}
-  const total=sanitizeInt(document.getElementById('proj-total').value,1,50000,102);
-  const months=sanitizeInt(document.getElementById('proj-months').value,1,120,12);
+  const total=sanitizeInt(document.getElementById('proj-total').value,1,50000,0);
+  const months=sanitizeInt(document.getElementById('proj-months').value,1,120,1);
   const owner=sanitizeStr(document.getElementById('proj-owner').value,100);
 
   const id=genId();

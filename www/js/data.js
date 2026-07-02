@@ -18,7 +18,7 @@ function genId(){return Date.now().toString(36)+Math.random().toString(36).slice
 
 function createDefaultProject(){
   const id=genId();
-  saveProjectList([{id,name:'VISION NOBLE',owner:'',totalLatrines:102,months:7,createdAt:new Date().toISOString()}]);
+  saveProjectList([{id,name:'VISION NOBLE',owner:'',totalLatrines:0,months:1,createdAt:new Date().toISOString()}]);
   setCurrentProjId(id);
   saveData(getInitialData(),id);
   return id;
@@ -81,8 +81,8 @@ function deleteProjectData(id){localStorage.removeItem(projKey(id))}
 
 function getInitialData(){
   const meta=getActiveProjMeta();
-  const total=meta?meta.totalLatrines:102;
-  const months=meta?meta.months:7;
+  const total=meta?meta.totalLatrines:0;
+  const months=meta?meta.months:1;
   return{
     project:{
       name:meta?meta.name:'VISION NOBLE',
@@ -184,7 +184,7 @@ function getInitialData(){
           {name:'Puisars',unit:'jour',qty:1,price:16000}
         ]}
       ],
-      prixLatrine:325000,
+      prixLatrine:0,
       marge1Base:null
     }
   };

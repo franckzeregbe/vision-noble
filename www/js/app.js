@@ -220,7 +220,7 @@ function importData(){
         const meta=getActiveProjMeta();
         if(meta){
           APP.project.name=name;
-          APP.project.totalLatrines=sanitizeInt(meta.totalLatrines,1,50000,102);
+          APP.project.totalLatrines=sanitizeInt(meta.totalLatrines,1,50000,0);
           APP.project.months=sanitizeInt(meta.months,1,120,12);
           APP.project.monthlyTarget=Math.ceil(APP.project.totalLatrines/APP.project.months);
         }
@@ -1026,7 +1026,7 @@ function getDepensesTotal(){
 function getDevisTotal(){
   const d=APP.devisPerLatrine||{};
   const depenses=getDepensesTotal();
-  const marge1=(d.prixLatrine||325000)-depenses;
+  const marge1=(d.prixLatrine||0)-depenses;
   const marge2=marge1-getMarge1Base();
   return depenses+marge1+marge2;
 }
@@ -1035,7 +1035,7 @@ function getMarge1Base(){
   const d=APP.devisPerLatrine||{};
   if(d.marge1Base===null||d.marge1Base===undefined){
     const depenses=getDepensesTotal();
-    d.marge1Base=(d.prixLatrine||325000)-depenses;
+    d.marge1Base=(d.prixLatrine||0)-depenses;
   }
   return d.marge1Base;
 }
@@ -1062,7 +1062,7 @@ function renderDevis(){
     return;
   }
   const totalDepenses=getDepensesTotal();
-  const prixLatrine=d.prixLatrine||325000;
+  const prixLatrine=d.prixLatrine||0;
   const marge1=prixLatrine-totalDepenses;
   const marge2=marge1-getMarge1Base();
   const total=totalDepenses+marge1+marge2;
@@ -1142,7 +1142,7 @@ function generateExpensesFromDevis(){
       _fromDevis:true
     });
   });
-  APP.devisPerLatrine.marge1Base=(APP.devisPerLatrine.prixLatrine||325000)-getDepensesTotal();
+  APP.devisPerLatrine.marge1Base=(APP.devisPerLatrine.prixLatrine||0)-getDepensesTotal();
   saveData(APP);
   renderAll();
   showToast('Dépenses générées depuis le devis !');
@@ -1167,7 +1167,7 @@ function getCoutRevientTotal(){
 }
 
 function editTotalLatrines(){
-  const current=APP.project?.totalLatrines||102;
+  const current=APP.project?.totalLatrines||0;
   const input=prompt('Nombre total de latrines :',current);
   if(input===null)return;
   const val=parseInt(input.replace(/\s/g,''),10);
@@ -1184,17 +1184,19 @@ function renderFinanceSummary(){
   if(!el)return;
   const {totalIncome,totalExpense,balance}=getFinanceTotals();
   const totalLatrines=APP.project?.totalLatrines||0;
-  const prixLatrine=APP.devisPerLatrine?.prixLatrine||325000;
+  const prixLatrine=APP.devisPerLatrine?.prixLatrine||0;
   const budgetTotalProjet=totalLatrines*prixLatrine;
-  const budgetFinance=(APP.partners||[]).reduce((s,p)=>s+(p.totalAmount||0),0);
-  const coutRevient=getCoutRevientTotal();
+  const partners=APP.partners||[];
+  const partenairesCount=partners.length;
+  const totalFinanced=partners.reduce((s,p)=>s+(p.totalAmount||0),0);
+  const totalAvance=partners.reduce((s,p)=>s+(p.advanceReceived||0),0);
   el.innerHTML=
     '<div class="finance-card gradient-blue"><div class="card-bg"></div><div class="finance-card-label">Budget total projet</div><div class="finance-card-value">'+formatCurrency(budgetTotalProjet)+'</div></div>'+
-    '<div class="finance-card gradient-partner"><div class="card-bg"></div><div class="finance-card-label">Budget financé (partenaires)</div><div class="finance-card-value">'+formatCurrency(budgetFinance)+'</div></div>'+
-    '<div class="finance-card" style="background:var(--bg-card);border:1px solid var(--border-light)"><div class="finance-card-label">Coût de revient total</div><div class="finance-card-value neutral">'+formatCurrency(coutRevient)+'</div></div>'+
+    '<div class="finance-card gradient-purple"><div class="card-bg"></div><div class="finance-card-label">Partenaires</div><div class="finance-card-value" style="font-size:.9rem">'+partenairesCount+' partenaire(s)<br><span style="font-size:.75rem;color:var(--text-muted)">'+formatCurrency(totalFinanced)+' financé</span></div></div>'+
+    '<div class="finance-card gradient-partner"><div class="card-bg"></div><div class="finance-card-label">Avance reçue</div><div class="finance-card-value">'+formatCurrency(totalAvance)+'</div></div>'+
     '<div class="finance-card gradient-green" style="cursor:pointer" onclick="openTransactionModal(null,\'income\')" title="Ajouter un revenu"><div class="card-bg"></div><div class="finance-card-label">Revenus</div><div class="finance-card-value">'+formatCurrency(totalIncome)+'</div></div>'+
     '<div class="finance-card gradient-red" style="cursor:pointer" onclick="openTransactionModal(null,\'expense\')" title="Ajouter une dépense"><div class="card-bg"></div><div class="finance-card-label">Dépenses</div><div class="finance-card-value">'+formatCurrency(totalExpense)+'</div></div>'+
-    '<div class="finance-card gradient-purple"><div class="card-bg"></div><div class="finance-card-label">Solde</div><div class="finance-card-value">'+formatCurrency(balance)+'</div></div>'+
+    '<div class="finance-card" style="background:var(--bg-card);border:1px solid var(--border-light)"><div class="finance-card-label">Solde</div><div class="finance-card-value neutral">'+formatCurrency(balance)+'</div></div>'+
     '<div class="finance-card gradient-teal" style="cursor:pointer" onclick="editTotalLatrines()" title="Cliquer pour modifier"><div class="card-bg"></div><div class="finance-card-label">Latrines ✏️</div><div class="finance-card-value">'+totalLatrines+'</div></div>';
 }
 
@@ -1338,7 +1340,7 @@ function renderPartners(){
 
 // ── Analyse des marges ──
 function getWeeklyTarget(){
-  const prix=APP.devisPerLatrine?.prixLatrine||325000;
+  const prix=APP.devisPerLatrine?.prixLatrine||0;
   return Math.round(3*prix*0.5);
 }
 
@@ -1597,98 +1599,15 @@ function closeGlobalSearch(){
 
 // ── Seed Demo Data ──
 function seedDemoData(){
-  const sites=[
-    {name:'Famille Kouassi',address:'Abidjan Nord, Quartier Williamsville',latrines:10},
-    {name:'Famille Diallo',address:'Yamoussoukro Est, Habitat',latrines:8},
-    {name:'Famille Touré',address:'Bouaké Centre, Air France',latrines:10},
-    {name:'Famille Koné',address:'Korhogo Sud, Soba',latrines:12},
-    {name:'Famille Traoré',address:'Man Ouest, Zélé',latrines:8},
-    {name:'Famille Yao',address:'San Pedro Maritime, Balmer',latrines:10},
-    {name:'Famille N\'Guessan',address:'Daloa, Commerce',latrines:8},
-    {name:'Famille Bamba',address:'Abengourou, Zaranou',latrines:10},
-    {name:'Famille Ouattara',address:'Bondoukou, N\'Golodougou',latrines:8},
-    {name:'Famille Coulibaly',address:'Odienné Nord, Madinani',latrines:8},
-    {name:'Famille Fofana',address:'Gagnoa, Niaboua',latrines:8}
-  ];
-  const statuses=['termine','en_cours','demarre','planifie'];
-  APP.sites=sites.map(s=>{
-    const latrines=Array.from({length:s.latrines},(_,i)=>{
-      const n=i+1;
-      const st=i<5?'termine':i<7?'en_cours':i<8?'demarre':'planifie';
-      const endDate=st==='termine'?new Date(2026,4+n%3,10+n%20).toISOString().slice(0,10):'';
-      return{id:genId(),number:'LAT-'+String(n).padStart(3,'0'),status:st,notes:'',endDate};
-    });
-    return{
-      id:genId(),name:s.name,managerId:'',address:s.address,notes:'',
-      latrines,createdAt:new Date(2026,4,1).toISOString()
-    };
-  });
-  const members=[
-    {name:'Franck ZEREGBE',role:'Responsable Logistique',phone:'+225 07 07 07 07'},
-    {name:'Jean Kouassi',role:'Chef d\'équipe',phone:'+225 05 05 05 05'},
-    {name:'Pierre Koné',role:'Maçon',phone:'+225 01 01 01 01'},
-    {name:'Mamadou Diallo',role:'Maçon',phone:'+225 02 02 02 02'},
-    {name:'Amadou Touré',role:'Menuisier',phone:'+225 03 03 03 03'},
-    {name:'Kouamé N\'Guessan',role:'Menuisier',phone:'+225 04 04 04 04'},
-    {name:'Yao Kouassi',role:'Plombier',phone:'+225 06 06 06 06'},
-    {name:'Adama Traoré',role:'Manœuvre',phone:'+225 08 08 08 08'},
-    {name:'Fatoumata Sylla',role:'Manœuvre',phone:'+225 09 09 09 09'},
-    {name:'Ibrahim Cissé',role:'Manœuvre',phone:'+225 10 10 10 10'}
-  ];
-  APP.members=members.map(m=>({id:genId(),name:m.name,role:m.role,phone:m.phone,notes:'',createdAt:new Date(2026,3,1).toISOString()}));
-  const teamForReport=APP.members.slice(0,5).map(m=>m.name);
-  const reportDates=['2026-05-15','2026-05-22','2026-05-28','2026-06-05','2026-06-12','2026-06-18','2026-06-22','2026-06-25'];
-  APP.reports=reportDates.map((d,i)=>{
-    const site=APP.sites[i%APP.sites.length];
-    const wfBase=3+Math.floor(Math.random()*3);
-    return{
-      id:genId(),date:d,
-      weather:['ensoleille','nuageux','ensoleille','pluvieux','ensoleille','chaud','ensoleille','nuageux'][i],
-      siteId:site.id,siteName:site.name,
-      completed:1+Math.floor(Math.random()*2),
-      inProgress:2+Math.floor(Math.random()*2),
-      teamNames:teamForReport,
-      wfMasons:2,wfCarpenters:1,wfPlumbers:i%3===0?1:0,wfLaborers:wfBase,wfOther:0,
-      materialsDelivered:i%2===0?'Ciment 15 sacs, Barres fer N°8 x6, Briques 12 creuses 180':'Tôles 5 feuilles, Porte métallique x2, Peinture 10L',
-      materials:'Ciment 8 sacs, Briques 60, Sable 2m³',
-      tasks:'Fondations coulées, Mur latrine '+(i+1)+' monté, Toiture posée sur latrine '+(i+2),
-      issues:i%3===0?'Retard livraison ciment de 2h':'',
-      inspections:i%2===0?'Passage du chef de chantier':'',
-      notes:'',
-      createdAt:new Date(d+'T08:00:00').toISOString()
-    };
-  });
-  APP.finances={budget:15000000,entries:[
-    {id:genId(),type:'income',category:'Subvention État',amount:8000000,description:'Subvention PASEA — Programme Eau et Assainissement',date:'2026-04-15',siteName:'',notes:''},
-    {id:genId(),type:'income',category:'Don ONG',amount:3000000,description:'Don UNICEF — Projet latrines rurales',date:'2026-05-01',siteName:'',notes:''},
-    {id:genId(),type:'income',category:'Contribution locale',amount:2000000,description:'Contributions familles bénéficiaires',date:'2026-05-10',siteName:'',notes:''},
-    {id:genId(),type:'expense',category:'Ciment',amount:2500000,description:'Achat ciment — 250 sacs',date:'2026-05-03',siteName:'Cimenterie',notes:'Livré à Abidjan Nord'},
-    {id:genId(),type:'expense',category:'Fer',amount:1800000,description:'Barres de fer N°8 — 200 barres',date:'2026-05-08',siteName:'Quincaillerie',notes:''},
-    {id:genId(),type:'expense',category:'Briques',amount:1200000,description:'Briques 12 creuses — 6000 unités',date:'2026-05-12',siteName:'Briqueterie',notes:''},
-    {id:genId(),type:'expense',category:'Transport',amount:600000,description:'Fret livraison matériaux — Zone Nord',date:'2026-05-15',siteName:'',notes:'Transport Korhogo'},
-    {id:genId(),type:'expense',category:'Main d\'œuvre',amount:2000000,description:'Salaires ouvriers — Mois de mai',date:'2026-05-30',siteName:'',notes:'8 ouvriers'},
-    {id:genId(),type:'expense',category:'Tôles',amount:950000,description:'Feuilles de tôle — 50 feuilles',date:'2026-06-02',siteName:'Matériaux Côte Ouest',notes:''},
-    {id:genId(),type:'expense',category:'Plomberie',amount:400000,description:'Tuyaux PVC + raccords — Lot 3',date:'2026-06-10',siteName:'',notes:''},
-    {id:genId(),type:'expense',category:'Transport',amount:350000,description:'Fret livraison — Zone Ouest',date:'2026-06-14',siteName:'',notes:'Transport Man'},
-    {id:genId(),type:'expense',category:'Main d\'œuvre',amount:2100000,description:'Salaires ouvriers — Mois de juin',date:'2026-06-28',siteName:'',notes:'8 ouvriers + chef équipe'}
-  ]};
-  // Assign managers to sites
-  const managers=APP.members.filter(m=>m.role==='Chef d\'équipe'||m.role==='Maçon');
-  APP.sites.forEach((s,i)=>{s.managerId=managers[i%managers.length].id});
-  // Quick logistics seeding
-  const fournisseurs=['CIMAF','SOMACO','Briqueterie d\'Abidjan','Matériaux Côte Ouest','Quincaillerie Centrale'];
-  const materiaux=['Ciment','Barres fer N°8','Briques 12 creuses','Tôles','Tuyaux PVC 110'];
-  const unites=['sacs','barres','briques','feuilles','mètres'];
-  const quantites=[50,30,500,20,50];
-  APP.logistics=[
-    {fournisseur:'CIMAF',materiel:'Ciment',quantite:50,unite:'sacs',siteId:APP.sites[0].id,siteName:APP.sites[0].name,dateDepart:'2026-06-20',dateReceptionTpe:'2026-06-22',dateReceptionFinale:'2026-06-22',quantiteRecue:50,photo:'',statut:'reception',notes:'Livré complet',createdAt:'2026-06-20T08:00:00.000Z'},
-    {fournisseur:'SOMACO',materiel:'Barres fer N°8',quantite:30,unite:'barres',siteId:APP.sites[2].id,siteName:APP.sites[2].name,dateDepart:'2026-06-23',dateReceptionTpe:'2026-06-25',dateReceptionFinale:'',quantiteRecue:0,photo:'',statut:'tpe_confirme',notes:'',createdAt:'2026-06-23T09:00:00.000Z'},
-    {fournisseur:'Briqueterie d\'Abidjan',materiel:'Briques 12 creuses',quantite:500,unite:'briques',siteId:APP.sites[4].id,siteName:APP.sites[4].name,dateDepart:'2026-06-25',dateReceptionTpe:'',dateReceptionFinale:'',quantiteRecue:0,photo:'',statut:'annonce',notes:'Livraison prévue demain',createdAt:'2026-06-25T10:00:00.000Z'},
-    {fournisseur:'Matériaux Côte Ouest',materiel:'Tôles',quantite:20,unite:'feuilles',siteId:APP.sites[6].id,siteName:APP.sites[6].name,dateDepart:'2026-06-18',dateReceptionTpe:'2026-06-19',dateReceptionFinale:'2026-06-19',quantiteRecue:18,photo:'',statut:'reception',notes:'2 tôles endommagées',createdAt:'2026-06-18T07:30:00.000Z'},
-    {fournisseur:'Quincaillerie Centrale',materiel:'Tuyaux PVC 110',quantite:50,unite:'mètres',siteId:APP.sites[8].id,siteName:APP.sites[8].name,dateDepart:'2026-06-26',dateReceptionTpe:'',dateReceptionFinale:'',quantiteRecue:0,photo:'',statut:'annonce',notes:'',createdAt:'2026-06-26T11:00:00.000Z'},
-  ].map(e=>({id:genId(),...e}));
+  APP.sites=[];
+  APP.members=[];
+  APP.reports=[];
+  APP.finances={budget:0,entries:[]};
+  APP.logistics=[];
+  APP.partners=[];
+  APP.devisPerLatrine={prixLatrine:0,marge1Base:null,materials:[]};
   saveData(APP);
-  console.log('✅ Données de démonstration chargées — 11 sites, 102 latrines');
+  console.log('✅ Données initialisées — prêt à démarrer');
 }
 
 // ── UX Features ──

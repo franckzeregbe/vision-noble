@@ -203,7 +203,7 @@
       <div class="section-header">
         <h2>🚚 Logistique — Suivi des livraisons</h2>
         <div style="display:flex;gap:.4rem;flex-wrap:wrap;align-items:center">
-          <span style="font-size:.72rem;color:var(--text-muted);background:var(--bg-input);padding:.25rem .6rem;border-radius:20px">👤 Franck ZEREGBE</span>
+          <span style="font-size:.72rem;color:var(--text-muted);background:var(--bg-input);padding:.25rem .6rem;border-radius:20px">👤 Responsable Logistique</span>
           <button class="btn-secondary" onclick="openLogisticsFilter()">🔍 Filtrer</button>
           <button class="btn-secondary" onclick="exportLogisticsPDF()">📄 Exporter PDF</button>
           <button class="btn-primary" onclick="openLogisticsModal()">+ Nouvelle expédition</button>
@@ -396,11 +396,11 @@
     <div class="form-group"><label>Nom du partenaire *</label><input type="text" id="partner-name" placeholder="Ex : Fondation Aga Khan"></div>
     <div class="form-group"><label>Contact / Email</label><input type="text" id="partner-contact" placeholder="contact@exemple.org"></div>
     <div style="display:flex;gap:.8rem;flex-wrap:wrap">
-      <div class="form-group" style="flex:1"><label>Latrines financées *</label><input type="number" id="partner-latrines" min="1" value="3" oninput="calcPartnerTotals()"></div>
-      <div class="form-group" style="flex:1"><label>Prix unitaire (FCFA)</label><input type="number" id="partner-price" min="0" step="1000" value="325000" oninput="calcPartnerTotals()"></div>
+      <div class="form-group" style="flex:1"><label>Latrines financées *</label><input type="number" id="partner-latrines" min="1" value="1" oninput="calcPartnerTotals()"></div>
+      <div class="form-group" style="flex:1"><label>Prix unitaire (FCFA)</label><input type="number" id="partner-price" min="0" step="1000" placeholder="Ex : 325000" oninput="calcPartnerTotals()"></div>
     </div>
     <div style="display:flex;gap:.8rem;flex-wrap:wrap">
-      <div class="form-group" style="flex:1"><label>Avance (%)</label><input type="number" id="partner-advance-pct" min="0" max="100" value="50" oninput="calcPartnerTotals()"></div>
+      <div class="form-group" style="flex:1"><label>Avance (%)</label><input type="number" id="partner-advance-pct" min="0" max="100" value="0" oninput="calcPartnerTotals()"></div>
       <div class="form-group" style="flex:1"><label>Avance reçue (FCFA)</label><input type="number" id="partner-advance-received" min="0" step="1000" value="0"></div>
     </div>
     <div style="background:var(--bg-input);border-radius:var(--radius-sm);padding:.7rem .9rem;margin-bottom:1rem">
@@ -468,8 +468,8 @@
     <input type="hidden" id="project-edit-id">
     <div class="form-group"><label>Nom du projet *</label><input type="text" id="proj-name" placeholder="Ex : Latrines Zone Nord"></div>
     <div style="display:flex;gap:.8rem">
-      <div class="form-group" style="flex:1"><label>Total latrines</label><input type="number" id="proj-total" min="1" max="5000" value="102"></div>
-      <div class="form-group" style="flex:1"><label>Durée (mois)</label><input type="number" id="proj-months" min="1" max="36" value="7"></div>
+      <div class="form-group" style="flex:1"><label>Total latrines</label><input type="number" id="proj-total" min="1" max="5000" value="1"></div>
+      <div class="form-group" style="flex:1"><label>Durée (mois)</label><input type="number" id="proj-months" min="1" max="36" value="1"></div>
     </div>
     <div class="form-group"><label>Responsable</label><input type="text" id="proj-owner" placeholder="Ex : M. Diallo"></div>
     <label class="import-zone">
