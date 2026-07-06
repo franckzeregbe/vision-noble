@@ -19,35 +19,7 @@ function switchTab(tabName,btn){
   if(tab)tab.classList.add('active');
   if(btn)btn.classList.add('active');
 
-  // Show/hide sub-nav
-  const subNav=document.getElementById('sub-nav');
-  if(tabName==='chantiers'||tabName==='appro'){
-    subNav.style.display='flex';
-    subNav.setAttribute('data-parent',tabName);
-  }else{
-    subNav.style.display='none';
-  }
   renderAll();
-  // Auto-activate first sub-tab in sub-nav (after renderAll populates it)
-  if(tabName==='chantiers'||tabName==='appro'){
-    const firstSubBtn=subNav.querySelector('.sub-nav-btn');
-    const activeSubBtn=subNav.querySelector('.sub-nav-btn.active');
-    if(!activeSubBtn&&firstSubBtn)firstSubBtn.click();
-  }
-}
-
-function switchSubTab(subTabName,btn){
-  const subNav=document.getElementById('sub-nav');
-  const parent=subNav.getAttribute('data-parent')||'chantiers';
-  if(btn&&btn.classList.contains('active'))return;
-  const parentSection=document.getElementById('tab-'+parent);
-  parentSection.querySelectorAll('.sub-tab-content').forEach(t=>t.classList.remove('active'));
-  const target=document.getElementById('subtab-'+parent+'-'+subTabName);
-  if(target)target.classList.add('active');
-  subNav.querySelectorAll('.sub-nav-btn').forEach(b=>b.classList.remove('active'));
-  if(btn)btn.classList.add('active');
-  renderAll();
-  if(btn)btn.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
 }
 
 function updateHeaderDate(){
@@ -74,38 +46,13 @@ function renderAll(){
   renderDashboard();
   renderSites();
   renderTeam();
-  renderMaterials();
+
   renderPlanning();
   renderReports();
   renderFinances();
   renderPartners();
   renderMargins();
   renderLogistics();
-  renderSubNav();
-}
-
-// ── Sub-navigation ──
-let _lastSubNavParent='';
-function renderSubNav(){
-  const subNav=document.getElementById('sub-nav');
-  if(!subNav)return;
-  const parent=subNav.getAttribute('data-parent')||'';
-  // Skip rebuild if still same parent (buttons just need class toggling, handled by switchSubTab)
-  if(parent===_lastSubNavParent&&subNav.children.length>0)return;
-  _lastSubNavParent=parent;
-  const activeSub=subNav.querySelector('.sub-nav-btn.active');
-  const activeSubTab=activeSub?activeSub.getAttribute('data-subtab'):'';
-
-  if(parent==='chantiers'){
-    subNav.innerHTML=
-      '<button class="sub-nav-btn'+(activeSubTab==='sites'?' active':'')+'" data-subtab="sites" onclick="switchSubTab(\'sites\',this)"><span class="sub-nav-icon">📍</span><span class="sub-nav-label">Sites</span></button>'+
-      '<button class="sub-nav-btn'+(activeSubTab==='planning'?' active':'')+'" data-subtab="planning" onclick="switchSubTab(\'planning\',this)"><span class="sub-nav-icon">📅</span><span class="sub-nav-label">Planning</span></button>'+
-      '<button class="sub-nav-btn'+(activeSubTab==='reports'?' active':'')+'" data-subtab="reports" onclick="switchSubTab(\'reports\',this)"><span class="sub-nav-icon">📋</span><span class="sub-nav-label">Journal</span></button>';
-  }else if(parent==='appro'){
-    subNav.innerHTML=
-      '<button class="sub-nav-btn'+(activeSubTab==='materials'?' active':'')+'" data-subtab="materials" onclick="switchSubTab(\'materials\',this)"><span class="sub-nav-icon">📦</span><span class="sub-nav-label">Matériaux</span></button>'+
-      '<button class="sub-nav-btn'+(activeSubTab==='logistics'?' active':'')+'" data-subtab="logistics" onclick="switchSubTab(\'logistics\',this)"><span class="sub-nav-icon">🚚</span><span class="sub-nav-label">Logistique</span></button>';
-  }
 }
 
 // ── Project dropdown ──
@@ -269,15 +216,25 @@ function renderDashboard(){
   document.getElementById('target-info').textContent=
     'Pour '+total+' latrines en '+APP.project.months+' mois → '+target+' latrines/mois minimum.';
 
+  // Partner advance progress
+  const advanceData=getMarginData();
+  const advanceEl=document.getElementById('advance-received');
+  const advanceInfoEl=document.getElementById('advance-info');
+  if(advanceEl)advanceEl.textContent=formatCurrency(advanceData.revenue);
+  if(advanceInfoEl){
+    if(advanceData.revenue>0){
+      const gap=advanceData.expectedRevenue-advanceData.revenue;
+      if(gap<=0)advanceInfoEl.innerHTML='✅ Atteint ! <strong>'+formatCurrency(advanceData.revenue)+'</strong> reçu sur '+formatCurrency(advanceData.expectedRevenue)+' attendu.';
+      else advanceInfoEl.innerHTML='⚠️ <strong>'+formatCurrency(advanceData.revenue)+'</strong> reçu sur '+formatCurrency(advanceData.expectedRevenue)+' attendu (sem. '+(advanceData.weeksSinceStart)+'). Déficit : <strong>'+formatCurrency(gap)+'</strong>';
+    }else{
+      advanceInfoEl.textContent='Aucune avance enregistrée. Ajoutez un partenaire et enregistrez un paiement.';
+    }
+  }
+
   // Speed info
   const speedInfo=document.getElementById('speed-info');
   if(speedPerMonth>0){
-    if(speedPerMonth>=target){
-      speedInfo.innerHTML='✅ Rythme excellent ! <strong>'+speedPerMonth.toFixed(1)+'</strong> latrines/mois.';
-    }else{
-      const deficit=target-speedPerMonth;
-      speedInfo.innerHTML='⚠️ <strong>'+speedPerMonth.toFixed(1)+'</strong>/mois actuel — il faut <strong>'+target+'</strong>/mois. <strong>+'+deficit.toFixed(1)+'</strong> nécessaires.';
-    }
+    speedInfo.innerHTML='✅ <strong>'+speedPerMonth.toFixed(1)+'</strong> latrines/mois.';
   }else{
     speedInfo.textContent='Commencez à enregistrer les latrines terminées.';
   }
@@ -460,60 +417,6 @@ function renderTeam(){
 
 
 
-
-
-// ── Materials ──
-function renderMaterials(){
-  const wrap=document.getElementById('materials-table-wrap');
-  const calcCount=parseInt(document.getElementById('mat-calc-count')?.value)||1;
-  const categories={};
-  (APP.materialsPerLatrine||[]).forEach(mat=>{
-    if(!categories[mat.category])categories[mat.category]=[];
-    categories[mat.category].push(mat);
-  });
-  const catIcons={'Maçonnerie':'🧱','Fondation':'🏗️','Interface Satopan':'🚽','Superstructure':'🧱','Toiture':'🏠','Plomberie':'🔧','Menuiserie':'🚪','Divers':'📎','Charpente & Toiture':'🏠','Double Fosses':'🕳️','WC':'🚽','Transport':'🚚',"Main d'œuvre":'👷','Sable':'🪨','Ciment':'🧱'};
-  let html='<div class="materials-accordion">';
-  Object.entries(categories).forEach(([cat,mats])=>{
-    const icon=catIcons[cat]||'📦';
-    const catTotal=mats.reduce((sum,m)=>sum+(m.price*m.qty*calcCount),0);
-    html+='<details class="mat-cat">'+
-      '<summary class="mat-cat-header">'+
-        '<span class="mat-cat-title"><span class="mat-cat-icon">'+icon+'</span>'+escapeHtml(cat)+'</span>'+
-        '<span class="mat-cat-meta">'+mats.length+' article(s) · '+formatCurrency(catTotal)+'</span>'+
-      '</summary>'+
-      '<div class="mat-cat-body">'+
-      '<table class="materials-table"><thead><tr>'+
-        '<th>Matériau</th>'+
-        '<th style="text-align:right">Qté / 1</th>'+
-        '<th style="text-align:right">Qté × '+calcCount+'</th>'+
-        '<th style="text-align:right">Unité</th>'+
-        '<th style="text-align:right"> Prix</th></tr></thead><tbody>';
-    mats.forEach(mat=>{
-      const totalQty=mat.qty*calcCount;
-      html+='<tr>'+
-        '<td class="mat-item-name">'+escapeHtml(mat.name)+'</td>'+
-        '<td class="mat-item-qty">'+formatNumber(mat.qty)+'</td>'+
-        '<td class="mat-item-qty">'+formatNumber(totalQty)+'</td>'+
-        '<td class="mat-item-unit">'+mat.unit+'</td>'+
-        '<td class="mat-item-price">'+formatCurrency(mat.price)+'</td></tr>';
-    });
-    html+='</tbody></table></div></details>';
-  });
-  html+='</div>';
-  wrap.innerHTML=html;
-  const el=document.getElementById('mat-calc-total');
-  if(el)el.innerHTML='<span>✓</span> '+calcCount+' latrine(s) · '+(APP.materialsPerLatrine||[]).length+' matériaux';
-  const toggleBtn=document.getElementById('mat-toggle-all');
-  if(toggleBtn)toggleBtn.textContent='📂 Tout ouvrir';
-}
-
-function toggleAllMaterials(){
-  const details=document.querySelectorAll('.mat-cat');
-  const allOpen=Array.from(details).every(d=>d.open);
-  details.forEach(d=>{d.open=!allOpen});
-  const btn=document.getElementById('mat-toggle-all');
-  if(btn)btn.textContent=allOpen?'📂 Tout ouvrir':'📂 Tout fermer';
-}
 
 
 // ── Planning ──
@@ -943,6 +846,8 @@ function renderLogisticsList(){
 }
 
 function logistiqueTimeline(statut,depart,tpe,finale){
+  const icons=['📤','📦','✅'];
+  if(statut==='annule')return '<div class="logistics-timeline"><span style="color:var(--red)">❌ Expédition annulée</span></div>';
   const steps=[
     {key:'annonce',label:'Départ',date:depart},
     {key:'tpe_confirme',label:'TPE',date:tpe},
@@ -951,10 +856,11 @@ function logistiqueTimeline(statut,depart,tpe,finale){
   let current=0;
   if(statut==='tpe_confirme')current=1;
   else if(statut==='reception')current=2;
-  else if(statut==='annule')return '<div class="logistics-timeline"><span style="color:var(--red)">❌ Expédition annulée</span></div>';
   return '<div class="logistics-timeline">'+
     steps.map((s,i)=>{
-      return '<span class="logistics-timeline-step '+cls+'">'+icons[i]+' '+s.label+(dateStr?' '+dateStr:'')+'</span>'+
+      const cls=i<current?'done':(i===current?'active':'pending');
+      const dateStr=s.date?' '+formatDate(s.date):'';
+      return '<span class="logistics-timeline-step '+cls+'">'+icons[i]+' '+s.label+dateStr+'</span>'+
         (i<steps.length-1?'<span class="logistics-timeline-arrow">→</span>':'');
     }).join('')+
   '</div>';
@@ -1014,6 +920,170 @@ function exportLogisticsPDF(){
     '</tr></thead><tbody>'+rows+'</tbody></table>';
 
   printOrShare(title, content, 'rapport_logistique_'+(siteFilterName||'tous'));
+}
+
+// ── Export PDF ──
+
+function exportFinancePDF(){
+  const entries=APP.finances.entries||[];
+  if(!entries.length){showToast('Aucune transaction a exporter.');return}
+  let filtered=entries;
+  if(FINANCE_FILTER!=='all')filtered=filtered.filter(e=>e.type===FINANCE_FILTER);
+  const search=(document.getElementById('finance-search')?.value||'').toLowerCase();
+  if(search)filtered=filtered.filter(e=>(e.description||'').toLowerCase().includes(search)||(e.category||'').toLowerCase().includes(search));
+  const sorted=filtered.slice().sort((a,b)=>new Date(b.date||0)-new Date(a.date||0));
+  const {totalIncome,totalExpense,balance}=getFinanceTotals();
+  const partners=APP.partners||[];
+  const totalFinanced=partners.reduce((s,p)=>s+(p.totalAmount||0),0);
+  const totalAvance=partners.reduce((s,p)=>s+(p.advanceReceived||0),0);
+
+  let rows='';
+  sorted.forEach(t=>{
+    const typeLabel=t.type==='income'?'Revenu':'Dépense';
+    const sign=t.type==='income'?'+':'−';
+    rows+='<tr>'+
+      '<td>'+formatDate(t.date)+'</td>'+
+      '<td>'+escapeHtml(typeLabel)+'</td>'+
+      '<td>'+escapeHtml(t.category)+'</td>'+
+      '<td style="text-align:right">'+sign+' '+formatCurrency(t.amount)+'</td>'+
+      '<td>'+escapeHtml(t.description||'')+'</td>'+
+    '</tr>';
+  });
+
+  const typeFilterLabel=FINANCE_FILTER!=='all'?(FINANCE_FILTER==='income'?' — Revenus':' — Dépenses'):'';
+  const title='Rapport Financier'+typeFilterLabel;
+  const content=
+    '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:18px">'+
+      '<div class="report-card" style="text-align:center;margin:0">'+
+        '<div style="font-size:11px;color:#6B7688">Total Revenus</div>'+
+        '<div style="font-size:18px;font-weight:700;color:#27AE60">'+formatCurrency(totalIncome)+'</div></div>'+
+      '<div class="report-card" style="text-align:center;margin:0">'+
+        '<div style="font-size:11px;color:#6B7688">Total Dépenses</div>'+
+        '<div style="font-size:18px;font-weight:700;color:#E74C3C">'+formatCurrency(totalExpense)+'</div></div>'+
+      '<div class="report-card" style="text-align:center;margin:0">'+
+        '<div style="font-size:11px;color:#6B7688">Solde</div>'+
+        '<div style="font-size:18px;font-weight:700;color:'+(balance>=0?'#2D8A56':'#E74C3C')+'">'+formatCurrency(balance)+'</div></div>'+
+    '</div>'+
+    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px">'+
+      '<div class="report-card" style="text-align:center;margin:0">'+
+        '<div style="font-size:11px;color:#6B7688">Total financé (partenaires)</div>'+
+        '<div style="font-size:15px;font-weight:600">'+formatCurrency(totalFinanced)+'</div></div>'+
+      '<div class="report-card" style="text-align:center;margin:0">'+
+        '<div style="font-size:11px;color:#6B7688">Avances reçues</div>'+
+        '<div style="font-size:15px;font-weight:600">'+formatCurrency(totalAvance)+'</div></div>'+
+    '</div>'+
+    '<p style="font-size:13px;color:#6B7688;margin-bottom:8px"><strong>'+sorted.length+'</strong> transaction(s)</p>'+
+    '<table><thead><tr>'+
+      '<th>Date</th><th>Type</th><th>Catégorie</th><th style="text-align:right">Montant</th><th>Description</th>'+
+    '</tr></thead><tbody>'+rows+'</tbody></table>';
+  printOrShare(title, content, 'rapport_financier');
+}
+
+function exportPartnerPDF(){
+  const partners=APP.partners||[];
+  if(!partners.length){showToast('Aucun partenaire a exporter.');return}
+  const totalFinanced=partners.reduce((s,p)=>s+(p.latrineCount||0)*(p.pricePerLatrine||0),0);
+  const totalAdvance=partners.reduce((s,p)=>s+(p.advanceReceived||0),0);
+  const totalBalance=totalFinanced-totalAdvance;
+
+  let cards='';
+  partners.forEach(p=>{
+    const total=(p.latrineCount||0)*(p.pricePerLatrine||0);
+    const advanceReceived=p.advanceReceived||0;
+    const balance=total-advanceReceived;
+    const pct=total>0?Math.round((advanceReceived/total)*100):0;
+    const siteLinks=(p.siteIds||[]).map(sid=>{
+      const s=APP.sites.find(x=>x.id===sid);
+      return s?escapeHtml(s.name):'';
+    }).filter(Boolean).join(', ');
+
+    let paymentsHtml='';
+    if(p.payments&&p.payments.length){
+      paymentsHtml='<h4 style="font-size:12px;color:#6B7688;margin:8px 0 4px">Paiements</h4>'+
+        '<table><thead><tr><th>Date</th><th style="text-align:right">Montant</th></tr></thead><tbody>'+
+        p.payments.map(pay=>'<tr><td>'+formatDate(pay.date)+'</td><td style="text-align:right">'+formatCurrency(pay.amount)+'</td></tr>').join('')+
+        '</tbody></table>';
+    }
+
+    cards+='<div class="report-card">'+
+      '<div class="rc-header">'+
+        '<div style="display:flex;justify-content:space-between;flex-wrap:wrap">'+
+          '<div><span class="rc-date">'+escapeHtml(p.name)+'</span></div>'+
+          (p.contact?'<span class="rc-site">'+escapeHtml(p.contact)+'</span>':'')+
+        '</div>'+
+      '</div>'+
+      '<div class="report-stats">'+
+        '<span>📦 <strong>'+p.latrineCount+'</strong> latrine(s)</span>'+
+        '<span>💰 <strong>'+formatCurrency(total)+'</strong></span>'+
+        '<span>📤 Avance reçue : <strong>'+formatCurrency(advanceReceived)+'</strong></span>'+
+        '<span>📋 Solde : <strong>'+formatCurrency(balance)+'</strong></span>'+
+        '<span>📊 <strong>'+pct+'%</strong> reçu</span>'+
+      '</div>'+
+      (siteLinks?'<div style="font-size:12px;color:#5A8FC4;margin-top:4px">📍 Sites : '+siteLinks+'</div>':'')+
+      paymentsHtml+
+    '</div>';
+  });
+
+  const title='Rapport Partenaires — Financement';
+  const content=
+    '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:18px">'+
+      '<div class="report-card" style="text-align:center;margin:0">'+
+        '<div style="font-size:11px;color:#6B7688">Total financé</div>'+
+        '<div style="font-size:18px;font-weight:700;color:#2D8A56">'+formatCurrency(totalFinanced)+'</div></div>'+
+      '<div class="report-card" style="text-align:center;margin:0">'+
+        '<div style="font-size:11px;color:#6B7688">Avances reçues</div>'+
+        '<div style="font-size:18px;font-weight:700;color:#2F5A82">'+formatCurrency(totalAdvance)+'</div></div>'+
+      '<div class="report-card" style="text-align:center;margin:0">'+
+        '<div style="font-size:11px;color:#6B7688">Solde à recevoir</div>'+
+        '<div style="font-size:18px;font-weight:700;color:#8E44AD">'+formatCurrency(totalBalance)+'</div></div>'+
+    '</div>'+
+    '<p style="font-size:13px;color:#6B7688;margin-bottom:8px"><strong>'+partners.length+'</strong> partenaire(s)</p>'+
+    cards;
+  printOrShare(title, content, 'rapport_partenaires');
+}
+
+function exportDashboardPDF(){
+  const completed=getTotalCompleted();
+  const total=APP.project.totalLatrines;
+  const remaining=total-completed;
+  const percent=total>0?Math.round((completed/total)*100):0;
+  const siteCount=APP.sites.length;
+
+  let sitesHtml='';
+  if(APP.sites.length){
+    sitesHtml='<h3 style="font-size:14px;margin:14px 0 6px">📍 Avancement par site</h3>'+
+      '<table><thead><tr><th>Site</th><th style="text-align:center">Terminées</th><th style="text-align:center">Total</th><th style="text-align:center">%</th></tr></thead><tbody>'+
+      APP.sites.map(site=>{
+        const latrines=site.latrines||[];
+        const done=latrines.filter(l=>l.status==='termine').length;
+        const pct=latrines.length>0?Math.round((done/latrines.length)*100):0;
+        return '<tr><td>'+escapeHtml(site.name)+'</td>'+
+          '<td style="text-align:center">'+done+'</td>'+
+          '<td style="text-align:center">'+latrines.length+'</td>'+
+          '<td style="text-align:center">'+pct+'%</td></tr>';
+      }).join('')+
+      '</tbody></table>';
+  }
+
+  const title='Tableau de Bord — VISION NOBLE';
+  const content=
+    '<div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin-bottom:18px">'+
+      '<div class="report-card" style="text-align:center;margin:0">'+
+        '<div style="font-size:11px;color:#6B7688">Terminées</div>'+
+        '<div style="font-size:18px;font-weight:700;color:#27AE60">'+completed+'/'+total+'</div></div>'+
+      '<div class="report-card" style="text-align:center;margin:0">'+
+        '<div style="font-size:11px;color:#6B7688">Avancement</div>'+
+        '<div style="font-size:18px;font-weight:700;color:#2D8A56">'+percent+'%</div></div>'+
+      '<div class="report-card" style="text-align:center;margin:0">'+
+        '<div style="font-size:11px;color:#6B7688">Restantes</div>'+
+        '<div style="font-size:18px;font-weight:700;color:#D4A055">'+remaining+'</div></div>'+
+      '<div class="report-card" style="text-align:center;margin:0">'+
+        '<div style="font-size:11px;color:#6B7688">Sites</div>'+
+        '<div style="font-size:18px;font-weight:700;color:#8E44AD">'+siteCount+'</div></div>'+
+    '</div>'+
+    sitesHtml+
+    '<p style="font-size:12px;color:#999;margin-top:16px;font-style:italic">Les graphiques (Chart.js) ne sont pas inclus dans l\'export PDF.</p>';
+  printOrShare(title, content, 'tableau_de_bord');
 }
 
 // ── Finances ──
@@ -1213,7 +1283,7 @@ function renderFinanceSummary(){
     '<div class="finance-card gradient-green" style="cursor:pointer" onclick="openTransactionModal(null,\'income\')" title="Ajouter un revenu"><div class="card-bg"></div><div class="finance-card-label">Revenus</div><div class="finance-card-value">'+formatCurrency(totalIncome)+'</div></div>'+
     '<div class="finance-card gradient-red" style="cursor:pointer" onclick="openTransactionModal(null,\'expense\')" title="Ajouter une dépense"><div class="card-bg"></div><div class="finance-card-label">Dépenses</div><div class="finance-card-value">'+formatCurrency(totalExpense)+'</div></div>'+
     '<div class="finance-card" style="background:var(--bg-card);border:1px solid var(--border-light)"><div class="finance-card-label">Solde</div><div class="finance-card-value neutral">'+formatCurrency(balance)+'</div></div>'+
-    '<div class="finance-card gradient-teal" style="cursor:pointer" onclick="editTotalLatrines()" title="Cliquer pour modifier"><div class="card-bg"></div><div class="finance-card-label">Latrines ✏️</div><div class="finance-card-value">'+totalLatrines+'</div></div>';
+     '<div class="finance-card gradient-teal" style="cursor:pointer" onclick="editTotalLatrines()" title="Cliquer pour modifier"><div class="card-bg"></div><div class="finance-card-label">Latrines ✏️</div><div class="finance-card-value">'+totalLatrines+'</div></div>';
 }
 
 function renderFinanceCategories(){
@@ -1320,15 +1390,15 @@ function renderPartners(){
 
     html+='<div class="partner-card">'+
       '<div class="partner-header">'+
-        '<div><div class="partner-name">'+escapeHtml(p.name)+'</div>'+
-        (p.contact?'<div class="partner-contact">'+escapeHtml(p.contact)+'</div>':'')+'</div>'+
+        '<div><div class="partner-name" onclick="inlineEditPartner(\''+escapeAttr(p.id)+'\',\'name\',this)">'+escapeHtml(p.name)+'</div>'+
+        (p.contact?'<div class="partner-contact" onclick="inlineEditPartner(\''+escapeAttr(p.id)+'\',\'contact\',this)">'+escapeHtml(p.contact)+'</div>':'')+'</div>'+
         '<span class="partner-badge '+badgeClass+'">'+badgeText+'</span>'+
       '</div>'+
       '<div class="partner-details">'+
-        '<span>📦 <strong>'+p.latrineCount+'</strong> latrine(s)</span>'+
+        '<span>📦 <span class="ie-field" onclick="inlineEditPartner(\''+escapeAttr(p.id)+'\',\'latrineCount\',this)"><strong>'+p.latrineCount+'</strong></span> latrine(s)</span>'+
         '<span>💰 <strong>'+formatCurrency(total)+'</strong></span>'+
         '<span>📤 Avance due : <strong>'+formatCurrency(advanceDue)+'</strong></span>'+
-        '<span>✅ Reçu : <strong>'+formatCurrency(advanceReceived)+'</strong></span>'+
+        '<span>✅ Reçu : <span class="ie-field" onclick="inlineEditPartner(\''+escapeAttr(p.id)+'\',\'advanceReceived\',this)"><strong>'+formatCurrency(advanceReceived)+'</strong></span></span>'+
         '<span>📋 Solde : <strong>'+formatCurrency(balance)+'</strong></span>'+
       '</div>'+
       '<div class="partner-progress">'+
@@ -1338,7 +1408,6 @@ function renderPartners(){
       (siteLinks?'<div class="partner-sites-list">📍 Sites : '+siteLinks+'</div>':'')+
       (p.payments&&p.payments.length?'<div class="partner-payments">'+p.payments.map(pay=>'<span class="partner-pay-item">📤 <strong>'+formatCurrency(pay.amount)+'</strong> <span class="partner-pay-date">'+formatDate(pay.date)+'</span></span>').join('')+'</div>':'')+
       '<div class="partner-actions">'+
-        '<button class="act-edit" onclick="openPartnerModal(\''+escapeAttr(p.id)+'\')" title="Modifier">✎</button>'+
         '<button class="act-add" onclick="recordPartnerPayment(\''+escapeAttr(p.id)+'\')" title="Enregistrer un paiement">📤</button>'+
         '<button class="act-del" onclick="deletePartner(\''+escapeAttr(p.id)+'\')" title="Supprimer">✕</button>'+
       '</div>'+
@@ -1346,6 +1415,48 @@ function renderPartners(){
   });
 
   el.innerHTML=html;
+}
+
+function inlineEditPartner(id,field,el){
+  const p=APP.partners.find(x=>x.id===id);
+  if(!p)return;
+  const current=String(p[field]!==undefined?p[field]:'');
+  const isNum=['latrineCount','advanceReceived'].includes(field);
+  const input=document.createElement('input');
+  input.type='text';
+  input.value=current;
+  input.className='ie-input';
+  input.style.width=Math.max(current.length*9,60)+'px';
+  el.innerHTML='';
+  el.appendChild(input);
+  input.focus();
+  input.select();
+  const save=()=>{
+    let val=input.value.trim();
+    if(isNum){
+      val=parseFloat(val)||0;
+      if(val<0)val=0;
+    }else if(!val){
+      showToast('Valeur invalide.','warning');
+      renderPartners();
+      return;
+    }
+    p[field]=val;
+    if(field==='latrineCount'||field==='advanceReceived'){
+      p.totalAmount=(p.latrineCount||0)*(p.pricePerLatrine||0);
+      if(field==='advanceReceived'){
+        const oldAmt=parseFloat(current)||0;
+        const diff=val-oldAmt;
+        if(diff!==0)addPartnerIncomeTransaction(p.name,diff,p.id);
+      }
+    }
+    saveData(APP);
+    renderPartners();
+    renderFinances();
+    renderMargins();
+  };
+  input.onblur=save;
+  input.onkeydown=(e)=>{if(e.key==='Enter'){e.preventDefault();input.blur()}else if(e.key==='Escape'){renderPartners()}};
 }
 
 
@@ -1420,9 +1531,6 @@ function renderMargins(){
   if(!el)return;
   const data=getMarginData();
   const weekly=getWeeklyMarginData();
-
-  const targetLabel=document.getElementById('marges-target-label');
-  if(targetLabel)targetLabel.textContent='🎯 Cible hebdo : '+formatCurrency(data.weeklyTarget);
 
   let html='';
 
@@ -1542,7 +1650,7 @@ function toggleNotifications(){
     return;
   }
   panel.innerHTML='<div class="notif-panel-header">Alertes ('+alerts.length+')</div><div class="notif-panel-list">'+
-    alerts.map(a=>'<div class="notif-item" onclick="switchTab(\'appro\',document.querySelector(\'[data-tab=appro]\'));setTimeout(()=>{const btn=document.querySelector(\'#sub-nav .sub-nav-btn[data-subtab=logistics]\');if(btn)btn.click()},50);document.getElementById(\'notif-panel\').style.display=\'none\'">'+
+    alerts.map(a=>'<div class="notif-item" onclick="switchTab(\'logistics\',document.querySelector(\'[data-tab=logistics]\'));document.getElementById(\'notif-panel\').style.display=\'none\'">'+
       '<span class="notif-item-icon">'+a.icon+'</span>'+
       '<span class="notif-item-text">'+a.text+'</span>'+
     '</div>').join('')+'</div>';
@@ -1564,7 +1672,7 @@ function handleGlobalSearch(val){
   // Sites → Chantiers > Sites
   (APP.sites||[]).forEach(s=>{
     if(s.name.toLowerCase().includes(q)||(s.address||'').toLowerCase().includes(q))
-      hits.push({icon:'📍',text:s.name,meta:s.address||s.latrines.length+' latrines',action:'switchTab(\'chantiers\',document.querySelector(\'[data-tab=chantiers]\'));setTimeout(()=>{const btn=document.querySelector(\'#sub-nav .sub-nav-btn[data-subtab=sites]\');if(btn)btn.click()},50)'});
+      hits.push({icon:'📍',text:s.name,meta:s.address||s.latrines.length+' latrines',action:'switchTab(\'chantiers\',document.querySelector(\'[data-tab=chantiers]\'))'});
     (s.latrines||[]).forEach(l=>{
       if((l.number||'').toLowerCase().includes(q)||(l.notes||'').toLowerCase().includes(q))
         hits.push({icon:'🚽',text:l.number+' — '+s.name,meta:l.status,tag:'latrine',siteId:s.id,latrineId:l.id});
@@ -1578,12 +1686,12 @@ function handleGlobalSearch(val){
   // Reports → Chantiers > Journal
   (APP.reports||[]).forEach(r=>{
     if((r.siteName||'').toLowerCase().includes(q)||(r.notes||'').toLowerCase().includes(q)||(r.tasks||'').toLowerCase().includes(q)||(r.issues||'').toLowerCase().includes(q))
-      hits.push({icon:'📋',text:'Journal — '+r.siteName,meta:formatDate(r.date),action:'switchTab(\'chantiers\',document.querySelector(\'[data-tab=chantiers]\'));setTimeout(()=>{const btn=document.querySelector(\'#sub-nav .sub-nav-btn[data-subtab=reports]\');if(btn)btn.click()},50)'});
+      hits.push({icon:'📋',text:'Journal — '+r.siteName,meta:formatDate(r.date),action:'switchTab(\'reports\',document.querySelector(\'[data-tab=reports]\'))'});
   });
   // Logistics → Appro > Logistique
   (APP.logistics||[]).forEach(e=>{
     if(e.fournisseur.toLowerCase().includes(q)||e.materiel.toLowerCase().includes(q))
-      hits.push({icon:'🚚',text:e.fournisseur+' — '+e.materiel,meta:e.quantite+' '+e.unite,action:'switchTab(\'appro\',document.querySelector(\'[data-tab=appro]\'));setTimeout(()=>{const btn=document.querySelector(\'#sub-nav .sub-nav-btn[data-subtab=logistics]\');if(btn)btn.click()},50)'});
+      hits.push({icon:'🚚',text:e.fournisseur+' — '+e.materiel,meta:e.quantite+' '+e.unite,action:'switchTab(\'logistics\',document.querySelector(\'[data-tab=logistics]\'))'});
   });
   // Finances
   (APP.finances?.entries||[]).forEach(t=>{
@@ -1771,6 +1879,9 @@ function init(){
   if(!APP.finances)APP.finances={budget:0,entries:[]};
   if(!APP.finances.entries)APP.finances.entries=[];
   if(!APP.logistics)APP.logistics=[];
+  if(!APP.partners)APP.partners=[];
+  if(!APP.reports)APP.reports=[];
+  if(!APP.materialsPerLatrine)APP.materialsPerLatrine=getInitialData().materialsPerLatrine;
   if(!APP.devisPerLatrine||Array.isArray(APP.devisPerLatrine))APP.devisPerLatrine=getInitialData().devisPerLatrine;
   updateHeaderDate();
   updateProjectHeader();

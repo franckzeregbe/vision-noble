@@ -17,8 +17,8 @@
     <color name="colorBackground">#1C1B1F</color>
     <color name="colorOnBackground">#E6E1E5</color>
 
-    <color name="statusBarColor">#1C1B1F</color>
-    <color name="navigationBarColor">#2C2C2E</color>
+    <color name="statusBarColor">#0F1419</color>
+    <color name="navigationBarColor">#041820</color>
 
     <color name="splashBackground">#1C1B1F</color>
 </resources>

@@ -2,14 +2,14 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self';">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self';">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="Vision Noble">
 <title>VISION NOBLE</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#2D8A56" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1C1B1F" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#063550" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1419" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Vision Noble">
@@ -27,22 +27,35 @@
   <div id="offline-banner" class="offline-banner" role="alert" aria-live="polite" style="display:none">⚠ Vous êtes hors ligne — les modifications seront sauvegardées localement.</div>
   <div class="header-left">
     <div class="logo-icon">
-      <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" width="24" height="24">
-        <defs>
-          <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#7DC8E8"/>
-            <stop offset="100%" stop-color="#5A8FC4"/>
-          </linearGradient>
-        </defs>
-        <rect x="6" y="14" width="28" height="20" rx="3" fill="url(#lg)" opacity=".92"/>
-        <path d="M4 15L20 4L36 15" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-        <rect x="13" y="22" width="6" height="12" rx="1" fill="rgba(255,255,255,.45)"/>
-        <rect x="21" y="22" width="6" height="12" rx="1" fill="rgba(255,255,255,.35)"/>
-        <rect x="8" y="18" width="4" height="4" rx="1" fill="rgba(255,255,255,.3)"/>
-        <rect x="28" y="18" width="4" height="4" rx="1" fill="rgba(255,255,255,.3)"/>
-        <path d="M22 8l3 3-3 3M18 8l-3 3 3 3" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".8"/>
-        <circle cx="20" cy="11" r="1.8" fill="#FFD700" opacity=".9"/>
-      </svg>
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="24" height="24">
+  <rect x="1" y="11" width="5" height="11" rx=".5" fill="#063550"/>
+  <rect x="2" y="13" width="1.2" height="1.5" rx=".2" fill="#fff" opacity=".6"/>
+  <rect x="3.8" y="13" width="1.2" height="1.5" rx=".2" fill="#fff" opacity=".6"/>
+  <rect x="2" y="16" width="1.2" height="1.5" rx=".2" fill="#fff" opacity=".6"/>
+  <rect x="3.8" y="16" width="1.2" height="1.5" rx=".2" fill="#fff" opacity=".6"/>
+  <rect x="6" y="6" width="5" height="16" rx=".5" fill="#E80524"/>
+  <rect x="7.2" y="8" width="1.2" height="1.5" rx=".2" fill="#fff" opacity=".8"/>
+  <rect x="8.8" y="8" width="1.2" height="1.5" rx=".2" fill="#fff" opacity=".8"/>
+  <rect x="7.2" y="11" width="1.2" height="1.5" rx=".2" fill="#fff" opacity=".8"/>
+  <rect x="8.8" y="11" width="1.2" height="1.5" rx=".2" fill="#fff" opacity=".8"/>
+  <rect x="7.2" y="14" width="1.2" height="1.5" rx=".2" fill="#fff" opacity=".6"/>
+  <rect x="8.8" y="14" width="1.2" height="1.5" rx=".2" fill="#fff" opacity=".6"/>
+  <rect x="11" y="8" width="5" height="14" rx=".5" fill="#063550"/>
+  <rect x="12.2" y="10" width="1.2" height="1.5" rx=".2" fill="#fff" opacity=".7"/>
+  <rect x="13.8" y="10" width="1.2" height="1.5" rx=".2" fill="#fff" opacity=".7"/>
+  <rect x="12.2" y="13" width="1.2" height="1.5" rx=".2" fill="#fff" opacity=".7"/>
+  <rect x="13.8" y="13" width="1.2" height="1.5" rx=".2" fill="#fff" opacity=".7"/>
+  <rect x="12.2" y="16" width="1.2" height="1.5" rx=".2" fill="#fff" opacity=".5"/>
+  <rect x="16" y="4" width="5" height="18" rx=".5" fill="#E80524"/>
+  <rect x="17.2" y="6" width="1.2" height="1.5" rx=".2" fill="#fff" opacity=".8"/>
+  <rect x="18.8" y="6" width="1.2" height="1.5" rx=".2" fill="#fff" opacity=".8"/>
+  <rect x="17.2" y="9" width="1.2" height="1.5" rx=".2" fill="#fff" opacity=".8"/>
+  <rect x="18.8" y="9" width="1.2" height="1.5" rx=".2" fill="#fff" opacity=".8"/>
+  <rect x="17.2" y="12" width="1.2" height="1.5" rx=".2" fill="#fff" opacity=".6"/>
+  <rect x="18.8" y="12" width="1.2" height="1.5" rx=".2" fill="#fff" opacity=".6"/>
+  <path d="M8.5 2l3.5 4h-7l3.5-4z" fill="#063550"/>
+  <path d="M13.5 1l2.5 3h-5l2.5-3z" fill="#E80524"/>
+</svg>
     </div>
   </div>
   <div class="header-center">
@@ -64,7 +77,7 @@
     </div>
     <div id="save-status" class="save-status saved">Sauvegarde locale</div>
     <div class="header-search" role="search" aria-label="Recherche globale">
-      <span class="header-search-icon">🔍</span>
+      <span class="header-search-icon" aria-hidden="true">🔍</span>
       <input type="search" id="global-search" placeholder="Rechercher..." aria-label="Rechercher dans le projet" oninput="handleGlobalSearch(this.value)" onblur="setTimeout(()=>closeGlobalSearch(),200)">
       <div class="search-results-panel" id="search-results" style="display:none"></div>
     </div>
@@ -73,36 +86,44 @@
       🔔<span class="notif-dot" id="notif-dot"></span>
       <div class="notif-panel" id="notif-panel" style="display:none"></div>
     </button>
-    <button class="header-btn-subtle" onclick="exportCSV()" data-tooltip="Exporter CSV" aria-label="Exporter CSV">📊</button>
-    <button class="header-btn-subtle" onclick="importData()" data-tooltip="Importer (JSON)" aria-label="Importer">📂</button>
-    <button class="header-btn-subtle" onclick="exportData()" data-tooltip="Exporter (JSON)" aria-label="Exporter">📥</button>
   </div>
 </header>
 
 <nav id="main-nav">
-  <button class="nav-btn active" data-tab="dashboard" onclick="switchTab('dashboard',this)">
-    <span class="nav-icon">📊</span><span class="nav-label">Tableau de bord</span>
+  <button class="nav-btn active" id="nav-dashboard" data-tab="dashboard" role="tab" aria-selected="true" aria-controls="tab-dashboard" onclick="switchTab('dashboard',this)">
+    <span class="nav-icon" aria-hidden="true">📊</span><span class="nav-label">Tableau de bord</span>
   </button>
-  <button class="nav-btn" data-tab="chantiers" onclick="switchTab('chantiers',this)">
-    <span class="nav-icon">🏗️</span><span class="nav-label">Chantiers</span>
+  <button class="nav-btn" id="nav-chantiers" data-tab="chantiers" role="tab" aria-selected="false" aria-controls="tab-chantiers" onclick="switchTab('chantiers',this)">
+    <span class="nav-icon" aria-hidden="true">🏗️</span><span class="nav-label">Chantiers</span>
   </button>
-  <button class="nav-btn" data-tab="team" onclick="switchTab('team',this)">
-    <span class="nav-icon">👥</span><span class="nav-label">Équipe</span>
+  <button class="nav-btn" id="nav-planning" data-tab="planning" role="tab" aria-selected="false" aria-controls="tab-planning" onclick="switchTab('planning',this)">
+    <span class="nav-icon" aria-hidden="true">📅</span><span class="nav-label">Planning</span>
   </button>
-  <button class="nav-btn" data-tab="appro" onclick="switchTab('appro',this)">
-    <span class="nav-icon">📦</span><span class="nav-label">Approvisionnement</span>
+  <button class="nav-btn" id="nav-reports" data-tab="reports" role="tab" aria-selected="false" aria-controls="tab-reports" onclick="switchTab('reports',this)">
+    <span class="nav-icon" aria-hidden="true">📋</span><span class="nav-label">Journal</span>
   </button>
-  <button class="nav-btn" data-tab="finances" onclick="switchTab('finances',this)">
-    <span class="nav-icon">💰</span><span class="nav-label">Finances</span>
+  <button class="nav-btn" id="nav-team" data-tab="team" role="tab" aria-selected="false" aria-controls="tab-team" onclick="switchTab('team',this)">
+    <span class="nav-icon" aria-hidden="true">👥</span><span class="nav-label">Équipe</span>
   </button>
+  <button class="nav-btn" id="nav-logistics" data-tab="logistics" role="tab" aria-selected="false" aria-controls="tab-logistics" onclick="switchTab('logistics',this)">
+    <span class="nav-icon" aria-hidden="true">🚚</span><span class="nav-label">Logistique</span>
+  </button>
+  <button class="nav-btn" id="nav-finances" data-tab="finances" role="tab" aria-selected="false" aria-controls="tab-finances" onclick="switchTab('finances',this)">
+    <span class="nav-icon" aria-hidden="true">💰</span><span class="nav-label">Finances</span>
+  </button>
+  <span class="nav-sep"></span>
+  <button class="nav-btn nav-btn-icon" onclick="exportCSV()" data-tooltip="Exporter CSV" aria-label="Exporter CSV">📊</button>
+  <button class="nav-btn nav-btn-icon" onclick="importData()" data-tooltip="Importer (JSON)" aria-label="Importer">📂</button>
+  <button class="nav-btn nav-btn-icon" onclick="exportData()" data-tooltip="Exporter (JSON)" aria-label="Exporter">📥</button>
 </nav>
 
-<!-- Sous-navigation dynamique -->
-<nav id="sub-nav" class="sub-nav" style="display:none"></nav>
 
 <main id="app-content">
 
-  <section id="tab-dashboard" class="tab-content active">
+  <section id="tab-dashboard" class="tab-content active" role="tabpanel" aria-labelledby="nav-dashboard">
+    <div class="export-row">
+      <button class="btn-secondary btn-sm" onclick="exportDashboardPDF()">📄 Exporter PDF</button>
+    </div>
     <div class="kpi-grid">
       <div class="kpi-card kpi-total">
         <div class="kpi-icon">✅</div>
@@ -128,6 +149,7 @@
     <div class="dashboard-row">
       <div class="dashboard-card"><h3>⚡ Rythme de production</h3><div class="speed-display"><span id="speed-months">0</span><span class="speed-unit">latrines / mois</span></div><div class="speed-info" id="speed-info">Commencez à enregistrer les latrines terminées.</div></div>
       <div class="dashboard-card"><h3>🎯 Objectif mensuel</h3><div class="speed-display"><span id="target-monthly">~13</span><span class="speed-unit">latrines / mois</span></div><div class="speed-info" id="target-info"></div></div>
+      <div class="dashboard-card"><h3>📤 Avances partenaires</h3><div class="speed-display"><span id="advance-received">0</span><span class="speed-unit">FCFA</span></div><div class="speed-info" id="advance-info">Aucune avance enregistrée.</div></div>
     </div>
     <div class="chart-row">
       <div class="chart-card"><h3>🍩 Avancement global</h3><div class="chart-container chart-container-sm"><canvas id="chart-progress"></canvas></div></div>
@@ -138,95 +160,76 @@
     <div class="dashboard-card"><h3>🕐 Activité récente</h3><div id="dashboard-recent"></div></div>
   </section>
 
-  <section id="tab-chantiers" class="tab-content">
-    <div class="sub-tab-content active" id="subtab-chantiers-sites">
-      <div class="section-header">
-        <h2>📍 Sites</h2>
-        <div style="display:flex;gap:.4rem;flex-wrap:wrap;align-items:center">
-          <input type="search" class="site-search-input" id="site-search" placeholder="🔍 Rechercher..." oninput="filterSites()">
-          <button class="btn-primary" onclick="openSiteModal()">+ Ajouter un site</button>
-        </div>
-      </div>
-      <div class="filter-bar" id="site-filter-bar">
-        <div class="filter-group">
-          <button class="filter-btn active" data-filter="all" onclick="setSiteFilter('all',this)">Tous</button>
-          <button class="filter-btn" data-filter="termine" onclick="setSiteFilter('termine',this)">✅ Terminés</button>
-          <button class="filter-btn" data-filter="en_cours" onclick="setSiteFilter('en_cours',this)">🔨 En cours</button>
-          <button class="filter-btn" data-filter="planifie" onclick="setSiteFilter('planifie',this)">📋 Planifiés</button>
-          <button class="filter-btn" data-filter="inactif" onclick="setSiteFilter('inactif',this)">⏳ Inactifs</button>
-        </div>
-      </div>
-      <div class="sites-grid" id="sites-list"></div>
-    </div>
-    <div class="sub-tab-content" id="subtab-chantiers-planning">
-      <div class="section-header"><h2 id="planning-title">📅 Planning</h2></div>
-      <div class="planning-controls"><label>Début du projet : <input type="month" id="planning-start" onchange="renderPlanning()"></label></div>
-      <div id="planning-view"></div>
-      <div class="planning-legend">
-        <span class="legend-item"><span class="legend-color legend-done"></span> Terminé</span>
-        <span class="legend-item"><span class="legend-color legend-progress"></span> En cours</span>
-        <span class="legend-item"><span class="legend-color legend-planned"></span> Planifié</span>
-        <span class="legend-item"><span class="legend-color legend-empty"></span> Non démarré</span>
+  <section id="tab-chantiers" class="tab-content" role="tabpanel" aria-labelledby="nav-chantiers">
+    <div class="section-header">
+      <h2>📍 Sites</h2>
+      <div class="section-actions">
+        <input type="search" class="site-search-input" id="site-search" placeholder="🔍 Rechercher..." oninput="filterSites()">
+        <button class="btn-primary" onclick="openSiteModal()">+ Ajouter un site</button>
       </div>
     </div>
-    <div class="sub-tab-content" id="subtab-chantiers-reports">
-      <div class="section-header">
-        <h2>📋 Journal de Chantier</h2>
-        <div style="display:flex;gap:.4rem;flex-wrap:wrap;align-items:center">
-          <select id="report-site-filter" onchange="setReportSiteFilter(this.value)" style="padding:.35rem .6rem;font-size:.78rem;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--bg-input);color:var(--text);font-family:inherit;max-width:180px">
-            <option value="all">Tous les sites</option>
-          </select>
-          <button class="btn-primary" onclick="openReportModal()">+ Nouvelle entrée</button>
-          <button class="btn-secondary" onclick="printAllReports()">📄 Exporter PDF</button>
-        </div>
+    <div class="filter-bar" id="site-filter-bar">
+      <div class="filter-group">
+        <button class="filter-btn active" data-filter="all" onclick="setSiteFilter('all',this)">Tous</button>
+        <button class="filter-btn" data-filter="termine" onclick="setSiteFilter('termine',this)">✅ Terminés</button>
+        <button class="filter-btn" data-filter="en_cours" onclick="setSiteFilter('en_cours',this)">🔨 En cours</button>
+        <button class="filter-btn" data-filter="planifie" onclick="setSiteFilter('planifie',this)">📋 Planifiés</button>
+        <button class="filter-btn" data-filter="inactif" onclick="setSiteFilter('inactif',this)">⏳ Inactifs</button>
       </div>
-      <div class="reports-list" id="reports-list"></div>
     </div>
+    <div class="sites-grid" id="sites-list"></div>
   </section>
 
-  <section id="tab-team" class="tab-content">
+  <section id="tab-planning" class="tab-content" role="tabpanel" aria-labelledby="nav-planning">
+    <div class="section-header"><h2 id="planning-title">📅 Planning</h2></div>
+    <div class="planning-controls"><label>Début du projet : <input type="month" id="planning-start" onchange="renderPlanning()"></label></div>
+    <div id="planning-view"></div>
+  </section>
+
+  <section id="tab-reports" class="tab-content" role="tabpanel" aria-labelledby="nav-reports">
+    <div class="section-header">
+      <h2>📋 Journal de Chantier</h2>
+      <div class="section-actions">
+        <select id="report-site-filter" class="report-site-filter" onchange="setReportSiteFilter(this.value)">
+          <option value="all">Tous les sites</option>
+        </select>
+        <button class="btn-primary" onclick="openReportModal()">+ Nouvelle entrée</button>
+        <button class="btn-secondary" onclick="printAllReports()">📄 Exporter PDF</button>
+      </div>
+    </div>
+    <div class="reports-list" id="reports-list"></div>
+  </section>
+
+  <section id="tab-team" class="tab-content" role="tabpanel" aria-labelledby="nav-team">
     <div class="section-header"><h2>👥 Équipe</h2><button class="btn-primary" onclick="openMemberModal()">+ Ajouter un membre</button></div>
     <div class="team-grid" id="team-list"></div>
   </section>
 
-  <section id="tab-appro" class="tab-content">
-    <div class="sub-tab-content active" id="subtab-appro-materials">
-      <div class="section-header">
-        <h2>📦 Matériaux</h2>
-        <button class="mat-cat-open-all" onclick="toggleAllMaterials()" id="mat-toggle-all">📂 Tout ouvrir</button>
+  <section id="tab-logistics" class="tab-content" role="tabpanel" aria-labelledby="nav-logistics">
+    <div class="section-header">
+      <h2>🚚 Logistique — Suivi des livraisons</h2>
+      <div class="section-actions">
+        <span class="badge">👤 Responsable Logistique</span>
+        <button class="btn-secondary" onclick="openLogisticsFilter()">🔍 Filtrer</button>
+        <button class="btn-secondary" onclick="exportLogisticsPDF()">📄 Exporter PDF</button>
+        <button class="btn-primary" onclick="openLogisticsModal()">+ Nouvelle expédition</button>
       </div>
-      <div class="materials-intro"><span>📋</span> <span>Quantités estimées pour <strong>1 latrine standard</strong>. Ajustez le nombre pour calculer le total.</span></div>
-      <div class="materials-controls">
-        <label>🧮 Nombre de latrines : <input type="number" id="mat-calc-count" value="1" min="1" max="1000" onchange="renderMaterials()"></label>
-        <span class="mat-calc-result" id="mat-calc-total"></span>
-      </div>
-      <div class="materials-table-wrap" id="materials-table-wrap"></div>
     </div>
-    <div class="sub-tab-content" id="subtab-appro-logistics">
-      <div class="section-header">
-        <h2>🚚 Logistique — Suivi des livraisons</h2>
-        <div style="display:flex;gap:.4rem;flex-wrap:wrap;align-items:center">
-          <span style="font-size:.72rem;color:var(--text-muted);background:var(--bg-input);padding:.25rem .6rem;border-radius:20px">👤 Responsable Logistique</span>
-          <button class="btn-secondary" onclick="openLogisticsFilter()">🔍 Filtrer</button>
-          <button class="btn-secondary" onclick="exportLogisticsPDF()">📄 Exporter PDF</button>
-          <button class="btn-primary" onclick="openLogisticsModal()">+ Nouvelle expédition</button>
-        </div>
-      </div>
-      <div class="kpi-grid" id="logistics-kpi" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))"></div>
-      <div class="dashboard-card">
-        <h3>📋 Expéditions</h3>
-        <div class="logistics-list" id="logistics-list"></div>
-      </div>
+    <div class="kpi-grid logistics-kpi-grid" id="logistics-kpi"></div>
+    <div class="dashboard-card">
+      <h3>📋 Expéditions</h3>
+      <div class="logistics-list" id="logistics-list"></div>
     </div>
   </section>
 
   <!-- ============ FINANCES ============ -->
-  <section id="tab-finances" class="tab-content">
+  <section id="tab-finances" class="tab-content" role="tabpanel" aria-labelledby="nav-finances">
 
     <!-- Budget -->
-    <div class="section-header" style="margin-bottom:0">
+    <div class="section-header section-header-compact">
       <h2>💰 Budget</h2>
-      <div style="display:flex;gap:.4rem;flex-wrap:wrap;align-items:center">
+      <div class="section-actions">
+        <button class="btn-secondary" onclick="exportFinancePDF()">📄 Exporter PDF</button>
         <button class="btn-primary" onclick="openTransactionModal()">+ Nouvelle transaction</button>
       </div>
     </div>
@@ -234,10 +237,10 @@
 
     <!-- Devis -->
     <div class="dashboard-card" id="devis-card">
-      <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--amber),#E8B84E);border-radius:var(--radius) var(--radius) 0 0"></div>
-      <div class="section-header" style="margin-bottom:.4rem">
+      <div class="card-top-bar card-top-bar-amber"></div>
+        <div class="section-header" style="margin-bottom:.4rem">
         <h3>📋 Détail dépenses par latrine</h3>
-        <div style="display:flex;gap:.3rem;flex-wrap:wrap;align-items:center">
+        <div class="section-actions-sm">
           <span style="font-size:.7rem;color:var(--text-muted);background:var(--bg-input);padding:.2rem .5rem;border-radius:20px" id="devis-cost-label"></span>
           <button class="btn-sm btn-secondary" onclick="generateExpensesFromDevis()" title="Générer les écritures">📥 Générer</button>
         </div>
@@ -245,15 +248,15 @@
       <div id="devis-content"></div>
     </div>
 
-    <!-- Revenus & Dépenses -->
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem">
+    <!-- Revenus, Dépenses & Partenaires -->
+    <div class="finance-grid-3">
       <div class="dashboard-card">
-        <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--green),#1ABC9C);border-radius:var(--radius) var(--radius) 0 0"></div>
+        <div class="card-top-bar card-top-bar-green"></div>
         <h3>📊 Catégories</h3>
         <div id="finance-categories"></div>
       </div>
       <div class="dashboard-card">
-        <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--green));border-radius:var(--radius) var(--radius) 0 0"></div>
+        <div class="card-top-bar card-top-bar-blue"></div>
         <div class="section-header" style="margin-bottom:.6rem">
           <h3>📋 Transactions</h3>
           <div class="finance-filter" id="finance-filter">
@@ -262,30 +265,28 @@
             <button data-filter="expense" onclick="setFinanceFilter('expense',this)">Dépenses</button>
           </div>
         </div>
-        <input type="text" id="finance-search" placeholder="🔍 Rechercher..." style="width:100%;padding:.35rem .6rem;font-size:.75rem;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--bg-input);color:var(--text);font-family:inherit;margin-bottom:.5rem" oninput="renderFinanceList()">
+        <input type="text" id="finance-search" placeholder="🔍 Rechercher..." class="finance-input" oninput="renderFinanceList()">
         <div class="finance-list" id="finance-list"></div>
       </div>
-    </div>
-
-    <!-- Partenaires -->
-    <div class="dashboard-card" id="partners-card">
-      <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--purple),#8E44AD);border-radius:var(--radius) var(--radius) 0 0"></div>
-      <div class="section-header" style="margin-bottom:.6rem">
-        <h3>🤝 Partenaires — Financement</h3>
-        <div style="display:flex;gap:.3rem;flex-wrap:wrap;align-items:center">
-          <button class="btn-sm btn-primary" onclick="openPartnerModal()">+ Ajouter un partenaire</button>
+      <div class="dashboard-card" id="partners-card">
+        <div class="card-top-bar card-top-bar-purple"></div>
+        <div class="section-header" style="margin-bottom:.6rem">
+          <h3>🤝 Partenaires</h3>
+          <div class="section-actions-sm">
+            <button class="btn-sm btn-secondary" onclick="exportPartnerPDF()">📄</button>
+            <button class="btn-sm btn-primary" onclick="openPartnerModal()">+</button>
+          </div>
         </div>
+        <div id="partners-list"></div>
       </div>
-      <div id="partners-list"></div>
     </div>
 
     <!-- Analyse des marges -->
     <div class="dashboard-card" id="marges-card">
-      <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--green),var(--blue));border-radius:var(--radius) var(--radius) 0 0"></div>
+      <div class="card-top-bar card-top-bar-green-blue"></div>
       <div class="section-header" style="margin-bottom:.6rem">
         <h3>📈 Analyse des marges</h3>
-        <div style="display:flex;gap:.3rem;flex-wrap:wrap;align-items:center">
-          <span style="font-size:.7rem;color:var(--text-muted);background:var(--bg-input);padding:.2rem .55rem;border-radius:20px" id="marges-target-label"></span>
+        <div class="section-actions-sm">
         </div>
       </div>
       <div id="marges-content"></div>
@@ -293,36 +294,36 @@
   </section>
 
 <!-- MODALS -->
-<div class="modal-overlay" id="modal-site" style="display:none">
+<div class="modal-overlay" id="modal-site" style="display:none" role="dialog" aria-modal="true" aria-labelledby="site-modal-title">
   <div class="modal"><div class="modal-header"><h3 id="site-modal-title">Nouveau site</h3><button class="modal-close" onclick="closeModal('modal-site')">&times;</button></div>
   <div class="modal-body">
     <input type="hidden" id="site-id">
-    <div class="form-group"><label>Nom du site / famille *</label><input type="text" id="site-name" placeholder="Ex : Famille Kouassi"></div>
-    <div class="form-group"><label>Nombre de latrines prévues</label><input type="number" id="site-count" min="1" max="1000" value="1"></div>
-    <div class="form-group"><label>Chef de projet</label><select id="site-manager"></select></div>
-    <div class="form-group"><label>Adresse / localisation</label><input type="text" id="site-address" placeholder="Ex : Quartier Nord, près de la grande case"></div>
-    <div class="form-group"><label>Notes</label><textarea id="site-notes" rows="2" placeholder="Informations complémentaires..."></textarea></div>
+    <div class="form-group"><label for="site-name">Nom du site / famille *</label><input type="text" id="site-name" placeholder="Ex : Famille Kouassi"></div>
+    <div class="form-group"><label for="site-count">Nombre de latrines prévues</label><input type="number" id="site-count" min="1" max="1000" value="1"></div>
+    <div class="form-group"><label for="site-manager">Chef de projet</label><select id="site-manager"></select></div>
+    <div class="form-group"><label for="site-address">Adresse / localisation</label><input type="text" id="site-address" placeholder="Ex : Quartier Nord, près de la grande case"></div>
+    <div class="form-group"><label for="site-notes">Notes</label><textarea id="site-notes" rows="2" placeholder="Informations complémentaires..."></textarea></div>
   </div>
   <div class="modal-footer"><button class="btn-secondary" onclick="closeModal('modal-site')">Annuler</button><button class="btn-primary" onclick="saveSite()">Enregistrer</button></div></div>
 </div>
 
-<div class="modal-overlay" id="modal-member" style="display:none">
+<div class="modal-overlay" id="modal-member" style="display:none" role="dialog" aria-modal="true" aria-labelledby="member-modal-title">
   <div class="modal"><div class="modal-header"><h3 id="member-modal-title">Nouveau membre</h3><button class="modal-close" onclick="closeModal('modal-member')">&times;</button></div>
   <div class="modal-body">
     <input type="hidden" id="member-id">
-    <div class="form-group"><label>Nom complet *</label><input type="text" id="member-name" placeholder="Ex : Jean Kouassi"></div>
-    <div class="form-group"><label>Rôle</label><select id="member-role"><option value="Chef d'équipe">Chef d'équipe</option><option value="Maçon">Maçon</option><option value="Menuisier">Menuisier</option><option value="Plombier">Plombier</option><option value="Manœuvre">Manœuvre</option></select></div>
-    <div class="form-group"><label>Téléphone</label><input type="tel" id="member-phone" placeholder="Ex : 07 XX XX XX XX"></div>
-    <div class="form-group"><label>Notes</label><textarea id="member-notes" rows="2" placeholder="Informations..."></textarea></div>
+    <div class="form-group"><label for="member-name">Nom complet *</label><input type="text" id="member-name" placeholder="Ex : Jean Kouassi"></div>
+    <div class="form-group"><label for="member-role">Rôle</label><select id="member-role"><option value="Chef d'équipe">Chef d'équipe</option><option value="Maçon">Maçon</option><option value="Menuisier">Menuisier</option><option value="Plombier">Plombier</option><option value="Manœuvre">Manœuvre</option></select></div>
+    <div class="form-group"><label for="member-phone">Téléphone</label><input type="tel" id="member-phone" placeholder="Ex : 07 XX XX XX XX"></div>
+    <div class="form-group"><label for="member-notes">Notes</label><textarea id="member-notes" rows="2" placeholder="Informations..."></textarea></div>
   </div>
   <div class="modal-footer"><button class="btn-secondary" onclick="closeModal('modal-member')">Annuler</button><button class="btn-primary" onclick="saveMember()">Enregistrer</button></div></div>
 </div>
 
-<div class="modal-overlay" id="modal-report" style="display:none">
-  <div class="modal modal-large"><div class="modal-header"><h3>📋 Nouvelle entrée — Journal de Chantier</h3><button class="modal-close" onclick="closeModal('modal-report')">&times;</button></div>
+<div class="modal-overlay" id="modal-report" style="display:none" role="dialog" aria-modal="true" aria-labelledby="report-modal-title">
+  <div class="modal modal-large"><div class="modal-header"><h3 id="report-modal-title">📋 Nouvelle entrée — Journal de Chantier</h3><button class="modal-close" onclick="closeModal('modal-report')">&times;</button></div>
   <div class="modal-body">
-    <div class="form-group"><label>Date *</label><input type="date" id="report-date"></div>
-    <div class="form-group"><label>🌤 Conditions météo</label>
+    <div class="form-group"><label for="report-date">Date *</label><input type="date" id="report-date"></div>
+    <div class="form-group"><label for="report-weather">🌤 Conditions météo</label>
       <select id="report-weather">
         <option value="ensoleille">☀️ Ensoleillé</option>
         <option value="nuageux">⛅ Nuageux</option>
@@ -332,156 +333,171 @@
         <option value="chaud">🌡 Très chaud</option>
       </select>
     </div>
-    <div class="form-group"><label>Site *</label><select id="report-site"></select></div>
+    <div class="form-group"><label for="report-site">Site *</label><select id="report-site"></select></div>
     <div class="journal-row">
-      <div class="form-group" style="flex:1"><label>Latrines terminées aujourd'hui</label><input type="number" id="report-completed" min="0" value="0"></div>
-      <div class="form-group" style="flex:1"><label>Latrines en cours</label><input type="number" id="report-inprogress" min="0" value="0"></div>
+      <div class="form-group" style="flex:1"><label for="report-completed">Latrines terminées aujourd'hui</label><input type="number" id="report-completed" min="0" value="0"></div>
+      <div class="form-group" style="flex:1"><label for="report-inprogress">Latrines en cours</label><input type="number" id="report-inprogress" min="0" value="0"></div>
     </div>
-    <div class="form-group"><label>👥 Équipe présente</label><select id="report-team" multiple size="3"></select></div>
+    <div class="form-group"><label for="report-team">👥 Équipe présente</label><select id="report-team" multiple size="3"></select></div>
     <div class="journal-section-label">Effectifs par corps de métier</div>
     <div class="journal-row">
-      <div class="form-group" style="flex:1"><label>Maçons</label><input type="number" id="report-wf-masons" min="0" value="0"></div>
-      <div class="form-group" style="flex:1"><label>Menuisiers</label><input type="number" id="report-wf-carpenters" min="0" value="0"></div>
-      <div class="form-group" style="flex:1"><label>Plombiers</label><input type="number" id="report-wf-plumbers" min="0" value="0"></div>
+      <div class="form-group" style="flex:1"><label for="report-wf-masons">Maçons</label><input type="number" id="report-wf-masons" min="0" value="0"></div>
+      <div class="form-group" style="flex:1"><label for="report-wf-carpenters">Menuisiers</label><input type="number" id="report-wf-carpenters" min="0" value="0"></div>
+      <div class="form-group" style="flex:1"><label for="report-wf-plumbers">Plombiers</label><input type="number" id="report-wf-plumbers" min="0" value="0"></div>
     </div>
     <div class="journal-row">
-      <div class="form-group" style="flex:1"><label>Manœuvres</label><input type="number" id="report-wf-laborers" min="0" value="0"></div>
-      <div class="form-group" style="flex:1"><label>Autres</label><input type="number" id="report-wf-other" min="0" value="0"></div>
+      <div class="form-group" style="flex:1"><label for="report-wf-laborers">Manœuvres</label><input type="number" id="report-wf-laborers" min="0" value="0"></div>
+      <div class="form-group" style="flex:1"><label for="report-wf-other">Autres</label><input type="number" id="report-wf-other" min="0" value="0"></div>
       <div class="form-group" style="flex:1"></div>
     </div>
-    <div class="form-group"><label>📦 Matériaux livrés sur site</label><textarea id="report-materials-delivered" rows="2" placeholder="Ex : 10 sacs ciment, 2 barres fer N°8 livrés..."></textarea></div>
-    <div class="form-group"><label>🔧 Matériaux utilisés</label><textarea id="report-materials" rows="2" placeholder="Ex : 5 sacs ciment, 1 barre fer utilisés..."></textarea></div>
-    <div class="form-group"><label>🔨 Tâches effectuées</label><textarea id="report-tasks" rows="2" placeholder="Ex : Fondations coulées, mur latrine 3 monté..."></textarea></div>
-    <div class="form-group"><label>⚠️ Incidents / anomalies</label><textarea id="report-issues" rows="2" placeholder="Ex : Retard livraison ciment, panne bétonnière, litige voisinage..."></textarea></div>
-    <div class="form-group"><label>🔍 Visites de contrôle</label><textarea id="report-inspections" rows="2" placeholder="Ex : Passages du bureau d'études, maître d'ouvrage, bureau de contrôle..."></textarea></div>
-    <div class="form-group"><label>📝 Notes / observations</label><textarea id="report-notes" rows="2"></textarea></div>
+    <div class="form-group"><label for="report-materials-delivered">📦 Matériaux livrés sur site</label><textarea id="report-materials-delivered" rows="2" placeholder="Ex : 10 sacs ciment, 2 barres fer N°8 livrés..."></textarea></div>
+    <div class="form-group"><label for="report-materials">🔧 Matériaux utilisés</label><textarea id="report-materials" rows="2" placeholder="Ex : 5 sacs ciment, 1 barre fer utilisés..."></textarea></div>
+    <div class="form-group"><label for="report-tasks">🔨 Tâches effectuées</label><textarea id="report-tasks" rows="2" placeholder="Ex : Fondations coulées, mur latrine 3 monté..."></textarea></div>
+    <div class="form-group"><label for="report-issues">⚠️ Incidents / anomalies</label><textarea id="report-issues" rows="2" placeholder="Ex : Retard livraison ciment, panne bétonnière, litige voisinage..."></textarea></div>
+    <div class="form-group"><label for="report-inspections">🔍 Visites de contrôle</label><textarea id="report-inspections" rows="2" placeholder="Ex : Passages du bureau d'études, maître d'ouvrage, bureau de contrôle..."></textarea></div>
+    <div class="form-group"><label for="report-notes">📝 Notes / observations</label><textarea id="report-notes" rows="2"></textarea></div>
   </div>
   <div class="modal-footer"><button class="btn-secondary" onclick="closeModal('modal-report')">Annuler</button><button class="btn-primary" onclick="saveReport()">Enregistrer</button></div></div>
 </div>
 
-<div class="modal-overlay" id="modal-latrine" style="display:none">
-  <div class="modal"><div class="modal-header"><h3>Enregistrer une latrine</h3><button class="modal-close" onclick="closeModal('modal-latrine')">&times;</button></div>
+<div class="modal-overlay" id="modal-latrine" style="display:none" role="dialog" aria-modal="true" aria-labelledby="latrine-modal-title">
+  <div class="modal"><div class="modal-header"><h3 id="latrine-modal-title">Enregistrer une latrine</h3><button class="modal-close" onclick="closeModal('modal-latrine')">&times;</button></div>
   <div class="modal-body">
     <input type="hidden" id="latrine-site-id">
-    <div class="form-group"><label>Site</label><input type="text" id="latrine-site-name" readonly></div>
-    <div class="form-group"><label>Numéro</label><input type="text" id="latrine-number" placeholder="Ex : LAT-001"></div>
-    <div class="form-group"><label>Statut</label><select id="latrine-status"><option value="planifie">Planifié</option><option value="demarre">Démarré</option><option value="en_cours">En cours</option><option value="termine">Terminé ✓</option></select></div>
-    <div class="form-group"><label>Date de fin</label><input type="date" id="latrine-end-date"></div>
-    <div class="form-group"><label>Notes</label><textarea id="latrine-notes" rows="2" placeholder="Observations..."></textarea></div>
+    <div class="form-group"><label for="latrine-site-name">Site</label><input type="text" id="latrine-site-name" readonly></div>
+    <div class="form-group"><label for="latrine-number">Numéro</label><input type="text" id="latrine-number" placeholder="Ex : LAT-001"></div>
+    <div class="form-group"><label for="latrine-status">Statut</label><select id="latrine-status"><option value="planifie">Planifié</option><option value="demarre">Démarré</option><option value="en_cours">En cours</option><option value="termine">Terminé ✓</option></select></div>
+    <div class="form-group"><label for="latrine-end-date">Date de fin</label><input type="date" id="latrine-end-date"></div>
+    <div class="form-group"><label for="latrine-notes">Notes</label><textarea id="latrine-notes" rows="2" placeholder="Observations..."></textarea></div>
   </div>
   <div class="modal-footer"><button class="btn-secondary" onclick="closeModal('modal-latrine')">Annuler</button><button class="btn-primary" onclick="saveLatrine()">Enregistrer</button></div></div>
 </div>
 
-<div class="modal-overlay" id="modal-transaction" style="display:none">
+<div class="modal-overlay" id="modal-transaction" style="display:none" role="dialog" aria-modal="true" aria-labelledby="tx-modal-title">
   <div class="modal"><div class="modal-header"><h3 id="tx-modal-title">Nouvelle transaction</h3><button class="modal-close" onclick="closeModal('modal-transaction')">&times;</button></div>
   <div class="modal-body">
     <input type="hidden" id="tx-id">
-    <div class="form-group"><label>Type *</label>
+    <div class="form-group"><label for="tx-type">Type *</label>
       <select id="tx-type">
         <option value="income">Revenu / Entrée d'argent</option>
         <option value="expense">Dépense / Sortie d'argent</option>
       </select>
     </div>
-    <div class="form-group"><label>Catégorie *</label><input type="text" id="tx-category" placeholder="Ex : Don, Subvention, Ciment, Transport..."></div>
-    <div class="form-group"><label>Montant (FCFA) *</label><input type="number" id="tx-amount" min="0" step="100" placeholder="Ex : 50000"></div>
-    <div class="form-group"><label>Description *</label><input type="text" id="tx-desc" placeholder="Ex : Achat de ciment pour site Kouassi"></div>
-    <div class="form-group"><label>Date *</label><input type="date" id="tx-date"></div>
-    <div class="form-group"><label>Site concerné (optionnel)</label><input type="text" id="tx-site" placeholder="Ex : Site Kouassi, Zone Nord..."></div>
-    <div class="form-group"><label>Notes</label><textarea id="tx-notes" rows="2" placeholder="Détails supplémentaires..."></textarea></div>
+    <div class="form-group"><label for="tx-category">Catégorie *</label><input type="text" id="tx-category" placeholder="Ex : Don, Subvention, Ciment, Transport..."></div>
+    <div class="form-group"><label for="tx-amount">Montant (FCFA) *</label><input type="number" id="tx-amount" min="0" step="100" placeholder="Ex : 50000"></div>
+    <div class="form-group"><label for="tx-desc">Description *</label><input type="text" id="tx-desc" placeholder="Ex : Achat de ciment pour site Kouassi"></div>
+    <div class="form-group"><label for="tx-date">Date *</label><input type="date" id="tx-date"></div>
+    <div class="form-group"><label for="tx-site">Site concerné (optionnel)</label><input type="text" id="tx-site" placeholder="Ex : Site Kouassi, Zone Nord..."></div>
+    <div class="form-group"><label for="tx-notes">Notes</label><textarea id="tx-notes" rows="2" placeholder="Détails supplémentaires..."></textarea></div>
   </div>
   <div class="modal-footer"><button class="btn-secondary" onclick="closeModal('modal-transaction')">Annuler</button><button class="btn-primary" onclick="saveTransaction()">Enregistrer</button></div></div>
 </div>
 
-<div class="modal-overlay" id="modal-partner" style="display:none">
+<div class="modal-overlay" id="modal-partner" style="display:none" role="dialog" aria-modal="true" aria-labelledby="partner-modal-title">
   <div class="modal"><div class="modal-header"><h3 id="partner-modal-title">🤝 Nouveau partenaire</h3><button class="modal-close" onclick="closeModal('modal-partner')">&times;</button></div>
   <div class="modal-body">
     <input type="hidden" id="partner-id">
-    <div class="form-group"><label>Nom du partenaire *</label><input type="text" id="partner-name" placeholder="Ex : Fondation Aga Khan"></div>
-    <div class="form-group"><label>Contact / Email</label><input type="text" id="partner-contact" placeholder="contact@exemple.org"></div>
-    <div style="display:flex;gap:.8rem;flex-wrap:wrap">
-      <div class="form-group" style="flex:1"><label>Latrines financées *</label><input type="number" id="partner-latrines" min="1" value="1" oninput="calcPartnerTotals()"></div>
-      <div class="form-group" style="flex:1"><label>Prix unitaire (FCFA)</label><input type="number" id="partner-price" min="0" step="1000" placeholder="Ex : 325000" oninput="calcPartnerTotals()"></div>
+    <div class="form-group"><label for="partner-name">Nom du partenaire *</label><input type="text" id="partner-name" placeholder="Ex : Fondation Aga Khan"></div>
+    <div class="form-group"><label for="partner-contact">Contact / Email</label><input type="text" id="partner-contact" placeholder="contact@exemple.org"></div>
+    <div class="flex-row">
+      <div class="form-group" style="flex:1"><label for="partner-latrines">Latrines financées *</label><input type="number" id="partner-latrines" min="1" value="1" oninput="calcPartnerTotals()"></div>
+      <div class="form-group" style="flex:1"><label for="partner-price">Prix unitaire (FCFA)</label><input type="number" id="partner-price" min="0" step="1000" placeholder="Ex : 325000" oninput="calcPartnerTotals()"></div>
     </div>
-    <div style="display:flex;gap:.8rem;flex-wrap:wrap">
-      <div class="form-group" style="flex:1"><label>Avance (%)</label><input type="number" id="partner-advance-pct" min="0" max="100" value="0" oninput="calcPartnerTotals()"></div>
-      <div class="form-group" style="flex:1"><label>Avance reçue (FCFA)</label><input type="number" id="partner-advance-received" min="0" step="1000" value="0"></div>
+    <div class="flex-row">
+      <div class="form-group" style="flex:1"><label for="partner-advance-pct">Avance (%)</label><input type="number" id="partner-advance-pct" min="0" max="100" value="0" oninput="calcPartnerTotals()"></div>
+      <div class="form-group" style="flex:1"><label for="partner-advance-received">Avance reçue (FCFA)</label><input type="number" id="partner-advance-received" min="0" step="1000" value="0" oninput="calcPartnerTotals()"></div>
     </div>
-    <div style="background:var(--bg-input);border-radius:var(--radius-sm);padding:.7rem .9rem;margin-bottom:1rem">
-      <div style="display:flex;justify-content:space-between;font-size:.8rem;padding:.15rem 0"><span>💰 Montant total</span><span id="partner-total-display" style="font-weight:700;color:var(--text)">0 FCFA</span></div>
-      <div style="display:flex;justify-content:space-between;font-size:.8rem;padding:.15rem 0"><span>📤 Avance 50%</span><span id="partner-advance-display" style="font-weight:700;color:var(--purple)">0 FCFA</span></div>
-      <div style="display:flex;justify-content:space-between;font-size:.8rem;padding:.15rem 0"><span>📋 Solde restant</span><span id="partner-balance-display" style="font-weight:700;color:var(--blue)">0 FCFA</span></div>
+    <div class="partner-total-row" style="background:var(--bg-input);border-radius:var(--radius-sm);padding:.7rem .9rem;margin-bottom:1rem">
+      <div class="partner-total-row"><span>💰 Montant total</span><span id="partner-total-display" style="font-weight:700;color:var(--text)">0 FCFA</span></div>
+      <div class="partner-total-row"><span>📤 Avance due</span><span id="partner-advance-display" style="font-weight:700;color:var(--purple)">0 FCFA</span></div>
+      <div class="partner-total-row"><span>✅ Déjà reçu</span><span id="partner-received-display" style="font-weight:700;color:var(--green)">0 FCFA</span></div>
+      <div class="partner-total-row border-top"><span>📋 Solde restant</span><span id="partner-balance-display" style="font-weight:700;color:var(--blue)">0 FCFA</span></div>
     </div>
-    <div class="form-group"><label>Sites concernés</label>
+    <div class="form-group"><label for="partner-sites">Sites concernés</label>
       <select id="partner-sites" multiple size="3">
         <option value="">— Sélectionner —</option>
       </select>
+      <div class="help-text">💡 Maintenez Ctrl (ou touche) pour sélectionner plusieurs sites</div>
     </div>
-    <div class="form-group"><label>Notes</label><textarea id="partner-notes" rows="2" placeholder="Convention, échéances..."></textarea></div>
+    <div class="form-group"><label for="partner-notes">Notes</label><textarea id="partner-notes" rows="2" placeholder="Convention, échéances..."></textarea></div>
   </div>
   <div class="modal-footer"><button class="btn-secondary" onclick="closeModal('modal-partner')">Annuler</button><button class="btn-primary" onclick="savePartner()">Enregistrer</button></div></div>
 </div>
 
-<div class="modal-overlay" id="modal-logistics" style="display:none">
+<div class="modal-overlay" id="modal-logistics" style="display:none" role="dialog" aria-modal="true" aria-labelledby="logistics-modal-title">
   <div class="modal modal-large"><div class="modal-header"><h3 id="logistics-modal-title">🚚 Nouvelle expédition</h3><button class="modal-close" onclick="closeModal('modal-logistics')">&times;</button></div>
   <div class="modal-body">
     <input type="hidden" id="logistics-id">
-    <div style="display:flex;gap:.8rem;flex-wrap:wrap">
-      <div class="form-group" style="flex:2"><label>Fournisseur *</label><input type="text" id="logistics-fournisseur" placeholder="Ex : Société CIMAF, SOMACO..."></div>
-      <div class="form-group" style="flex:1"><label>Site destinataire *</label><select id="logistics-site"></select></div>
+    <div class="flex-row">
+      <div class="form-group" style="flex:2"><label for="logistics-fournisseur">Fournisseur *</label><input type="text" id="logistics-fournisseur" placeholder="Ex : Société CIMAF, SOMACO..."></div>
+      <div class="form-group" style="flex:1"><label for="logistics-site">Site destinataire *</label><select id="logistics-site"></select></div>
     </div>
-    <div style="display:flex;gap:.8rem;flex-wrap:wrap">
-      <div class="form-group" style="flex:2"><label>Matériau / Article *</label><input type="text" id="logistics-materiel" placeholder="Ex : Ciment, Barres de fer N°8..."></div>
-      <div class="form-group" style="flex:1"><label>Quantité *</label><input type="number" id="logistics-quantite" min="1" value="1"></div>
-      <div class="form-group" style="flex:1"><label>Unité</label><input type="text" id="logistics-unite" placeholder="sacs, m³, barres..."></div>
+    <div class="flex-row">
+      <div class="form-group" style="flex:2"><label for="logistics-materiel">Matériau / Article *</label><input type="text" id="logistics-materiel" placeholder="Ex : Ciment, Barres de fer N°8..."></div>
+      <div class="form-group" style="flex:1"><label for="logistics-quantite">Quantité *</label><input type="number" id="logistics-quantite" min="1" value="1"></div>
+      <div class="form-group" style="flex:1"><label for="logistics-unite">Unité</label><input type="text" id="logistics-unite" placeholder="sacs, m³, barres..."></div>
     </div>
-    <div style="display:flex;gap:.8rem;flex-wrap:wrap">
-      <div class="form-group" style="flex:1"><label>Date départ annoncée *</label><input type="date" id="logistics-date-depart"></div>
-      <div class="form-group" style="flex:1"><label>Date réception TPE</label><input type="date" id="logistics-date-reception-tpe" readonly style="background:var(--bg-card);color:var(--text-muted)"></div>
+    <div class="flex-row">
+      <div class="form-group" style="flex:1"><label for="logistics-date-depart">Date départ annoncée *</label><input type="date" id="logistics-date-depart"></div>
+      <div class="form-group" style="flex:1"><label for="logistics-date-reception-tpe">Date réception TPE</label><input type="date" id="logistics-date-reception-tpe" readonly style="background:var(--bg-card);color:var(--text-muted)"></div>
     </div>
-    <div id="logistics-reception-section" style="display:none;border:1px solid var(--green);border-radius:var(--radius-sm);padding:.8rem 1rem;margin-top:.5rem;background:var(--green-soft)">
+    <div id="logistics-reception-section" class="logistics-reception-section" style="display:none">
       <h4 style="font-size:.78rem;color:var(--green);margin-bottom:.5rem">✅ Réception finale (sous 24h)</h4>
-      <div style="display:flex;gap:.8rem;flex-wrap:wrap">
-        <div class="form-group" style="flex:1"><label>Date réception finale</label><input type="date" id="logistics-date-finale"></div>
-        <div class="form-group" style="flex:1"><label>Quantité reçue</label><input type="number" id="logistics-quantite-recue" min="0"></div>
+      <div class="flex-row">
+        <div class="form-group" style="flex:1"><label for="logistics-date-finale">Date réception finale</label><input type="date" id="logistics-date-finale"></div>
+        <div class="form-group" style="flex:1"><label for="logistics-quantite-recue">Quantité reçue</label><input type="number" id="logistics-quantite-recue" min="0"></div>
       </div>
-      <div class="form-group"><label>📸 Photo de la livraison</label>
+      <div class="form-group"><label for="logistics-photo">📸 Photo de la livraison</label>
         <input type="file" id="logistics-photo" accept="image/*" capture="environment" style="font-size:.8rem;color:var(--text-body);padding:.4rem 0">
         <div id="logistics-photo-preview" style="margin-top:.4rem"></div>
       </div>
     </div>
-    <div class="form-group"><label>Notes</label><textarea id="logistics-notes" rows="2" placeholder="Infos complémentaires..."></textarea></div>
+    <div class="form-group"><label for="logistics-notes">Notes</label><textarea id="logistics-notes" rows="2" placeholder="Infos complémentaires..."></textarea></div>
     <div class="logistics-timeline" id="logistics-timeline" style="margin-top:.5rem"></div>
   </div>
-  <div class="modal-footer" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:.4rem">
-    <div style="display:flex;gap:.4rem">
+  <div class="modal-footer modal-footer-split">
+    <div class="section-actions">
       <button class="btn-sm btn-secondary" id="logistics-btn-annuler" onclick="annulerExpedition()" style="display:none">❌ Annuler</button>
       <button class="btn-sm btn-secondary" id="logistics-btn-tpe" onclick="confirmerTPE()" style="display:none">📦 Confirmer TPE</button>
       <button class="btn-sm btn-primary" id="logistics-btn-reception" onclick="confirmerReception()" style="display:none">✅ Valider réception</button>
     </div>
-    <div style="display:flex;gap:.4rem">
+    <div class="section-actions">
       <button class="btn-secondary" onclick="closeModal('modal-logistics')">Fermer</button>
       <button class="btn-primary" id="logistics-btn-save" onclick="saveLogistics()">Enregistrer</button>
     </div>
   </div></div>
 </div>
 
-<div class="modal-overlay" id="modal-project" style="display:none">
+<div class="modal-overlay" id="modal-project" style="display:none" role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
   <div class="modal"><div class="modal-header"><h3 id="project-modal-title">Nouveau projet</h3><button class="modal-close" onclick="closeModal('modal-project')">&times;</button></div>
   <div class="modal-body">
     <input type="hidden" id="project-edit-id">
-    <div class="form-group"><label>Nom du projet *</label><input type="text" id="proj-name" placeholder="Ex : Latrines Zone Nord"></div>
-    <div style="display:flex;gap:.8rem">
-      <div class="form-group" style="flex:1"><label>Total latrines</label><input type="number" id="proj-total" min="1" max="5000" value="1"></div>
-      <div class="form-group" style="flex:1"><label>Durée (mois)</label><input type="number" id="proj-months" min="1" max="36" value="1"></div>
+    <div class="form-group"><label for="proj-name">Nom du projet *</label><input type="text" id="proj-name" placeholder="Ex : Latrines Zone Nord"></div>
+    <div class="flex-row">
+      <div class="form-group" style="flex:1"><label for="proj-total">Total latrines</label><input type="number" id="proj-total" min="1" max="5000" value="1"></div>
+      <div class="form-group" style="flex:1"><label for="proj-months">Durée (mois)</label><input type="number" id="proj-months" min="1" max="36" value="1"></div>
     </div>
-    <div class="form-group"><label>Responsable</label><input type="text" id="proj-owner" placeholder="Ex : M. Diallo"></div>
-    <label class="import-zone">
+    <div class="form-group"><label for="proj-owner">Responsable</label><input type="text" id="proj-owner" placeholder="Ex : M. Diallo"></div>
+    <label class="import-zone" for="proj-import-file">
       📂 Ou importer un fichier JSON existant
       <input type="file" id="proj-import-file" accept=".json" onchange="handleImportFile(this)">
     </label>
-    <div id="import-file-name" style="font-size:.72rem;color:var(--green);margin-top:.25rem"></div>
+    <div id="import-file-name" class="file-name-display"></div>
   </div>
   <div class="modal-footer"><button class="btn-secondary" onclick="closeModal('modal-project')">Annuler</button><button class="btn-primary" id="proj-save-btn" onclick="saveProject()">Créer le projet</button></div></div>
+</div>
+
+<div class="modal-overlay" id="modal-partner-payment" style="display:none">
+  <div class="modal"><div class="modal-header"><h3 id="partner-payment-title">Enregistrer un paiement</h3><button class="modal-close" onclick="closeModal('modal-partner-payment')">&times;</button></div>
+  <div class="modal-body">
+    <input type="hidden" id="payment-partner-id">
+    <div class="partner-total-row"><span>💰 Montant total</span><span id="payment-total" style="font-weight:700;color:var(--text)">0 FCFA</span></div>
+    <div class="partner-total-row"><span>📤 Déjà reçu</span><span id="payment-received" style="font-weight:700;color:var(--green)">0 FCFA</span></div>
+    <div class="partner-total-row border-top"><span>📋 Reste à payer</span><span id="payment-remaining" style="font-weight:700;color:var(--blue)">0 FCFA</span></div>
+    <div class="form-group" style="margin-top:1rem"><label for="payment-amount">Montant du paiement (FCFA) *</label><input type="number" id="payment-amount" min="1" step="100" placeholder="Ex : 50000"></div>
+    <div class="form-group"><label for="payment-date">Date de réception *</label><input type="date" id="payment-date"></div>
+  </div>
+  <div class="modal-footer"><button class="btn-secondary" onclick="closeModal('modal-partner-payment')">Annuler</button><button class="btn-primary" onclick="confirmPartnerPayment()">Enregistrer</button></div></div>
 </div>
 
 <script src="js/utils.js"></script>

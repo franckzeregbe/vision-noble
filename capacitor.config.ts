@@ -18,6 +18,14 @@ const config: CapacitorConfig = {
       splashFullScreen: true,
       splashImmersive: true,
       layoutName: "launch_screen"
+    },
+    CapacitorSQLite: {
+      iosIsSecure: true,
+      androidIsSecure: true,
+      inAppBrowserResizeHeight: true
+    },
+    Filesystem: {
+      preferSharedBucket: false
     }
   }
 };

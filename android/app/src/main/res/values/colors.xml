@@ -22,7 +22,7 @@
     <color name="colorOnBackground">#1C1B1F</color>
 
     <!-- Status & Nav bars -->
-    <color name="statusBarColor">#3D6F9E</color>
+    <color name="statusBarColor">#063550</color>
     <color name="navigationBarColor">#FFFFFF</color>
 
     <!-- Splash -->

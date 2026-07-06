@@ -18,14 +18,11 @@
         <item name="colorOnBackground">@color/colorOnBackground</item>
         <!-- Accent -->
         <item name="colorAccent">@color/colorAccent</item>
-        <!-- Status bar: dark icons so they contrast on light nav -->
-        <item name="android:statusBarColor">@android:color/transparent</item>
+        <!-- Status bar: brand blue solid -->
+        <item name="android:statusBarColor">@color/statusBarColor</item>
         <item name="android:navigationBarColor">@color/navigationBarColor</item>
-        <item name="android:windowLightStatusBar">true</item>
-        <!-- Edge-to-edge -->
-        <item name="android:windowTranslucentStatus">false</item>
-        <item name="android:windowTranslucentNavigation">false</item>
-        <!-- Enforce light navigation bar icons on light nav bar -->
+        <!-- Light icons on dark status bar -->
+        <item name="android:windowLightStatusBar">false</item>
         <item name="android:windowLightNavigationBar">true</item>
     </style>
 

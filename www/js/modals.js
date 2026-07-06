@@ -35,11 +35,13 @@ function calcPartnerTotals(){
   const latrines=parseInt(document.getElementById('partner-latrines').value)||0;
   const price=parseFloat(document.getElementById('partner-price').value)||0;
   const pct=parseFloat(document.getElementById('partner-advance-pct').value)||0;
+  const advanceReceived=parseFloat(document.getElementById('partner-advance-received').value)||0;
   const total=latrines*price;
   const advance=Math.round(total*(pct/100));
-  const bal=total-advance;
+  const bal=total-advanceReceived;
   document.getElementById('partner-total-display').textContent=formatCurrency(total);
   document.getElementById('partner-advance-display').textContent=formatCurrency(advance);
+  document.getElementById('partner-received-display').textContent=formatCurrency(advanceReceived);
   document.getElementById('partner-balance-display').textContent=formatCurrency(bal);
 }
 
@@ -166,6 +168,8 @@ function editMember(memberId){openMemberModal(memberId)}
 function editPartner(pid){openPartnerModal(pid)}
 
 function editSite(siteId){openSiteModal(siteId)}
+
+function editTransaction(txId){openTransactionModal(txId)}
 
 function filterSites(){
   SITE_SEARCH_TERM=(document.getElementById('site-search').value||'').trim().toLowerCase();
@@ -298,7 +302,7 @@ function openPartnerModal(id){
   document.getElementById('partner-contact').value='';
   document.getElementById('partner-latrines').value=1;
   document.getElementById('partner-price').value='';
-  document.getElementById('partner-advance-pct').value=0;
+  document.getElementById('partner-advance-pct').value=50;
   document.getElementById('partner-advance-received').value=0;
   document.getElementById('partner-notes').value='';
   Array.from(siteSelect.options).forEach(o=>o.selected=false);
@@ -423,21 +427,42 @@ function recordPartnerPayment(id){
   const remaining=total-advanceReceived;
   if(remaining<=0){showToast('Ce partenaire a déjà tout payé.','warning');return}
 
-  const amount=prompt('Montant du paiement reçu (FCFA) ?\nTotal: '+total.toLocaleString('fr-FR')+' FCFA\nDéjà reçu: '+advanceReceived.toLocaleString('fr-FR')+' FCFA\nReste: '+remaining.toLocaleString('fr-FR')+' FCFA',String(remaining));
-  if(!amount)return;
-  const num=parseFloat(amount.replace(/\s/g,''));
+  document.getElementById('payment-partner-id').value=id;
+  document.getElementById('payment-total').textContent=total.toLocaleString('fr-FR')+' FCFA';
+  document.getElementById('payment-received').textContent=advanceReceived.toLocaleString('fr-FR')+' FCFA';
+  document.getElementById('payment-remaining').textContent=remaining.toLocaleString('fr-FR')+' FCFA';
+  document.getElementById('payment-amount').value='';
+  document.getElementById('payment-amount').max=remaining;
+  document.getElementById('payment-amount').placeholder='Max: '+remaining.toLocaleString('fr-FR');
+  document.getElementById('payment-date').value=new Date().toISOString().split('T')[0];
+  document.getElementById('partner-payment-title').textContent='💰 Paiement — '+p.name;
+  openModal('modal-partner-payment');
+}
+
+function confirmPartnerPayment(){
+  const id=document.getElementById('payment-partner-id').value;
+  const p=(APP.partners||[]).find(x=>x.id===id);
+  if(!p)return;
+
+  const amountStr=document.getElementById('payment-amount').value;
+  const num=parseFloat(amountStr.replace(/\s/g,''));
   if(isNaN(num)||num<=0){showToast('Montant invalide.');return}
 
-  const defaultDate=new Date().toISOString().split('T')[0];
-  const dateInput=prompt('Date de réception du paiement (AAAA-MM-JJ) ?',defaultDate);
-  if(!dateInput)return;
-  if(!/^\d{4}-\d{2}-\d{2}$/.test(dateInput)){showToast('Format de date invalide. Utilisez AAAA-MM-JJ.');return}
+  const total=p.latrineCount*p.pricePerLatrine;
+  const remaining=total-(p.advanceReceived||0);
+  if(num>remaining){showToast('Le montant dépasse le reste à payer.');return}
+
+  const dateInput=document.getElementById('payment-date').value;
+  if(!dateInput||!/^\d{4}-\d{2}-\d{2}$/.test(dateInput)){showToast('Date invalide.');return}
 
   p.advanceReceived=(p.advanceReceived||0)+num;
   if(!p.payments)p.payments=[];
   p.payments.push({amount:num,date:dateInput});
+  addPartnerIncomeTransaction(p.name,num,p.id);
   saveData(APP);
+  closeModal('modal-partner-payment');
   renderPartners();
+  renderFinances();
   renderMargins();
   showToast('Paiement de '+num.toLocaleString('fr-FR')+' FCFA enregistré.');
 }

@@ -33,8 +33,6 @@ function getAllLatrines(){let all=[];APP.sites.forEach(s=>{(s.latrines||[]).forE
 
 function getInitials(name){return name.split(' ').filter(Boolean).map(w=>w[0]).join('').toUpperCase().slice(0,2)}
 
-function getSiteLatrines(siteId){return(APP.sites.find(s=>s.id===siteId)||{}).latrines||[]}
-
 function getTotalCompleted(){return getAllLatrines().filter(l=>l.status==='termine').length}
 
 function openModal(id){const el=document.getElementById(id);if(el)el.style.display='flex'}

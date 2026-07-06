@@ -10,3 +10,15 @@ www/capacitor-plugins/
 .DS_Store
 *.log
 .env
+database/dist/
+database/node_modules/
+scripts/node_modules/
+
+# Kilo AI workspace
+.kilo/
+.claude/plan.md
+
+# Android IDE & keystore
+android/.idea/
+*.keystore
+android/gradle/gradle-daemon-jvm.properties

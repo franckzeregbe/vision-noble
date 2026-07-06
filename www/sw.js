@@ -1,11 +1,16 @@
-const CACHE_NAME = 'vision-noble-v2';
+const CACHE_NAME = 'vision-noble-v3';
 const ASSETS = [
   '/',
   '/index.html',
-  '/style.css',
-  '/server.js',
+  '/css/style.css',
+  '/js/utils.js',
+  '/js/data.js',
+  '/js/modals.js',
+  '/js/charts.js',
+  '/js/app.js',
   '/manifest.json',
-  '/icon-192.png'
+  '/icon-192.png',
+  '/icon-512.png'
 ];
 
 self.addEventListener('install', e => {
